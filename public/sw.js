@@ -1,8 +1,9 @@
 /* Offline support: the site keeps working after one visit, even without internet.
    Pages: network first (always the latest when online), saved copy when offline.
-   Fonts, icons and pictures: saved copy first. The /api/ backend is never cached. */
+   Fonts, icons and pictures: saved copy first. data/ (exam notifications) is fetched fresh, like pages.
+   The /api/ backend is never cached. */
 'use strict';
-var VERSION = 'mbmn-v3';
+var VERSION = 'mbmn-v4';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'img/students-wide.webp', 'img/students-tight.webp', 'img/cycle-640.webp', 'img/nursing-640.webp', 'img/iti-640.webp', 'img/classroom-640.webp', 'img/computers-640.webp'];
 
@@ -19,9 +20,9 @@ function save(req, res) { if (res && res.ok) { var copy = res.clone(); caches.op
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.pathname.indexOf('/api/') > -1) return;
-  if (req.mode === 'navigate' || (url.origin === location.origin && /\.html?$/.test(url.pathname))) {
+  if (req.mode === 'navigate' || (url.origin === location.origin && (/\.html?$/.test(url.pathname) || url.pathname.indexOf('/data/') > -1))) {
     e.respondWith(fetch(req).then(function (res) { return save(req, res); })
-      .catch(function () { return caches.match(req).then(function (r) { return r || caches.match('index.html'); }); }));
+      .catch(function () { return caches.match(req).then(function (r) { return r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()); }); }));
     return;
   }
   if (url.origin === location.origin || /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
