@@ -1,13 +1,14 @@
-# Daily check: latest official notifications
+# Weekly check: latest official notifications
 
-This is the standing instruction for the scheduled task that keeps
+This is the standing instruction for the scheduled task that runs once a week and keeps
 `public/data/notices.json` up to date. The site shows that file on the Exam Calendar page as
 "Latest official notifications". Students act on these dates, so a wrong date is worse than a
 missing one.
 
 ## What to do each run
 
-1. Start from the latest `master`. Read `public/data/notices.json` and `test/notices.js`.
+1. Start from the latest `master` (`git fetch origin master`, then branch from `origin/master`).
+   Read `public/data/notices.json` and `test/notices.js`.
 2. Open each official source below and read what it says today. Fetch pages with `curl -L` and a
    browser user-agent; read PDFs with `pdftotext`, or as images (`pdftoppm`) when they are scans.
 3. Work out what changed since the file was last updated:
@@ -16,10 +17,12 @@ missing one.
    - an item that has passed and should go
 4. Edit **only** `public/data/notices.json`. Set `checked` to today's date.
 5. Run `npm test`. It must pass.
-6. If anything other than `checked` changed, commit on the branch `notices/update`, push, and open
-   a pull request against `master` (see "The pull request"). Do not merge it.
-   If only `checked` changed, commit that to the same branch and open the pull request with the
-   title "Notifications: no changes, re-checked <date>".
+6. Commit on the branch your session was told to develop on. If it was not given one, use
+   `notices/update-<today's date>`. Push, and open a pull request against `master` (see "The pull
+   request"). Do not merge it.
+   If only `checked` changed, still open the pull request, with the title
+   "Notifications: no changes, re-checked <date>". The site shows a warning when `checked` is more
+   than 10 days old, so the owner needs this one too.
 7. If an official site could not be read, do not guess. Leave its items as they are, keep their
    old `verified` date, and list the site in the pull request under "Could not check".
 
@@ -106,4 +109,8 @@ to allow it.
   - **Changed:** one line per item added, changed or removed, with the official link.
   - **Checked, no change:** the sources that were read and had nothing new.
   - **Could not check:** sources that failed, and why.
+- Open it with `gh api repos/<owner>/<repo>/pulls` (the `gh pr` commands do not work here).
+- If an earlier pull request from this weekly check is still open (its title starts with
+  "Notifications:"), say in the new one that it replaces that number, then close the earlier one
+  with a one-line comment pointing to the new one. Close nothing else.
 - Never merge it yourself. The owner reviews and merges.
