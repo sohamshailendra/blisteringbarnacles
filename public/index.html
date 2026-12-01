@@ -285,6 +285,7 @@ body:not(.is-app) .card{box-shadow:0 0 0 1px var(--line)}
 .linkcard{display:flex;align-items:center;gap:.9rem;text-decoration:none;color:var(--ink)}.linkcard small{display:block;color:var(--acc);word-break:break-all}.linkcard:hover{box-shadow:0 0 0 1px var(--line-2)}
 .empty{text-align:center;padding:2.5rem}
 .notice{background:var(--tint);border-radius:var(--r);padding:.9rem 1.1rem;margin:1.5rem 0;font-size:.9375rem}
+.ntc{margin-bottom:2rem}.ntc-i h3{margin:.5rem 0 .3rem}.ntc-i p{margin:0 0 .5rem}.ntc-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.ntc-d{font-weight:600;font-size:.9375rem}.ntc-s{margin:.6rem 0 0!important;display:flex;gap:.6rem;flex-wrap:wrap;align-items:baseline}.ntc-i.soon{box-shadow:inset 4px 0 0 var(--green)}.badge.k-awaited{background:var(--pill);color:var(--ink)}
 .notice.warn{background:var(--err-t)}
 .notice.priv{background:var(--tint)}
 .sty .sm,.ori{margin:.6rem 0 0;font-size:.9375rem}.ori{margin-bottom:.6rem}
@@ -1065,7 +1066,7 @@ en: {
  sch_rules:'4 rules for applying', loan_t:'Understand education loans', loan_p:'Banks give collateral-free education loans for recognised courses and many schemes offer interest support. Before borrowing, check the course’s placement record — borrow only what you can repay.',
  sch_note:'Schemes change often — see the latest list at your school, the District Welfare Office or',
  /* calendar */
- cal_title:'Big exams — yearly calendar', cal_lead:'Indicative months. Watch the official website every year.', cal_month:'Month', cal_exam:'Exam', cal_apply:'Applications (approx.)', cal_site:'Website', cal_now:'This month', cal_year:'Year-round',
+ nt_title:'Latest official notifications', nt_pattern:'The usual yearly pattern', nt_lead:'Taken from the official websites and checked regularly. Always open the official notice before you act.', nt_checked:'Last checked', nt_stale:'These have not been re-checked for a while. Confirm every date on the official website.', nt_open:'Official notice', nt_none:'No current notifications. See the yearly pattern below.', nt_k_exam:'Exam', nt_k_apply:'Apply', nt_k_admit:'Admit card', nt_k_result:'Result', nt_k_notice:'Notice', nt_k_awaited:'Not announced', nt_today:'Today', nt_in:'in {n} days', nt_tomorrow:'Tomorrow', cal_title:'Big exams — yearly calendar', cal_lead:'Indicative months. Watch the official website every year.', cal_month:'Month', cal_exam:'Exam', cal_apply:'Applications (approx.)', cal_site:'Website', cal_now:'This month', cal_year:'Year-round',
  tl_title:'Class-wise timeline', cal_note:'Dates change every year. This table only shows the general pattern — check the official website and school notice board for exact dates.',
  /* links */
  lnk_title:'Official government websites', lnk_lead:'Always apply only on official websites. Each link opens in a new tab.', lg_exam:'Exams & admissions', lg_job:'Jobs & forces', lg_learn:'Free learning & skills', lg_money:'Money & documents',
@@ -1158,7 +1159,7 @@ hi: {
  sch_hint:'कौन-सी योजनाएँ आपके लिए हैं, जानने हेतु करियर आकलन करें।', sch_mine_t:'मेरे उत्तरों के आधार पर योजनाएँ दिखाएँ', sch_mine:'मेरे लिए संभावित', likely:'आपके लिए संभावित', ask_inst:'संस्थान से पूछें।',
  sch_rules:'आवेदन के 4 नियम', loan_t:'शिक्षा-ऋण को समझें', loan_p:'मान्यता-प्राप्त कोर्स के लिए बैंक बिना गारंटी शिक्षा-ऋण देते हैं; कई योजनाओं में ब्याज-सहायता मिलती है। ऋण लेने से पहले कोर्स की प्लेसमेंट-वास्तविकता परखें — उतना ही लें जितना लौटा सकें।',
  sch_note:'योजनाएँ बदलती रहती हैं — नवीनतम सूची अपने विद्यालय, ज़िला कल्याण कार्यालय या',
- cal_title:'बड़ी परीक्षाओं का वार्षिक कैलेंडर', cal_lead:'सांकेतिक माह। हर वर्ष आधिकारिक वेबसाइट देखते रहें।', cal_month:'माह', cal_exam:'परीक्षा', cal_apply:'आवेदन (प्रायः)', cal_site:'वेबसाइट', cal_now:'इस माह', cal_year:'वर्ष भर',
+ nt_title:'ताज़ा आधिकारिक सूचनाएँ', nt_pattern:'हर साल का सामान्य पैटर्न', nt_lead:'आधिकारिक वेबसाइटों से ली गईं और नियमित रूप से जाँची जाती हैं। कोई भी क़दम उठाने से पहले आधिकारिक सूचना ज़रूर खोलें।', nt_checked:'पिछली जाँच', nt_stale:'इन्हें कुछ समय से दोबारा नहीं जाँचा गया है। हर तिथि आधिकारिक वेबसाइट पर पक्की कर लें।', nt_open:'आधिकारिक सूचना', nt_none:'अभी कोई ताज़ा सूचना नहीं। नीचे वार्षिक पैटर्न देखें।', nt_k_exam:'परीक्षा', nt_k_apply:'आवेदन', nt_k_admit:'प्रवेश-पत्र', nt_k_result:'परिणाम', nt_k_notice:'सूचना', nt_k_awaited:'घोषणा बाक़ी', nt_today:'आज', nt_in:'{n} दिन में', nt_tomorrow:'कल', cal_title:'बड़ी परीक्षाओं का वार्षिक कैलेंडर', cal_lead:'सांकेतिक माह। हर वर्ष आधिकारिक वेबसाइट देखते रहें।', cal_month:'माह', cal_exam:'परीक्षा', cal_apply:'आवेदन (प्रायः)', cal_site:'वेबसाइट', cal_now:'इस माह', cal_year:'वर्ष भर',
  tl_title:'कक्षा-वार समय-रेखा', cal_note:'तिथियाँ वर्ष-दर-वर्ष बदलती हैं; यह तालिका केवल सामान्य पैटर्न दिखाती है। सटीक तिथि हेतु संबंधित वेबसाइट व विद्यालय के सूचना-पट पर ध्यान दें।',
  lnk_title:'आधिकारिक सरकारी वेबसाइटें', lnk_lead:'आवेदन हमेशा केवल आधिकारिक वेबसाइट पर ही करें। हर लिंक नए टैब में खुलता है।', lg_exam:'परीक्षा व दाख़िला', lg_job:'नौकरी व सेना', lg_learn:'मुफ़्त पढ़ाई व कौशल', lg_money:'धन व दस्तावेज़',
  rules_t:'सफलता के 10 सुनहरे नियम',
@@ -4399,9 +4400,36 @@ window.FAM_FIELDS = {
   AC.sch_tog = function (el) { F.sch.mine = el.getAttribute('data-v') === 'true'; App.rerender(true); };
 
   /* ------------------------------ CALENDAR ------------------------------ */
+  /* ---- latest official notifications: data/notices.json, refreshed by the scheduled check (prompts/update-notices.md) ---- */
+  var NOTICES = null;                                      // null = not asked yet, false = loading / unavailable
+  function isoToday() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function daysBetween(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); }
+  function niceDate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString(App.lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function loadNotices() {
+    if (NOTICES !== null || !/^https?:$/.test(location.protocol)) return;
+    NOTICES = false;
+    fetch('data/notices.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.items && d.items.length != null) { NOTICES = d; if (/^#\/calendar/.test(location.hash)) App.rerender(true); }
+    }).catch(function () {});
+  }
+  function noticesHtml() {
+    loadNotices();
+    if (!NOTICES) return '';
+    var today = isoToday(), items = NOTICES.items.filter(function (x) { return !x.until || x.until >= today; });
+    items.sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; });
+    var stale = daysBetween(NOTICES.checked, today) > 10;
+    return '<section class="ntc"><h2 class="sec-t">📢 ' + t('nt_title') + '</h2><p class="muted">' + t('nt_lead') + ' <b>' + t('nt_checked') + ': ' + esc(niceDate(NOTICES.checked)) + '</b></p>' +
+      (stale ? '<div class="notice warn">⚠️ ' + t('nt_stale') + '</div>' : '') +
+      (items.length ? '<div class="grid g2">' + items.map(function (x) {
+        var n = x.date ? daysBetween(today, x.date) : null;
+        var when = x.date ? esc(niceDate(x.date)) + (n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
+        return '<article class="card ntc-i' + (n != null && n >= 0 && n <= 7 ? ' soon' : '') + '"><div class="ntc-h"><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span>' + (when ? '<span class="ntc-d">' + when + '</span>' : '') + '</div>' +
+          '<h3>' + esc(L(x.exam)) + '</h3><p>' + esc(L(x.text)) + '</p><p class="ntc-s">' + ext(x.url, t('nt_open')) + ' <span class="hint">' + esc(x.source) + '</span></p></article>';
+      }).join('') + '</div>' : '<div class="card empty"><p>' + t('nt_none') + '</p></div>') + '</section>';
+  }
   V.calendar = function () {
     var m = new Date().getMonth() + 1;
-    return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section"><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
+    return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">🗓️ ' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
       CALENDAR.map(function (r) {
         var now = r.m.indexOf(m) > -1;
         var mon = r.m.length ? (r.m.length === 1 ? MONTHS[App.lang][r.m[0] - 1] : MONTHS[App.lang][r.m[0] - 1] + ' – ' + MONTHS[App.lang][r.m[r.m.length - 1] - 1]) : t('cal_year');
