@@ -1181,7 +1181,7 @@ hi: {
 (function () {
   var en = {
     nav_colleges: 'Schools & Colleges', nav_assess: 'Assessment', nav_careers: 'Careers & Courses',
-    ab_priv_p: 'The assessment runs entirely in your browser: your answers are saved only on your own device and are never sent to any server. The name and school you type for the certificate are used only to draw the certificate on your screen. Only school coordinators upload school details and class group photos (no student names or answers) through the School Corner.',
+    ab_priv_p: 'The assessment runs entirely in your browser: your answers are saved only on your own device and are never sent to any server. The name and school you type for the certificate are used only to draw the certificate on your screen. Only school coordinators upload school details and class group photos (no student names or answers) through the School Corner. To know how many students the portal reaches, we count visits: which page was opened, a few steps such as ‘assessment finished’ or ‘certificate printed’, and which official websites were opened. This count uses no cookies and never includes your name, answers, results or any personal details. If your browser is set to ‘Do Not Track’, nothing is counted.',
     /* directory */
     dir_title: 'Find schools and colleges', dir_lead: 'Search the schools and colleges of Haryana, with filters for district, type and management.',
     tab_col: 'Colleges', tab_sch: 'Schools', loading: 'Loading…', dir_err: 'Could not load the list. Please try again.',
@@ -1224,7 +1224,7 @@ hi: {
   };
   var hi = {
     nav_colleges: 'स्कूल व कॉलेज', nav_assess: 'आकलन', nav_careers: 'करियर व कोर्स',
-    ab_priv_p: 'आकलन पूरी तरह आपके ब्राउज़र में चलता है: आपके उत्तर केवल आपके अपने डिवाइस में सहेजे जाते हैं और किसी सर्वर को नहीं भेजे जाते। प्रमाण-पत्र के लिए आप जो नाम व स्कूल लिखते हैं, वे केवल आपकी स्क्रीन पर प्रमाण-पत्र बनाने में काम आते हैं। केवल स्कूल समन्वयक, स्कूल कॉर्नर के माध्यम से स्कूल का विवरण व कक्षा के समूह-चित्र (विद्यार्थियों के नाम या उत्तर के बिना) अपलोड करते हैं।',
+    ab_priv_p: 'आकलन पूरी तरह आपके ब्राउज़र में चलता है: आपके उत्तर केवल आपके अपने डिवाइस में सहेजे जाते हैं और किसी सर्वर को नहीं भेजे जाते। प्रमाण-पत्र के लिए आप जो नाम व स्कूल लिखते हैं, वे केवल आपकी स्क्रीन पर प्रमाण-पत्र बनाने में काम आते हैं। केवल स्कूल समन्वयक, स्कूल कॉर्नर के माध्यम से स्कूल का विवरण व कक्षा के समूह-चित्र (विद्यार्थियों के नाम या उत्तर के बिना) अपलोड करते हैं। पोर्टल कितने विद्यार्थियों तक पहुँच रहा है, यह जानने के लिए हम विज़िट गिनते हैं: कौन-सा पेज खोला गया, कुछ चरण जैसे ‘आकलन पूरा हुआ’ या ‘प्रमाण-पत्र प्रिंट हुआ’, और कौन-सी आधिकारिक वेबसाइटें खोली गईं। इस गिनती में कोई कुकी नहीं होती और इसमें आपका नाम, उत्तर, परिणाम या कोई निजी जानकारी कभी शामिल नहीं होती। यदि आपके ब्राउज़र में ‘Do Not Track’ चालू है, तो कुछ नहीं गिना जाता।',
     dir_title: 'स्कूल और कॉलेज खोजें', dir_lead: 'हरियाणा के स्कूल व कॉलेज खोजें — ज़िला, प्रकार व प्रबंधन के फ़िल्टर के साथ।',
     tab_col: 'कॉलेज', tab_sch: 'स्कूल', loading: 'लोड हो रहा है…', dir_err: 'सूची लोड नहीं हो सकी। कृपया पुनः प्रयास करें।',
     dir_offline_t: 'स्कूल सूची के लिए पोर्टल सर्वर चाहिए', dir_offline_p: 'आप पोर्टल को उसके बैकएंड के बिना देख रहे हैं। 8,000 से अधिक स्कूल व 1,000 से अधिक कॉलेज खोजने के लिए “npm start” से सर्वर चलाएँ (BACKEND-GUIDE.md देखें)।',
@@ -5573,6 +5573,96 @@ window.FAM_FIELDS = {
   };
 })();
 
+</script>
+<script>
+/* =====================================================================
+   Usage counter (GoatCounter). Counts how many people use the portal, so the
+   district can see its reach. What is sent: the page opened (for example
+   /career/doctor), a few steps (assessment finished, certificate printed),
+   official links clicked, and the screen width. Never sent: names, answers,
+   results, results codes, class, gender, category, income or anything typed.
+   No cookies. Nothing is sent while COUNT_TO is empty, on a local copy, or when
+   the browser asks not to be tracked (Do Not Track / Global Privacy Control).
+   ===================================================================== */
+(function () {
+  'use strict';
+  var COUNT_TO = 'https://sohu.goatcounter.com/count';   // dashboard: https://sohu.goatcounter.com
+  var C = App.count = { to: COUNT_TO, log: [] };
+  var first = true;
+
+  function off() {
+    var n = navigator, h = location.hostname;
+    return !C.to || !/^https?:$/.test(location.protocol) || (!C.local && (/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(h) || h === '')) ||
+      n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true || document.visibilityState === 'prerender';
+  }
+  function send(d) {
+    C.log.push(d);
+    if (off()) return;
+    d.s = window.screen ? screen.width : '';
+    d.b = navigator.webdriver ? 153 : 0;          // GoatCounter drops bot visits
+    d.rnd = Math.random().toString(36).slice(2, 7);
+    var q = [];
+    for (var k in d) if (d[k] !== '' && d[k] != null && d[k] !== false) q.push(k + '=' + encodeURIComponent(d[k]));
+    var url = C.to + '?' + q.join('&');
+    try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) {}
+    var img = new Image(); img.src = url;
+  }
+  /* page address from the #/route, keeping only plain ids (career, branch, track) */
+  function path() {
+    var parts = (location.hash || '').replace(/^#\/?/, '').split(/[/?]/).filter(Boolean).slice(0, 3);
+    var keep = [];
+    for (var i = 0; i < parts.length; i++) { if (!/^[a-z0-9_-]{1,40}$/i.test(parts[i])) break; keep.push(parts[i].toLowerCase()); }
+    return '/' + (keep.join('/') || 'home');
+  }
+  function view() {
+    var d = { p: path(), t: path().split('/')[1] };
+    if (first && document.referrer) { try { var r = new URL(document.referrer); if (r.host !== location.host) d.r = r.origin; } catch (e) {} }
+    first = false;
+    send(d);
+  }
+  C.event = function (name) { send({ p: name, t: name, e: true }); };
+
+  /* steps worth counting: wrap the existing button actions */
+  var AC = App.actions;
+  function on(name, fn) {
+    var orig = AC[name]; if (!orig) return;
+    AC[name] = function (el) { var before = fn.before ? fn.before(el) : null; var out = orig.apply(this, arguments); try { fn(el, before); } catch (e) {} return out; };
+  }
+  function simple(name, ev) { on(name, function () { C.event(ev); }); }
+  /* the last answer sets A.justDone and opens the results page */
+  var lastDone = null;
+  function finished() {
+    var A = App.A, at = A && A.step === 'done' && A.justDone;
+    if (!at || at === lastDone || Date.now() - at > 5000) return;
+    lastDone = at;
+    C.event(App.classActive && App.classActive() ? 'assessment-finished-class' : 'assessment-finished');
+  }
+  simple('a_start', 'assessment-started');
+  on('ct_print', function () { var c = App.f && App.f.cert; if (c && c.name && c.name.trim()) C.event('certificate-printed'); });
+  simple('cl_print', 'class-certificates-printed');
+  simple('cl_setup', 'class-session-started');
+  simple('print', 'results-printed');
+  simple('pl_print', 'plan-printed');
+  simple('pl_cmp', 'compare-used');
+  simple('save_code', 'results-code-saved');
+  simple('restore_code', 'results-code-restored');
+  var listen = function () { if (!listen.was) C.event('listen-hindi'); };
+  listen.before = function () { listen.was = !!(window.speechSynthesis && speechSynthesis.speaking); };
+  on('listen', listen);
+  on('share', function (el) { var v = (el && el.getAttribute('data-v')) || ''; C.event('shared' + (/^[a-z]{1,12}$/.test(v) ? '-' + v : '')); });
+  window.addEventListener('appinstalled', function () { C.event('app-installed'); });
+
+  /* official links opened: only the website's name is counted, e.g. out/scholarships.gov.in */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    try { var u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!/^https?:$/.test(u.protocol) || u.host === location.host) return;
+    C.event('out/' + u.hostname.replace(/^www\./, '') + (a.closest('.ntc-i') ? '/notice' : ''));
+  }, true);
+
+  window.addEventListener('hashchange', function () { view(); finished(); });
+  view();
+})();
 </script>
 </body>
 </html>
