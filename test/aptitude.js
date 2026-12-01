@@ -43,12 +43,22 @@ const SOLVE = {
   'turn-arrow': (q) => { let d = DIRS.findIndex((x) => q.includes('points ' + x + '.')); (q.match(/quarter turn clockwise|quarter turn anticlockwise|half turn/g)).forEach((t) => { d += t === 'half turn' ? 2 : /anti/.test(t) ? 3 : 1; }); return DIRS[d % 4]; },
   'picture-fold': (q) => { const n = { once: 1, twice: 2, 'three times': 3 }[q.match(/in half (once|twice|three times)/)[1]], h = { one: 1, two: 2, three: 3 }[q.match(/and (one|two|three) holes? (is|are)/)[1]]; return String(h * 2 ** n); },
   'picture-gears': (q) => { const n = first(q), cw = / turns clockwise/.test(q); return (n % 2 === 1) === cw ? 'Clockwise' : 'Anticlockwise'; },
-  'picture-block': (q) => { const [l, w, h] = nums(q); return String(l * w * h); }
+  'picture-block': (q) => { const [l, w, h] = nums(q); return String(l * w * h); },
+  'turn-clockhand': (q) => { let d = [12, 3, 6, 9].indexOf(first(q)); (q.match(/quarter turn clockwise|quarter turn anticlockwise|half turn/g)).forEach((t) => { d += t === 'half turn' ? 2 : /anti/.test(t) ? 3 : 1; }); return String([12, 3, 6, 9][d % 4]); },
+  'turn-route': (q) => { let d = DIRS.findIndex((x) => q.includes('travelling ' + x + '.')); (q.split('It turns')[1].match(/right|left/g)).forEach((t) => { d += t === 'right' ? 1 : 3; }); return DIRS[d % 4]; },
+  'turn-opposite': (q) => { let d = DIRS.findIndex((x) => q.includes('Ravi is facing ' + x + '.')) + 2; (q.split('Meena first turns')[1].match(/right|left/g)).forEach((t) => { d += t === 'right' ? 1 : 3; }); return DIRS[d % 4]; },
+  'turn-hand': (q) => { let d = DIRS.findIndex((x) => q.includes('facing ' + x + '.')); d += /You turn right/.test(q) ? 1 : 3; d += 2; d += /your right-hand/.test(q) ? 1 : 3; return DIRS[d % 4]; },
+  'picture-dice': (q) => { const [, a, b] = nums(q); return String((7 - a) + (7 - b)); },
+  'picture-mirror': (q) => (12 - first(q)) + ' o’clock',
+  'picture-posts': (q) => { const [L, g] = nums(q); let posts = 0; for (let x = 0; x <= L; x += g) posts++; return String(posts); },
+  'picture-cuts': (q) => { const [pieces, m] = nums(q); return String((pieces - 1) * m); },
+  'picture-border': (q) => { const [l, w] = nums(q); let n = 0; for (let i = 0; i < l; i++) for (let j = 0; j < w; j++) if (i === 0 || j === 0 || i === l - 1 || j === w - 1) n++; return String(n); },
+  'picture-belts': (q) => { let cw = /A turns clockwise/.test(q); (q.split('Wheel A drives')[1].match(/a straight belt|a crossed belt/g)).forEach((b) => { if (/crossed/.test(b)) cw = !cw; }); return cw ? 'Clockwise' : 'Anticlockwise'; }
 };
 /* language items have fixed keys: the right option is the one listed second in each pool row */
 const poolRows = (name) => { const m = block.match(new RegExp('var ' + name + " = pool\\('verb', '\\w+', \\[([\\s\\S]*?)\\n  \\]\\);")); assert.ok(m, name); return m[1].split('\n').filter((l) => l.trim().startsWith('[')).length; };
 
-const N = 6000, seen = {}, pos = [0, 0, 0, 0], fam = {};
+const N = 12000, seen = {}, pos = [0, 0, 0, 0], fam = {};
 for (let seed = 1; seed <= N; seed++) {
   const s = (seed * 2654435761) % BANK.seedMax, test = BANK.build(s);
   assert.strictEqual(test.length, 8, 'eight questions');
@@ -73,7 +83,8 @@ for (let seed = 1; seed <= N; seed++) {
   if (seed <= 50) assert.deepStrictEqual(JSON.parse(JSON.stringify(BANK.build(s))), JSON.parse(JSON.stringify(test)), 'same seed, same test');
 }
 /* language keys: every pool row's correct option must be chosen as the answer at least once, never a wrong one */
-['VERB_WORD', 'VERB_LINK'].forEach((n) => assert.ok(poolRows(n) >= 10, n + ' has at least 10 items'));
+['VERB_WORD', 'VERB_LINK'].forEach((n) => assert.strictEqual(poolRows(n), 100, n + ' has 100 items'));
+['verb-word', 'verb-link'].forEach((sl) => assert.strictEqual(seen[sl].size, 100, sl + ': 100 different questions, all drawn'));
 const share = pos.map((c) => c / (N * 8));
 share.forEach((x) => assert.ok(x > 0.22 && x < 0.28, 'correct option evenly spread over A–D: ' + share.map((v) => v.toFixed(3))));
 Object.keys(SOLVE).forEach((id) => assert.ok(fam[id] > 0, 'family never drawn: ' + id));
