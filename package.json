@@ -9,7 +9,7 @@
     "seed": "node scripts/import.js seed-colleges",
     "import:schools": "node scripts/import.js schools",
     "import:colleges": "node scripts/import.js colleges",
-    "test": "node test/smoke.js"
+    "test": "node test/smoke.js && node test/aptitude.js"
   },
   "engines": { "node": ">=18" },
   "license": "UNLICENSED"
