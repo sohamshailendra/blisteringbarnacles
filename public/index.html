@@ -3356,6 +3356,7 @@ window.FAM_FIELDS = {
     var menuBtn = '<button class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="navsheet" aria-label="' + t('menu') + '"><i aria-hidden="true"><b></b><b></b><b></b></i><span>' + t('menu') + '</span></button>';
     var home = active === 'home';
     document.body.classList.toggle('is-app', !home);
+    document.body.classList.remove('sheet-open');     // the header (and its menu) is drawn fresh and closed, so the page must scroll again
     document.getElementById('hdr').innerHTML =
       (home ? '<div class="wrap topline">' + brand() + '<nav aria-label="' + t('nav_label') + '">' + TOP.map(link).join('') + '</nav>' + lang + menuBtn + '</div>'
             : '<div class="side">' + brand() + lang + tools('listen') + '<nav class="side-nav" aria-label="' + t('nav_label') + '">' + groups + '</nav></div>' +
@@ -3385,8 +3386,9 @@ window.FAM_FIELDS = {
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     var h = a.getAttribute('href');
-    if (location.hash === h) App.render(); else location.hash = h;
-    var sh = document.getElementById('navsheet'); if (sh && sh.classList.contains('open')) { sh.classList.remove('open'); document.body.classList.remove('sheet-open'); }
+    var sh = document.getElementById('navsheet'); if (sh) sh.classList.remove('open');   // close the menu first: App.render() below redraws it
+    document.body.classList.remove('sheet-open');
+    if (location.hash === h) { App.render(); window.scrollTo(0, 0); } else location.hash = h;
   });
   document.addEventListener('input', function (e) {
     var el = e.target.closest('[data-input]');
