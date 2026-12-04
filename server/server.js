@@ -238,6 +238,7 @@ const server = http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, 'http://local'); } catch (e) { return send(res, 400, 'Bad request', 'text/plain'); }
   if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return api(req, res, url);
+  if (url.pathname === '/data/site.json') return json(res, 200, { backend: true });   // the static file says false; this server has the API
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed', 'text/plain');
   serveStatic(req, res, url.pathname);
 });

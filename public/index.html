@@ -158,7 +158,7 @@ html[lang=en] body:not(.is-app) .foot-name{letter-spacing:-.04em}
 .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;margin-top:.8rem;padding:0}
 .cta-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}.cta-row.between{justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:.35rem .9rem;min-height:38px;font-size:.9375rem;cursor:pointer;color:var(--ink);transition:background-color .14s var(--ease),border-color .14s var(--ease),transform .12s var(--ease)}
+.chip{border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:.35rem .9rem;min-height:44px;font-size:.9375rem;cursor:pointer;color:var(--ink);transition:background-color .14s var(--ease),border-color .14s var(--ease),transform .12s var(--ease)}
 .chip:hover{border-color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .chip:active{transform:scale(.97)}
@@ -801,7 +801,9 @@ ol.next.card{padding:1rem 1.4rem}
   body.print-back .sheet-box:nth-child(2){page-break-after:auto}
   main:has(.sheets-wrap)>.cert-ui,main:has(.sheets-wrap)>.page-hero{display:none!important}
 }
-/* back page: single descriptive career list */
+/* back page: two career lists (dream / practical), side by side */
+.back .cl2 ul{list-style:none;margin:0;padding:0;display:grid;gap:1.8mm}
+.back .cl2 h4{font-family:var(--head);font-size:9.6pt;margin:0 0 1.4mm;padding-bottom:.8mm;border-bottom:.3mm solid #c9d0da;color:#111;text-transform:none}
 .back .careers h3 small{font-family:var(--body);font-weight:400;color:#6b7590;font-size:8pt}
 .back .cl2{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm}
 .back .cl2 li{display:grid;grid-template-columns:7mm 1fr;gap:2mm;align-items:start;break-inside:avoid}
@@ -955,6 +957,35 @@ ol.next.card{padding:1rem 1.4rem}
 .back .cl em,.back .cl2 em{color:#9b3a24}
 .back .inner{gap:3.6mm;overflow:hidden}.back h3{font-size:10.4pt;margin-bottom:2.2mm}.back .bx{padding:3.4mm 4mm}
 .back .t3 b{border-radius:.8mm}.back .pb i{background:#e7ebf1;border-radius:.6mm}.back .pb u{border-radius:.6mm}
+
+/* ---- results: the answer first (2026-12) ---- */
+.results-hero .lead{margin:.4rem 0 0;max-width:52ch}
+.code-line{gap:.45rem .9rem}
+.code-line .cl-t{display:inline-flex;align-items:center;gap:.45rem;font-weight:600}
+.code-line b{width:2.25rem;height:2.25rem;border-radius:var(--r);font-size:1.15rem}
+.results-hero .btn .i{width:1.15em;height:1.15em;margin-right:.35rem}
+.res-main>.sec-t{margin-top:2.25rem}.res-main>.sec-t:first-child,.res-main>.notice+.sec-t{margin-top:.5rem}
+.sit-strip{background:var(--wash-2);border-radius:3px;padding:.6rem .9rem;margin:0 0 1rem;font-size:.9375rem;line-height:1.45}
+details.res-more{margin:2.5rem 0 0;border-top:4px solid var(--ink)}
+details.res-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:1rem 0;min-height:44px}
+details.res-more>summary::-webkit-details-marker{display:none}
+details.res-more>summary .rm-t{display:grid;gap:.2rem}
+details.res-more>summary .rm-h{font-family:var(--head);font-size:clamp(1.4rem,1.2rem + .8vw,1.75rem);font-weight:600;line-height:1.02}
+details.res-more>summary .i{width:2rem;height:2rem;flex:none;border:2px solid var(--ink);border-radius:var(--r);padding:.2rem;background:#fff;transition:transform .16s var(--ease)}
+details.res-more[open]>summary .i{transform:rotate(180deg)}
+details.res-more>summary:hover .rm-h{color:var(--geru)}
+.res-end{margin-top:2rem}.res-end h3{margin-top:0}
+@media print{details.res-more>summary .i{display:none}}
+.brand-t .nw{white-space:nowrap}
+.form legend .req{font-size:.8125rem;font-weight:600;color:var(--geru);text-transform:uppercase;letter-spacing:.04em;margin-left:.35rem}
+.page-hero .pf-opt{background:var(--wash-2);border-left:4px solid var(--green);padding:.55rem .8rem;margin:.8rem 0 0;max-width:62ch}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tl h3{font-size:1.0625rem}
+.chip{display:inline-flex;align-items:center}
+h2.q:focus{outline:none}h2.q:focus-visible{outline:3px solid var(--geru);outline-offset:4px}
+/* bigger tap area for small text links, without moving anything */
+.foot-nav a,.crumbs a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
+.lnk{padding-block:.5rem;margin-block:-.5rem}
 </style>
 </head>
 <body>
@@ -1002,10 +1033,10 @@ en: {
  hw3:'Your situation', hw3d:'Family budget, loan comfort, time to start earning, distance from home, internet access.', hw4:'Two answers', hw4d:'“Dream” careers that suit you, and “Practical” careers that suit you and your situation.',
  hm_new:'New-age careers 2026', hm_up:'Coming up', hm_money:'Don’t let fees stop you', hm_money_p:'NSP, Haryana post-matric, INSPIRE, AICTE Pragati, PM Vidyalaxmi and more — see which ones fit you and how to apply.',
  /* assessment */
- as_title:'Find your direction in about 15 minutes', as_lead:'This is a guidance tool, not an exam. There are no “right” answers about interests — be honest, and think of what you enjoy, not what others expect.',
+ as_title:'Find your direction in 12–15 minutes', as_lead:'This is a guidance tool, not an exam. There are no “right” answers about interests — be honest, and think of what you enjoy, not what others expect.',
  as_s1:'About you', as_s1d:'11 quick choices: class, stream, family budget, what your family hopes for. Used only to tailor advice.', as_s2:'Interests', as_s2d:'20 statements — how much would you enjoy each activity?',
  as_s3:'Aptitude', as_s3d:'8 short reasoning questions on numbers, logic, language and spatial thinking — a different set for every student, all at the same level.', as_s4:'Learning style', as_s4d:'2 questions on how you learn best — for study tips.',
- as_begin:'Begin assessment', as_restart:'Start again', as_resume:'Continue where I stopped', as_see_res:'See my results', as_time:'About 12–15 minutes · 54 questions', as_priv:'Stays on your device', as_step:'Step', as_finish:'See my results',
+ as_begin:'Begin assessment', as_restart:'Start again', restart_confirm:'Start again? Your current result will be replaced. If you want to keep it, save your results code or print it first.', as_resume:'Continue where I stopped', as_see_res:'See my results', as_time:'About 12–15 minutes · 54 questions', as_priv:'Stays on your device', as_step:'Step', as_finish:'See my results',
  rs_t:'The research behind it', rs_p:'The assessment combines well-known ideas from career psychology:',
  rs_1:'Holland’s RIASEC theory (J. Holland, 1959/1997): people and careers can be described by six interest types. The U.S. O*NET Interest Profiler is built on it.',
  rs_2:'Super’s life-span theory (D. Super, 1990): career choice develops over time, so we show routes after Class 10 and Class 12 separately.',
@@ -1013,10 +1044,10 @@ en: {
  rs_4:'Aptitude screening: short numerical, verbal, logical and spatial items, as in common differential-aptitude batteries.',
  rs_5:'Learning-style questions (VARK-type): used only for study tips, because the evidence that styles should decide careers is weak.',
  rs_note:'Important: this is an indicative guidance tool, not a psychometric diagnosis. Discuss results with a teacher, a career counsellor and your parents.',
- pf_title:'Tell us about your situation', pf_lead:'Good advice has to be realistic. These answers adapt costs, duration and scholarships — they are not judged and never leave your device.', pf_err:'Please choose your class (and stream, for Class 12).',
+ pf_title:'Tell us about your situation', pf_lead:'Good advice has to be realistic. These answers adapt costs, duration and scholarships — they are not judged and never leave your device.', pf_err:'Please choose your class (and stream, for Class 12).', as_steps_h:'The nine steps', dir_list_h:'Colleges', sch_list_h:'All scholarships', ab_more_h:'About this portal', pf0_title:'First, your class', pf0_lead:'This decides which roads we can show you. It takes ten seconds.', pf_req:'required', pf_part:'part {n} of 2', pf_opt:'All optional.', pf_opt_p:'Anything you skip is taken as typical, so you can come back and change it later.', pf_skip:'Skip these', pf_priv:'These answers stay on this device. They are never sent anywhere and nobody else sees them.',
  q_int:'How much would you enjoy…', sc1:'Hate it', sc2:'Dislike', sc3:'Neutral', sc4:'Like', sc5:'Love it',
  /* results */
- res_eyebrow:'Your career profile', res_title:'Here is what we found', res_code:'Your interest code:', res_none:'No results yet', res_none_p:'Complete the assessment to see your personal career profile.',
+ res_eyebrow:'Your career profile', res_title:'Your best-fit roads', res_lead:'Ranked from your answers. Open any career for courses, colleges, exams and cost.', res_detail:'My profile in detail', res_detail_h:'Interests, subjects, values, family, work style, learning and aptitude: the answers behind the careers above.', res_end_t:'Take the assessment again?', res_end_p:'Save your results code first. Starting again replaces this result.', why_here:'Fits your situation:', fw_cost:'within your budget', fw_time:'earning in about {n} yrs', fw_near:'can study near home', res_code:'Your interest code:', res_none:'No results yet', res_none_p:'Complete the assessment to see your personal career profile.',
  res_int:'Your interests', res_radar:'Radar chart of your six interest types', res_top3:'Your top interest types', res_apt:'Your aptitude', res_apt_h:'Quick screening — correct answers:',
  res_learn:'Learning style', res_learn_h:'Use this for study habits, not for choosing a career.', res_ctx:'Your situation',
  inc1:'income below ₹1 lakh', inc2:'income ₹1–2.5 lakh', inc3:'income ₹2.5–8 lakh', inc4:'income above ₹8 lakh',
@@ -1067,7 +1098,7 @@ en: {
  sch_rules:'4 rules for applying', loan_t:'Understand education loans', loan_p:'Banks give collateral-free education loans for recognised courses and many schemes offer interest support. Before borrowing, check the course’s placement record — borrow only what you can repay.',
  sch_note:'Schemes change often — see the latest list at your school, the District Welfare Office or',
  /* calendar */
- nt_title:'Latest official notifications', nt_pattern:'The usual yearly pattern', nt_lead:'Taken from the official websites and checked regularly. Always open the official notice before you act.', nt_checked:'Last checked', nt_stale:'These have not been re-checked for a while. Confirm every date on the official website.', nt_open:'Official notice', nt_none:'No current notifications. See the yearly pattern below.', nt_k_exam:'Exam', nt_k_apply:'Apply', nt_k_admit:'Admit card', nt_k_result:'Result', nt_k_notice:'Notice', nt_k_awaited:'Not announced', nt_today:'Today', nt_in:'in {n} days', nt_tomorrow:'Tomorrow', cal_title:'Big exams — yearly calendar', cal_lead:'Indicative months. Watch the official website every year.', cal_month:'Month', cal_exam:'Exam', cal_apply:'Applications (approx.)', cal_site:'Website', cal_now:'This month', cal_year:'Year-round',
+ nt_title:'Latest official notifications', nt_pattern:'The usual yearly pattern', nt_lead:'Taken from the official websites and checked regularly. Always open the official notice before you act.', nt_checked:'Last checked', nt_stale:'These have not been re-checked for a while. Confirm every date on the official website.', nt_open:'Official notice', nt_none:'No current notifications. See the yearly pattern below.', nt_k_exam:'Exam', nt_k_apply:'Apply', nt_k_admit:'Admit card', nt_k_result:'Result', nt_k_notice:'Notice', nt_k_awaited:'Not announced', nt_past:'date passed', nt_today:'Today', nt_in:'in {n} days', nt_tomorrow:'Tomorrow', cal_title:'Big exams — yearly calendar', cal_lead:'Indicative months. Watch the official website every year.', cal_month:'Month', cal_exam:'Exam', cal_apply:'Applications (approx.)', cal_site:'Website', cal_now:'This month', cal_year:'Year-round',
  tl_title:'Class-wise timeline', cal_note:'Dates change every year. This table only shows the general pattern — check the official website and school notice board for exact dates.',
  /* links */
  lnk_title:'Official government websites', lnk_lead:'Always apply only on official websites. Each link opens in a new tab.', lg_exam:'Exams & admissions', lg_job:'Jobs & forces', lg_learn:'Free learning & skills', lg_money:'Money & documents',
@@ -1102,10 +1133,10 @@ hi: {
  hw1:'रुचियाँ', hw1d:'हॉलैंड के RIASEC मॉडल पर आधारित 20 कथन — अधिकतर करियर-रुचि टेस्टों का शोध-आधार।', hw2:'क्षमता', hw2d:'8 तर्क-प्रश्न, साथ में आपके स्कूली विषयों के अंक।',
  hw3:'आपकी परिस्थिति', hw3d:'पारिवारिक बजट, ऋण पर सहमति, कमाई शुरू करने का समय, घर से दूरी, इंटरनेट।', hw4:'दो उत्तर', hw4d:'“सपनों” के करियर जो आप पर फबते हैं, और “व्यावहारिक” करियर जो आप व आपकी परिस्थिति दोनों के अनुकूल हैं।',
  hm_new:'नए ज़माने के करियर 2026', hm_up:'आने वाली परीक्षाएँ', hm_money:'फ़ीस आपको रोके नहीं', hm_money_p:'NSP, हरियाणा पोस्ट-मैट्रिक, INSPIRE, AICTE प्रगति, PM विद्यालक्ष्मी व अन्य — देखें कौन-सी आपके लिए है और आवेदन कैसे करें।',
- as_title:'लगभग 15 मिनट में अपनी दिशा खोजें', as_lead:'यह मार्गदर्शन का साधन है, परीक्षा नहीं। रुचियों के “सही” या “ग़लत” उत्तर नहीं होते — ईमानदारी से बताइए कि आपको क्या पसंद है, दूसरों की अपेक्षा नहीं।',
+ as_title:'12–15 मिनट में अपनी दिशा खोजें', as_lead:'यह मार्गदर्शन का साधन है, परीक्षा नहीं। रुचियों के “सही” या “ग़लत” उत्तर नहीं होते — ईमानदारी से बताइए कि आपको क्या पसंद है, दूसरों की अपेक्षा नहीं।',
  as_s1:'आपके बारे में', as_s1d:'11 छोटे चुनाव: कक्षा, स्ट्रीम, पारिवारिक बजट, परिवार की आशा। केवल सलाह को आपके अनुकूल बनाने हेतु।', as_s2:'रुचियाँ', as_s2d:'20 कथन — हर गतिविधि आपको कितनी पसंद आएगी?',
  as_s3:'क्षमता', as_s3d:'संख्या, तर्क, भाषा व स्थान-बोध पर 8 छोटे तर्क-प्रश्न — हर विद्यार्थी के लिए अलग सेट, सभी एक ही स्तर के।', as_s4:'सीखने का तरीक़ा', as_s4d:'आप कैसे सबसे अच्छा सीखते हैं — पढ़ाई के सुझावों हेतु 2 प्रश्न।',
- as_begin:'आकलन शुरू करें', as_restart:'फिर से शुरू करें', as_resume:'जहाँ छोड़ा था वहाँ से जारी रखें', as_see_res:'मेरे परिणाम देखें', as_time:'लगभग 12–15 मिनट · 54 प्रश्न', as_priv:'आपके डिवाइस पर ही रहता है', as_step:'चरण', as_finish:'परिणाम देखें',
+ as_begin:'आकलन शुरू करें', as_restart:'फिर से शुरू करें', restart_confirm:'फिर से शुरू करें? आपका अभी का परिणाम बदल जाएगा। उसे रखना है तो पहले परिणाम-कोड सहेजें या प्रिंट कर लें।', as_resume:'जहाँ छोड़ा था वहाँ से जारी रखें', as_see_res:'मेरे परिणाम देखें', as_time:'लगभग 12–15 मिनट · 54 प्रश्न', as_priv:'आपके डिवाइस पर ही रहता है', as_step:'चरण', as_finish:'परिणाम देखें',
  rs_t:'इसके पीछे का शोध', rs_p:'यह आकलन करियर-मनोविज्ञान के जाने-माने विचारों को जोड़ता है:',
  rs_1:'हॉलैंड का RIASEC सिद्धांत (जे. हॉलैंड, 1959/1997): लोगों व करियर को छह रुचि-प्रकारों से समझा जा सकता है। अमेरिका का O*NET Interest Profiler इसी पर बना है।',
  rs_2:'सुपर का जीवन-अवधि सिद्धांत (डी. सुपर, 1990): करियर का चुनाव समय के साथ विकसित होता है, इसलिए हम 10वीं व 12वीं के बाद के रास्ते अलग-अलग दिखाते हैं।',
@@ -1113,9 +1144,9 @@ hi: {
  rs_4:'क्षमता की जाँच: संख्यात्मक, भाषाई, तार्किक व स्थान-संबंधी छोटे प्रश्न, जैसे सामान्य अभिक्षमता-परीक्षणों में होते हैं।',
  rs_5:'सीखने के तरीक़े के प्रश्न (VARK-प्रकार): केवल पढ़ाई के सुझावों हेतु, क्योंकि करियर तय करने में सीखने के तरीक़ों के प्रभाव का प्रमाण कमज़ोर है।',
  rs_note:'ज़रूरी: यह एक सांकेतिक मार्गदर्शन साधन है, मनोवैज्ञानिक निदान नहीं। परिणामों पर शिक्षक, करियर काउंसलर और माता-पिता से चर्चा करें।',
- pf_title:'अपनी परिस्थिति बताइए', pf_lead:'अच्छी सलाह व्यावहारिक होनी चाहिए। ये उत्तर ख़र्च, अवधि व छात्रवृत्ति को अनुकूल बनाते हैं — इन पर कोई निर्णय नहीं होता और ये आपके डिवाइस से बाहर नहीं जाते।', pf_err:'कृपया अपनी कक्षा (व 12वीं के लिए स्ट्रीम) चुनें।',
+ pf_title:'अपनी परिस्थिति बताइए', pf_lead:'अच्छी सलाह व्यावहारिक होनी चाहिए। ये उत्तर ख़र्च, अवधि व छात्रवृत्ति को अनुकूल बनाते हैं — इन पर कोई निर्णय नहीं होता और ये आपके डिवाइस से बाहर नहीं जाते।', pf_err:'कृपया अपनी कक्षा (व 12वीं के लिए स्ट्रीम) चुनें।', as_steps_h:'नौ चरण', dir_list_h:'कॉलेज', sch_list_h:'सभी छात्रवृत्तियाँ', ab_more_h:'इस पोर्टल के बारे में', pf0_title:'पहले, आपकी कक्षा', pf0_lead:'इसी से तय होता है कि कौन-से रास्ते दिखाए जाएँ। बस दस सेकंड लगेंगे।', pf_req:'ज़रूरी', pf_part:'भाग {n} / 2', pf_opt:'सभी वैकल्पिक।', pf_opt_p:'जो छोड़ेंगे उसे सामान्य मान लिया जाएगा — बाद में कभी भी बदल सकते हैं।', pf_skip:'इन्हें छोड़ें', pf_priv:'ये उत्तर इसी डिवाइस पर रहते हैं। ये कहीं नहीं भेजे जाते और कोई और इन्हें नहीं देखता।',
  q_int:'आपको कितना पसंद आएगा…', sc1:'बिल्कुल नहीं', sc2:'पसंद नहीं', sc3:'ठीक-ठाक', sc4:'पसंद', sc5:'बहुत पसंद',
- res_eyebrow:'आपकी करियर प्रोफ़ाइल', res_title:'हमें यह मिला', res_code:'आपका रुचि-कोड:', res_none:'अभी कोई परिणाम नहीं', res_none_p:'अपनी करियर प्रोफ़ाइल देखने के लिए आकलन पूरा करें।',
+ res_eyebrow:'आपकी करियर प्रोफ़ाइल', res_title:'आपके लिए सबसे उपयुक्त रास्ते', res_lead:'आपके उत्तरों के आधार पर क्रम से। किसी भी करियर को खोलें — कोर्स, कॉलेज, परीक्षा और ख़र्च।', res_detail:'मेरी प्रोफ़ाइल विस्तार से', res_detail_h:'रुचि, विषय, मूल्य, परिवार, कार्य-शैली, सीखने का तरीका और क्षमता — ऊपर के करियर इन्हीं उत्तरों से चुने गए।', res_end_t:'आकलन दोबारा करना है?', res_end_p:'पहले अपना परिणाम-कोड सहेज लें। दोबारा करने पर यह परिणाम बदल जाएगा।', why_here:'आपकी परिस्थिति में ठीक:', fw_cost:'आपके बजट में', fw_time:'लगभग {n} वर्ष में कमाई', fw_near:'घर के पास पढ़ाई संभव', res_code:'आपका रुचि-कोड:', res_none:'अभी कोई परिणाम नहीं', res_none_p:'अपनी करियर प्रोफ़ाइल देखने के लिए आकलन पूरा करें।',
  res_int:'आपकी रुचियाँ', res_radar:'आपके छह रुचि-प्रकारों का रेडार चार्ट', res_top3:'आपके शीर्ष रुचि-प्रकार', res_apt:'आपकी क्षमता', res_apt_h:'त्वरित जाँच — सही उत्तर:',
  res_learn:'सीखने का तरीक़ा', res_learn_h:'इसे पढ़ाई की आदतों के लिए उपयोग करें, करियर चुनने के लिए नहीं।', res_ctx:'आपकी परिस्थिति',
  inc1:'आय ₹1 लाख से कम', inc2:'आय ₹1–2.5 लाख', inc3:'आय ₹2.5–8 लाख', inc4:'आय ₹8 लाख से अधिक',
@@ -1160,7 +1191,7 @@ hi: {
  sch_hint:'कौन-सी योजनाएँ आपके लिए हैं, जानने हेतु करियर आकलन करें।', sch_mine_t:'मेरे उत्तरों के आधार पर योजनाएँ दिखाएँ', sch_mine:'मेरे लिए संभावित', likely:'आपके लिए संभावित', ask_inst:'संस्थान से पूछें।',
  sch_rules:'आवेदन के 4 नियम', loan_t:'शिक्षा-ऋण को समझें', loan_p:'मान्यता-प्राप्त कोर्स के लिए बैंक बिना गारंटी शिक्षा-ऋण देते हैं; कई योजनाओं में ब्याज-सहायता मिलती है। ऋण लेने से पहले कोर्स की प्लेसमेंट-वास्तविकता परखें — उतना ही लें जितना लौटा सकें।',
  sch_note:'योजनाएँ बदलती रहती हैं — नवीनतम सूची अपने विद्यालय, ज़िला कल्याण कार्यालय या',
- nt_title:'ताज़ा आधिकारिक सूचनाएँ', nt_pattern:'हर साल का सामान्य पैटर्न', nt_lead:'आधिकारिक वेबसाइटों से ली गईं और नियमित रूप से जाँची जाती हैं। कोई भी क़दम उठाने से पहले आधिकारिक सूचना ज़रूर खोलें।', nt_checked:'पिछली जाँच', nt_stale:'इन्हें कुछ समय से दोबारा नहीं जाँचा गया है। हर तिथि आधिकारिक वेबसाइट पर पक्की कर लें।', nt_open:'आधिकारिक सूचना', nt_none:'अभी कोई ताज़ा सूचना नहीं। नीचे वार्षिक पैटर्न देखें।', nt_k_exam:'परीक्षा', nt_k_apply:'आवेदन', nt_k_admit:'प्रवेश-पत्र', nt_k_result:'परिणाम', nt_k_notice:'सूचना', nt_k_awaited:'घोषणा बाक़ी', nt_today:'आज', nt_in:'{n} दिन में', nt_tomorrow:'कल', cal_title:'बड़ी परीक्षाओं का वार्षिक कैलेंडर', cal_lead:'सांकेतिक माह। हर वर्ष आधिकारिक वेबसाइट देखते रहें।', cal_month:'माह', cal_exam:'परीक्षा', cal_apply:'आवेदन (प्रायः)', cal_site:'वेबसाइट', cal_now:'इस माह', cal_year:'वर्ष भर',
+ nt_title:'ताज़ा आधिकारिक सूचनाएँ', nt_pattern:'हर साल का सामान्य पैटर्न', nt_lead:'आधिकारिक वेबसाइटों से ली गईं और नियमित रूप से जाँची जाती हैं। कोई भी क़दम उठाने से पहले आधिकारिक सूचना ज़रूर खोलें।', nt_checked:'पिछली जाँच', nt_stale:'इन्हें कुछ समय से दोबारा नहीं जाँचा गया है। हर तिथि आधिकारिक वेबसाइट पर पक्की कर लें।', nt_open:'आधिकारिक सूचना', nt_none:'अभी कोई ताज़ा सूचना नहीं। नीचे वार्षिक पैटर्न देखें।', nt_k_exam:'परीक्षा', nt_k_apply:'आवेदन', nt_k_admit:'प्रवेश-पत्र', nt_k_result:'परिणाम', nt_k_notice:'सूचना', nt_k_awaited:'घोषणा बाक़ी', nt_past:'तिथि बीत गई', nt_today:'आज', nt_in:'{n} दिन में', nt_tomorrow:'कल', cal_title:'बड़ी परीक्षाओं का वार्षिक कैलेंडर', cal_lead:'सांकेतिक माह। हर वर्ष आधिकारिक वेबसाइट देखते रहें।', cal_month:'माह', cal_exam:'परीक्षा', cal_apply:'आवेदन (प्रायः)', cal_site:'वेबसाइट', cal_now:'इस माह', cal_year:'वर्ष भर',
  tl_title:'कक्षा-वार समय-रेखा', cal_note:'तिथियाँ वर्ष-दर-वर्ष बदलती हैं; यह तालिका केवल सामान्य पैटर्न दिखाती है। सटीक तिथि हेतु संबंधित वेबसाइट व विद्यालय के सूचना-पट पर ध्यान दें।',
  lnk_title:'आधिकारिक सरकारी वेबसाइटें', lnk_lead:'आवेदन हमेशा केवल आधिकारिक वेबसाइट पर ही करें। हर लिंक नए टैब में खुलता है।', lg_exam:'परीक्षा व दाख़िला', lg_job:'नौकरी व सेना', lg_learn:'मुफ़्त पढ़ाई व कौशल', lg_money:'धन व दस्तावेज़',
  rules_t:'सफलता के 10 सुनहरे नियम',
@@ -3301,6 +3332,10 @@ window.FAM_FIELDS = {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
+  window.firstSentence = function (o) {          // first sentence of a bilingual text, ending in the script's own full stop
+    var x = L(o) || '', hi = App.lang === 'hi', cut = x.split(hi ? /।\s|\.\s/ : /\.\s/)[0];
+    return cut === x ? x : cut + (hi && x.charAt(cut.length) === '।' ? '।' : '.');
+  };
   window.byId = function (list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; };
   window.ext = function (url, label, cls) {       // external link (opens in new tab)
     return '<a class="' + (cls || 'lnk') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ' + icon('ext') + '<span class="sr"> (' + t('newtab') + ')</span></a>';
@@ -3330,7 +3365,7 @@ window.FAM_FIELDS = {
     var view = App.views[r.name] || App.views.home;
     var main = document.getElementById('main');
     main.innerHTML = view(r.args);
-    var tk = { career: 'nav_careers', results: 'nav_assess', scholarships: 'nav_sch', calendar: 'nav_cal', branch: 'nav_tree', school: 'hm_school', certificate: 'cert_title' }[r.name] || 'nav_' + r.name;
+    var tk = { career: 'nav_careers', results: 'res_eyebrow', scholarships: 'nav_sch', calendar: 'nav_cal', branch: 'nav_tree', school: 'hm_school', certificate: 'cert_title' }[r.name] || 'nav_' + r.name;
     document.title = t('site_title') + ' • ' + (r.name === 'home' ? t('site_sub') : t(tk));
     document.documentElement.lang = App.lang === 'hi' ? 'hi' : 'en';
     document.documentElement.style.setProperty('--fs', App.fs);
@@ -3339,14 +3374,24 @@ window.FAM_FIELDS = {
   };
 
   App.rerender = function (keepScroll) {
-    var y = window.scrollY; App.render(); if (keepScroll) window.scrollTo(0, y);
+    var y = window.scrollY, a = document.activeElement, sel = null;
+    if (keepScroll && a && a !== document.body && a.getAttribute && a.getAttribute('data-act')) {   // put keyboard focus back on the same control
+      sel = '[data-act="' + a.getAttribute('data-act') + '"]' + ['data-f', 'data-v'].map(function (k) { var v = a.getAttribute(k); return v == null ? '' : '[' + k + '="' + v.replace(/["\\]/g, '\\$&') + '"]'; }).join('');
+    }
+    App.render(); if (keepScroll) window.scrollTo(0, y);
+    if (sel) { try { var n = document.querySelector(sel); if (n) n.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  App.focusMain = function (s) {                         // after a step change, move focus to the new heading (screen readers read it)
+    var h = document.querySelector('#main ' + (s || 'h1')); if (!h) return;
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
   };
 
   App.chrome = function (active) {
     var on = function (k) { return active === k || (active === 'results' && k === 'assess') || (active === 'career' && k === 'careers') || (active === 'branch' && k === 'tree'); };
     var link = function (n) { return '<a href="#/' + n[0] + '"' + (on(n[0]) ? ' aria-current="page" class="on"' : '') + '>' + t(n[1]) + '</a>'; };
     var groups = NAVG.map(function (g) { return '<div class="navg"><span>' + t(g[0]) + '</span>' + g[1].map(link).join('') + '</div>'; }).join('');
-    var brand = function (id) { return '<a class="brand" href="#/"' + (id ? ' id="' + id + '"' : '') + '><img src="' + window.EMBLEM + '" alt="" width="32" height="40"><span class="brand-t"><b>' + t('site_title') + '</b><small>' + t('gov') + '</small></span></a>'; };
+    var brand = function (id) { return '<a class="brand" href="#/"' + (id ? ' id="' + id + '"' : '') + '><img src="' + window.EMBLEM + '" alt="" width="32" height="40"><span class="brand-t"><b>' + t('site_title').split(' – ').map(function (h) { return '<span class="nw">' + h + '</span>'; }).join(' – ') + '</b><small>' + t('gov') + '</small></span></a>'; };
     var lang = '<div class="lang" role="group" aria-label="Language / भाषा">' +
       '<button data-act="lang" data-v="hi" class="' + (App.lang === 'hi' ? 'on' : '') + '" aria-pressed="' + (App.lang === 'hi') + '" lang="hi">हिन्दी</button>' +
       '<button data-act="lang" data-v="en" class="' + (App.lang === 'en' ? 'on' : '') + '" aria-pressed="' + (App.lang === 'en') + '">English</button></div>';
@@ -3421,6 +3466,14 @@ window.FAM_FIELDS = {
     var sh = document.getElementById('navsheet');
     if (e.key === 'Escape' && sh && sh.classList.contains('open')) App.actions.menu();
   });
+  document.addEventListener('keydown', function (e) {          // arrow keys move between the choices of one question (Space / Enter picks)
+    var r = e.target.closest && e.target.closest('[role=radio]'), g = r && r.closest('[role=radiogroup]');
+    if (!g || e.altKey || e.ctrlKey || e.metaKey) return;
+    var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -99, End: 99 }[e.key]; if (!d) return;
+    var all = [].slice.call(g.querySelectorAll('[role=radio]')), i = all.indexOf(r);
+    var n = all[d === 99 ? all.length - 1 : d === -99 ? 0 : (i + d + all.length) % all.length];
+    if (n) { e.preventDefault(); n.focus(); }
+  });
   App.actions.print = function () { window.print(); };
   App.actions.more = function (el) {
     var box = el.parentNode, open = !box.classList.contains('open');
@@ -3470,7 +3523,10 @@ window.FAM_FIELDS = {
   function toLink(r) { return { g: r.group, ico: r.ico || '', name: both(r.name_en, r.name_hi), url: r.url }; }
 
   API.init = function () {
-    API.ready = Promise.race([API.get('api/meta'), timeout(3000)]).then(function (meta) {
+    API.ready = Promise.race([API.get('data/site.json'), timeout(3000)]).then(function (site) {   // static hosting says backend:false, the Node server says true
+      if (!site || !site.backend) throw new Error('static');
+      return Promise.race([API.get('api/meta'), timeout(3000)]);
+    }).then(function (meta) {
       API.online = true; API.meta = meta;
       return Promise.all([API.get('api/public/scholarships'), API.get('api/public/links')]).then(function (res) {
         if (res[0].length) fill(window.SCHOLARSHIPS, res[0].map(toScholarship));
@@ -3571,12 +3627,12 @@ window.FAM_FIELDS = {
     var started = A.step !== 'intro' || Object.keys(A.ans).length;
     var steps = [['', 'as_s1', 'as_s1d'], ['', 'as_sub', 'as_subd'], ['', 'as_s2', 'as_s2d'], ['', 'as_val', 'as_vald'], ['', 'as_per', 'as_perd'], ['', 'as_ctx', 'as_ctxd'], ['', 'as_s3', 'as_s3d'], ['', 'as_s4', 'as_s4d'], ['', 'as_rd', 'as_rdd']];
     return '<section class="page-hero"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('as_title') + '</h1><p class="lead">' + t('as_lead') + '</p></div></section>' +
-      '<div class="wrap section"><div class="ledger steps">' + steps.map(function (s, i) {
+      '<div class="wrap section"><h2 class="vh">' + t('as_steps_h') + '</h2><div class="ledger steps">' + steps.map(function (s, i) {
         return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div class="ico-tile">' + s[0] + '</div><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
       }).join('') + '</div>' +
-      '<div class="cta-row"><button class="btn btn-lg" data-act="a_start">' + (started ? t('as_restart') : t('as_begin')) + ' ' + icon('arrow') + '</button>' +
+      '<div class="cta-row">' + (A.step === 'done' ? '<a class="btn btn-lg" href="#/results">' + t('as_see_res') + ' ' + icon('arrow') + '</a><button class="btn btn-ghost btn-lg" data-act="a_start">' + t('as_restart') + '</button>'
+        : '<button class="btn btn-lg" data-act="a_start">' + (started ? t('as_restart') : t('as_begin')) + ' ' + icon('arrow') + '</button>') +
       (started && A.step !== 'done' && A.step !== 'intro' ? '<button class="btn btn-ghost btn-lg" data-act="a_resume">' + t('as_resume') + '</button>' : '') +
-      (A.step === 'done' ? '<a class="btn btn-ghost btn-lg" href="#/results">' + t('as_see_res') + '</a>' : '') +
       (started ? '<button class="btn btn-ghost btn-lg" data-act="a_clear">' + t('clear_data') + '</button>' : '') +
       '<span class="muted">' + t('as_time') + ' · ' + t('as_priv') + '</span></div>' + restoreCard() +
       '<div class="card research"><h3>' + t('rs_t') + '</h3><p>' + t('rs_p') + '</p><ul>' +
@@ -3584,18 +3640,23 @@ window.FAM_FIELDS = {
       '<p class="note">' + t('rs_note') + '</p></div></div>';
   }
 
+  var PF_REQ = { cls: 1, stream: 1 };                   // page 1 of the profile: required; page 2: optional situation
   function profileView() {
-    var p = A.profile;
-    var html = '<section class="page-hero slim"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('pf_title') + '</h1><p class="step-of">' + t('as_step') + ' 1 / ' + (SEC_ORDER.length + 1) + '</p><p class="lead">' + t('pf_lead') + '</p></div></section><div class="wrap section"><div class="card form">';
+    var p = A.profile, pg = A.pf === 1 ? 1 : 0;
+    var html = '<section class="page-hero slim"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t(pg ? 'pf_title' : 'pf0_title') + '</h1><p class="step-of">' + t('as_step') + ' 1 / ' + (SEC_ORDER.length + 1) + ' · ' + t('pf_part').replace('{n}', pg + 1) + '</p><p class="lead">' + t(pg ? 'pf_lead' : 'pf0_lead') + '</p>' +
+      (pg ? '<p class="pf-opt"><b>' + t('pf_opt') + '</b> ' + t('pf_opt_p') + '</p>' : '') + '</div></section><div class="wrap section"><div class="card form">';
     PROFILE_FIELDS.forEach(function (f) {
+      if (!PF_REQ[f.id] !== !!pg) return;
       if (f.only) { for (var k in f.only) if (p[k] !== f.only[k]) return; }
-      html += '<fieldset><legend>' + L(f.q) + '</legend>' + (f.hint ? '<p class="hint">' + L(f.hint) + '</p>' : '') + '<div class="chips" role="radiogroup">' +
+      html += '<fieldset><legend>' + L(f.q) + (pg ? '' : ' <span class="req">' + t('pf_req') + '</span>') + '</legend>' + (f.hint ? '<p class="hint">' + L(f.hint) + '</p>' : '') + '<div class="chips" role="radiogroup">' +
         f.o.map(function (o) {
           var on = p[f.id] === o[0];
           return '<button type="button" role="radio" aria-checked="' + on + '" class="chip' + (on ? ' on' : '') + '" data-act="a_prof" data-f="' + f.id + '" data-v="' + o[0] + '">' + L(o[1]) + '</button>';
         }).join('') + '</div></fieldset>';
     });
-    html += '<p id="pf_err" class="err" role="alert" hidden>' + t('pf_err') + '</p><div class="cta-row"><button class="btn btn-ghost" data-act="a_home">' + icon('back') + ' ' + t('back') + '</button><button class="btn btn-lg" data-act="a_prof_next">' + t('next') + ' ' + icon('arrow') + '</button></div></div></div>';
+    html += pg
+      ? '<div class="cta-row"><button class="btn btn-ghost" data-act="a_prof_back">' + icon('back') + ' ' + t('back') + '</button><button class="btn btn-ghost" data-act="a_prof_skip">' + t('pf_skip') + '</button><button class="btn btn-lg" data-act="a_prof_next">' + t('next') + ' ' + icon('arrow') + '</button></div><p class="note">' + t('pf_priv') + '</p></div></div>'
+      : '<p id="pf_err" class="err" role="alert" hidden>' + t('pf_err') + '</p><div class="cta-row"><button class="btn btn-ghost" data-act="a_home">' + icon('back') + ' ' + t('back') + '</button><button class="btn btn-lg" data-act="a_prof_next">' + t('next') + ' ' + icon('arrow') + '</button></div></div></div>';
     return html;
   }
 
@@ -3655,7 +3716,7 @@ window.FAM_FIELDS = {
 
   /* ----------------------------- actions ----------------------------- */
   var ac = App.actions;
-  ac.a_start = function () { A.step = 'profile'; A.i = 0; A.ans = {}; A.aptSeed = newSeed(); save(); App.rerender(); window.scrollTo(0, 0); };
+  ac.a_start = function () { if (A.step === 'done' && !window.confirm(t('restart_confirm'))) return; A.step = 'profile'; A.pf = 0; A.i = 0; A.ans = {}; A.aptSeed = newSeed(); save(); App.rerender(); window.scrollTo(0, 0); };
   ac.a_resume = function () { App.rerender(); window.scrollTo(0, 0); };
   ac.a_clear = function () { if (window.confirm(t('clear_confirm'))) { wipe(); if (App.resetAll) App.resetAll(); App.go('assess'); App.render(); window.scrollTo(0, 0); } };
   ac.a_home = function () { A.step = 'intro'; save(); App.rerender(); };
@@ -3750,9 +3811,12 @@ window.FAM_FIELDS = {
   };
   ac.a_prof_next = function () {
     var p = A.profile;
-    if (!p.cls || (p.cls === '12' && !p.stream)) { var e = document.getElementById('pf_err'); e.hidden = false; e.scrollIntoView({ block: 'center' }); return; }
-    A.step = 'q'; A.i = Math.min(A.i, NQ() - 1); save(); App.rerender(); window.scrollTo(0, 0);
+    if (!p.cls || (p.cls === '12' && !p.stream)) { A.pf = 0; save(); App.rerender(true); var e = document.getElementById('pf_err'); e.hidden = false; e.scrollIntoView({ block: 'center' }); return; }
+    if (A.pf !== 1) { A.pf = 1; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain(); return; }
+    A.step = 'q'; A.i = Math.min(A.i, NQ() - 1); save(); App.rerender(); window.scrollTo(0, 0); App.focusMain('h2.q');
   };
+  ac.a_prof_back = function () { A.pf = 0; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain(); };
+  ac.a_prof_skip = function () { ac.a_prof_next(); };     // unanswered situation questions fall back to DEF (typical) in P()
   ac.a_ans = function (el) {
     var q = queue()[A.i], dt = Date.now() - (A.shownAt || 0);
     if (A.ans[q.key] == null && dt > 0) { A.nAns = (A.nAns || 0) + 1; if (dt < 900) A.fast = (A.fast || 0) + 1; }   // under 0.9 s = no time to read
@@ -3769,9 +3833,9 @@ window.FAM_FIELDS = {
     var Q = queue(), v = A.ans[Q[A.i].key];
     if (v == null || (Q[A.i].type === 'pick3' && v.length < 3)) return;
     if (A.i >= Q.length - 1) { A.step = 'done'; A.justDone = Date.now(); save(); App.go('results'); App.render(); window.scrollTo(0, 0); return; }
-    A.i++; save(); App.rerender(); window.scrollTo(0, 0);
+    A.i++; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain('h2.q');
   };
-  ac.a_back = function () { if (A.i === 0) { A.step = 'profile'; } else A.i--; save(); App.rerender(); window.scrollTo(0, 0); };
+  ac.a_back = function () { if (A.i === 0) { A.step = 'profile'; A.pf = 1; } else A.i--; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain(A.step === 'q' ? 'h2.q' : 'h1'); };
 
   /* ------------------------------ scoring ------------------------------ */
   var DEF = { income: '3', earn: 'mid', away: 'yes', loan: 'maybe', net: 'phone', gender: 'o', cat: 'gen', dis: 'n', fam: 'none' };
@@ -4011,11 +4075,21 @@ window.FAM_FIELDS = {
     var cxn = function () { return (s.no || []).map(function (k) { var it = WORK_CONTEXT_ITEMS.filter(function (x) { return x.k === k; })[0]; return it ? L(it.n) : k; }).join(', '); };
     var warn = s.why.filter(function (w) { return kind === 'prac' || w === 'marks' || w === 'ctx' || w === 'long'; });
     if (s.p >= 70) { var tk = ((CAREER_TRAITS[c.id] || [''])[0] || '').split('').filter(function (k) { return compute().trait[k] >= 70; }); if (tk.length) notes.push('' + t('why_sty') + ' ' + tk.map(function (k) { return L(TRAIT_NAMES[k]); }).join(', ')); }
+    if (kind === 'prac') { var fw = fitsSituation(c); if (fw.length) notes.push(t('why_here') + ' ' + fw.join(', ')); }
     if (warn.length) notes.push('' + warn.map(function (w) { return w === 'ctx' ? t('why_ctx').replace('{s}', cxn()) : t(wmap[w]).replace('{s}', s.weak.join(', ')); }).join(' · '));
     return '<a class="card rec" href="#/career/' + c.id + '"><div class="rec-h"><span class="ico-tile">' + c.ico + '</span><div><h4>' + L(c.name) + '</h4><span class="fit f' + (val >= 70 ? 3 : val >= 52 ? 2 : 1) + '">' + label + ' · ' + val + '%</span></div></div>' +
       '<div class="meter"><i style="width:' + val + '%"></i></div><p class="why">' + notes.join('<br>') + '</p><div class="minis">' + chips(s) + '</div></a>';
   }
 
+  /* the parts of the student's own situation that this career fits (only constraints the student actually has) */
+  function fitsSituation(c) {
+    var out = [], inc = +P('income'), a = { '1': 0, '2': 1, '3': 2, '4': 3 }[P('income')] + (P('loan') === 'yes' ? 1 : P('loan') === 'maybe' ? 0.5 : 0);
+    if (inc <= 2 && c.cost - 1 - a <= 0) out.push(t('fw_cost'));
+    var allowed = { soon: 2.5, mid: 4.5 }[P('earn')];
+    if (allowed && c.earn <= allowed) out.push(t('fw_time').replace('{n}', c.earn <= 1 ? '1' : c.earn));
+    if (P('away') !== 'yes' && !c.reloc) out.push(t('fw_near'));
+    return out;
+  }
   function oriLine(r) {
     var o = r.ori || {}, out = [];
     if (o.risk != null) out.push('<b>' + t('ori_risk') + ':</b> ' + t(['ori_r0', 'ori_r1', 'ori_r2'][o.risk]));
@@ -4034,6 +4108,9 @@ window.FAM_FIELDS = {
       '<p class="hint">' + (same ? '' + t('fam_same') : t('fam_diff').replace('{c}', top ? '<b>' + esc(L(top.name)) + '</b>' : '')) + '</p></div>';
   }
   App.radarSvg = function (r) { return radar(r); };
+  /* the folded profile prints in full, then folds back */
+  window.addEventListener('beforeprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.res-more:not([open])'), function (d) { d.open = true; d.setAttribute('data-pc', '1'); }); });
+  window.addEventListener('afterprint', function () { Array.prototype.forEach.call(document.querySelectorAll('details.res-more[data-pc]'), function (d) { d.open = false; d.removeAttribute('data-pc'); }); });
   App.fitFor = function (c) {
     if (A.step !== 'done') return null;
     var s = scoreAll([c], compute())[0];
@@ -4046,15 +4123,32 @@ window.FAM_FIELDS = {
     var ls = R.ls, NA = APT_BANK.size;             // aptitude questions asked
     var P1 = { income: ['', t('inc1'), t('inc2'), t('inc3'), t('inc4')][+P('income')] };
 
+    var codeTiles = r.code.split('').map(function (x) { return '<span class="cl-t"><b style="background:' + RIASEC[x].c + '">' + x + '</b>' + esc(L(RIASEC[x].name).split(' — ')[0]) + '</span>'; }).join('');
     html += '<section class="page-hero results-hero"><div class="wrap">' + crumb(t('res_eyebrow'), ['#/assess', t('nav_assess')]) + '<h1>' + t('res_title') + '</h1>' +
-      '<div class="code-line"><span>' + t('res_code') + '</span>' + r.code.split('').map(function (x) { return '<b style="background:' + RIASEC[x].c + '">' + x + '</b>'; }).join('') + '</div>' +
-      '<div class="cta-row no-print"><button class="btn" data-act="print">' + t('print') + '</button><a class="btn btn-light" href="#/certificate">' + t('cert_btn') + '</a><button class="btn btn-light" data-act="save_code">' + t('save_btn') + '</button>' + (App.shareButtons ? App.shareButtons('res', true) : '') + '<a class="btn btn-ghost-light" href="#/assess">↺ ' + t('retake') + '</a><button class="btn btn-ghost-light" data-act="a_clear">' + t('clear_data') + '</button></div></div></section>';
+      '<p class="lead">' + t('res_lead') + '</p>' +
+      '<div class="code-line"><span>' + t('res_code') + '</span>' + codeTiles + '</div>' +
+      '<div class="cta-row no-print"><button class="btn" data-act="print">' + icon('print') + t('print') + '</button><a class="btn btn-light" href="#/certificate">' + t('cert_btn') + '</a><button class="btn btn-light" data-act="save_code">' + t('save_btn') + '</button>' + (App.shareButtons ? App.shareButtons('res', true) : '') + '</div></div></section>';
 
     html += toastOnce() + '<div class="wrap"><div id="savebox" class="card savebox no-print" hidden><h3>' + t('save_t') + '</h3><p class="hint">' + t('save_p') + '</p>' +
       '<textarea readonly rows="3" aria-label="' + t('save_t') + '"></textarea><div class="cta-row"><button class="btn sm" data-act="copy_code">' + t('copy') + '</button><button class="btn btn-ghost sm" data-act="share_code">' + t('share_wa') + '</button></div></div></div>';
-    html += '<div class="wrap section">' +
+
+    /* the careers first: that is what the student came for */
+    var sit = '<div class="sit-strip"><b>' + t('res_ctx') + ':</b> ' + [t('cls_' + cls) + (A.profile.stream ? ' · ' + t('st_' + A.profile.stream) : ''), P1.income, t('earn_' + P('earn')), t('away_' + P('away'))].filter(Boolean).join(' · ') + '</div>';
+    html += '<div class="wrap section res-main">' +
       (r.flat ? '<div class="notice warn no-print">' + t('res_flat') + '</div>' : '') +
-      (r.careless ? '<div class="notice warn no-print">' + t('res_careless') + '</div>' : '') +
+      (r.careless ? '<div class="notice warn no-print">' + t('res_careless') + '</div>' : '');
+    if (cls === '10') {
+      var sk = R.streams, direct = R.direct;
+      html += '<h2 class="sec-t">' + t('res_stream') + '</h2><div class="card stream-card"><div class="stream-big">' + t('st_' + sk[0]) + '</div><p>' + t('res_stream_p') + (sk[1] ? ' ' + t('res_stream_2') + ' <b>' + t('st_' + sk[1]) + '</b>.' : '') + '</p>' +
+        (R.streamWeak ? '<p class="note">' + t('res_stream_marks').replace('{s}', R.streamWeak.join(', ')) + '</p>' : '') + '</div>' +
+        '<h2 class="sec-t">' + t('res_direct') + '</h2><p class="muted">' + t('res_direct_p') + '</p>' + sit + '<div class="grid g3">' + direct.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
+    }
+    html += '<h2 class="sec-t">' + t('res_dream') + '</h2><p class="muted">' + t('res_dream_p') + '</p><div class="grid g3">' + R.dream.map(function (s) { return recCard(s, r, 'dream'); }).join('') + '</div>' +
+      '<h2 class="sec-t">' + t('res_prac') + '</h2><p class="muted">' + t('res_prac_p') + '</p>' + (cls === '10' ? '' : sit) + '<div class="grid g3">' + R.prac.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
+    html += '<h3 class="sec-s">' + t('res_more') + '</h3><div class="pills">' + R.more.map(function (s) { return '<a class="pill" href="#/career/' + s.c.id + '">' + L(s.c.name) + '</a>'; }).join('') + '</div>';
+
+    /* the profile behind the careers, folded */
+    html += '<details class="res-more"><summary><span class="rm-t"><span class="rm-h">' + t('res_detail') + '</span><span class="hint">' + t('res_detail_h') + '</span></span>' + icon('chev') + '</summary>' +
       '<div class="grid g2 res-top">' +
       '<div class="card"><h3>' + t('res_int') + '</h3><div class="radar-wrap">' + radar(r) + '<div class="bars">' + r.order.map(function (x) { return bar(L(RIASEC[x].name).split(' — ')[0], r.ri[x], RIASEC[x].c); }).join('') + '</div></div></div>' +
       '<div class="card"><h3>' + t('res_top3') + '</h3>' + r.order.slice(0, 3).map(function (x) {
@@ -4064,8 +4158,6 @@ window.FAM_FIELDS = {
       '<div class="card"><h3>' + t('res_val') + '</h3><p class="hint">' + t('res_val_h') + '</p>' + oriLine(r) + '<div class="vals">' + R.topVals.map(function (k, i) {
         return '<div class="valrow"><b>' + (i + 1) + '</b><span>' + esc(L(VALUE_NAMES[k])) + '</span><small>' + esc(L(VALUES_ITEMS.filter(function (x) { return x[0] === k; })[0][1])) + '</small></div>';
       }).join('') + '</div></div>' +
-      '<div class="card"><h3>' + t('res_apt') + '</h3><p class="hint">' + t('res_apt_h') + ' ' + r.aptRight + ' / ' + r.aptTried + (r.aptTried < NA ? ' (' + (NA - r.aptTried) + ' ' + t('skipped') + ')' : '') + '</p>' +
-      Object.keys(r.apt).map(function (k) { return aptRow(L(APTITUDE_NAMES[k]), r.apt[k]); }).join('') + '<p class="hint">' + t('apt_note') + '</p></div>' +
       famCard(R) + '<div class="card sty"><h3>' + t('res_sty') + '</h3><p class="hint">' + t('res_sty_h') + '</p>' + 'OCEAS'.split('').map(function (k) {
         var v = r.trait[k]; if (v == null) return '';
         var lvl = v >= 70 ? 3 : v >= 45 ? 2 : 1;
@@ -4076,21 +4168,10 @@ window.FAM_FIELDS = {
         return (tops.length ? '<p class="sm">' + tops.map(function (k) { return '<b>' + esc(L(TRAIT_NAMES[k])) + ':</b> ' + esc(L(TRAIT_NAMES[k].d)); }).join('<br>') + '</p>' : '') +
           (nos.length ? '<p class="hint">' + t('res_ctx_no') + ' ' + nos.map(function (it) { return esc(L(it.n)); }).join(', ') + '</p>' : '');
       })() + '</div>' +
-      '<div class="card"><h3>' + t('res_learn') + ': ' + L(ls.name) + (r.lstyle2 ? ' + ' + L(LEARN_STYLES[r.lstyle2].name) : '') + '</h3><p>' + L(ls.tip) + (r.lstyle2 ? ' ' + L(LEARN_STYLES[r.lstyle2].tip) : '') + '</p><p class="hint">' + t('res_learn_h') + '</p>' +
-      '<p class="ctx"><b>' + t('res_ctx') + ':</b> ' + t('cls_' + cls) + (A.profile.stream ? ' · ' + t('st_' + A.profile.stream) : '') + ' · ' + t('earn_' + P('earn')) + ' · ' + t('away_' + P('away')) + '</p></div></div>';
-
-    if (cls === '10') {
-      var sk = R.streams, direct = R.direct;
-      html += '<h2 class="sec-t">' + t('res_stream') + '</h2><div class="card stream-card"><div class="stream-big">' + t('st_' + sk[0]) + '</div><p>' + t('res_stream_p') + (sk[1] ? ' ' + t('res_stream_2') + ' <b>' + t('st_' + sk[1]) + '</b>.' : '') + '</p>' +
-        (R.streamWeak ? '<p class="note">' + t('res_stream_marks').replace('{s}', R.streamWeak.join(', ')) + '</p>' : '') + '</div>' +
-        '<h2 class="sec-t">' + t('res_direct') + '</h2><p class="muted">' + t('res_direct_p') + '</p><div class="grid g3">' + direct.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>' +
-        '<h2 class="sec-t">' + t('res_dream') + '</h2><p class="muted">' + t('res_dream_p') + '</p><div class="grid g3">' + R.dream.map(function (s) { return recCard(s, r, 'dream'); }).join('') + '</div>' +
-        '<h2 class="sec-t">' + t('res_prac') + '</h2><p class="muted">' + t('res_prac_p') + '</p><div class="grid g3">' + R.prac.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
-    } else {
-      html += '<h2 class="sec-t">' + t('res_dream') + '</h2><p class="muted">' + t('res_dream_p') + '</p><div class="grid g3">' + R.dream.map(function (s) { return recCard(s, r, 'dream'); }).join('') + '</div>' +
-        '<h2 class="sec-t">' + t('res_prac') + '</h2><p class="muted">' + t('res_prac_p') + '</p><div class="grid g3">' + R.prac.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
-    }
-    html += '<h3 class="sec-s">' + t('res_more') + '</h3><div class="pills">' + R.more.map(function (s) { return '<a class="pill" href="#/career/' + s.c.id + '">' + L(s.c.name) + '</a>'; }).join('') + '</div>';
+      '<div class="card"><h3>' + t('res_learn') + ': ' + L(ls.name) + (r.lstyle2 ? ' + ' + L(LEARN_STYLES[r.lstyle2].name) : '') + '</h3><p>' + L(ls.tip) + (r.lstyle2 ? ' ' + L(LEARN_STYLES[r.lstyle2].tip) : '') + '</p><p class="hint">' + t('res_learn_h') + '</p></div>' +
+      '<div class="card"><h3>' + t('res_apt') + '</h3><p class="hint">' + t('res_apt_h') + ' ' + r.aptRight + ' / ' + r.aptTried + (r.aptTried < NA ? ' (' + (NA - r.aptTried) + ' ' + t('skipped') + ')' : '') + '</p>' +
+      Object.keys(r.apt).map(function (k) { return aptRow(L(APTITUDE_NAMES[k]), r.apt[k]); }).join('') + '<p class="hint">' + t('apt_note') + '</p></div>' +
+      '</div></details>';
 
     /* scholarships */
     var ms = R.sch;
@@ -4100,7 +4181,8 @@ window.FAM_FIELDS = {
 
     /* next steps — chosen by readiness stage */
     html += '<h2 class="sec-t">' + t('res_next') + '</h2><p class="muted">' + t('res_stage') + ' <b>' + esc(L(R.stage)) + '</b> — ' + t('res_stage_' + r.rd) + '</p><ol class="next card">' + R.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-      '<div class="notice">' + t('res_disc') + '</div></div>';
+      '<div class="notice">' + t('res_disc') + '</div>' +
+      '<div class="card res-end no-print"><h3>' + t('res_end_t') + '</h3><p class="hint">' + t('res_end_p') + '</p><div class="cta-row"><a class="btn btn-ghost" href="#/assess">↺ ' + t('retake') + '</a><button class="btn btn-ghost" data-act="a_clear">' + t('clear_data') + '</button></div></div></div>';
     return html;
   };
 })();
@@ -4311,7 +4393,7 @@ window.FAM_FIELDS = {
     });
     if (!list.length) return '<div class="card empty"><h3>' + t('none') + '</h3></div>';
     var card = function (c) {
-      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + L(c.about).split('. ')[0] + '.</p>' +
+      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + firstSentence(c.about) + '</p>' +
         '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div><div class="codes">' + code(c.ri) + '</div></a>';
     };
     return '<p class="muted dir-count">' + list.length + ' ' + t('n_careers') + '</p>' + CGROUPS.map(function (g) {
@@ -4397,7 +4479,7 @@ window.FAM_FIELDS = {
     return hero(t('nav_sch'), t('sch_title'), t('sch_lead')) + '<div class="wrap section">' +
       (has ? '<div class="card tog"><span>' + t('sch_mine_t') + '</span>' + chipRow([[false, t('all')], [true, t('sch_mine')]].map(function (x) { return [String(x[0]), x[1]]; }), String(F.sch.mine), 'sch_tog') + '</div>' :
         '<div class="notice">' + t('sch_hint') + ' <a href="#/assess">' + t('hm_cta1') + ' ' + icon('arrow') + '</a></div>') +
-      '<div class="grid g2">' + list.map(function (x) {
+      '<h2 class="vh">' + t('sch_list_h') + '</h2><div class="grid g2">' + list.map(function (x) {
         var s = x.s, m = x.m;
         return '<article class="card sch' + (m && m.score > 0 ? ' hi' : '') + '"><div class="sch-h"><h3>' + L(s.name) + '</h3>' + (m && m.score > 0 ? '<span class="badge">' + t('likely') + '</span>' : '') + '</div><p>' + L(s.who) + '</p>' +
           (m && m.reasons.length ? '<div class="minis">' + m.reasons.map(function (k) { return '<span class="mini ok">' + icon('check') + t(k) + '</span>'; }).join('') + (m.later ? '<span class="mini">' + t('sm_later') + '</span>' : '') + '</div>' : '') +
@@ -4428,24 +4510,24 @@ window.FAM_FIELDS = {
     var today = isoToday(), items = NOTICES.items.filter(function (x) { return !x.until || x.until >= today; });
     items.sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : (a.date || '9999') > (b.date || '9999') ? 1 : 0; });
     var stale = daysBetween(NOTICES.checked, today) > 10;
-    return '<section class="ntc"><h2 class="sec-t">📢 ' + t('nt_title') + '</h2><p class="muted">' + t('nt_lead') + ' <b>' + t('nt_checked') + ': ' + esc(niceDate(NOTICES.checked)) + '</b></p>' +
+    return '<section class="ntc"><h2 class="sec-t">' + t('nt_title') + '</h2><p class="muted">' + t('nt_lead') + ' <b>' + t('nt_checked') + ': ' + esc(niceDate(NOTICES.checked)) + '</b></p>' +
       (stale ? '<div class="notice warn">⚠️ ' + t('nt_stale') + '</div>' : '') +
       (items.length ? '<div class="grid g2">' + items.map(function (x) {
         var n = x.date ? daysBetween(today, x.date) : null;
-        var when = x.date ? esc(niceDate(x.date)) + (n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
+        var when = x.date ? esc(niceDate(x.date)) + (n < 0 ? ' · ' + t('nt_past') : n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
         return '<article class="card ntc-i' + (n != null && n >= 0 && n <= 7 ? ' soon' : '') + '"><div class="ntc-h"><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span>' + (when ? '<span class="ntc-d">' + when + '</span>' : '') + '</div>' +
           '<h3>' + esc(L(x.exam)) + '</h3><p>' + esc(L(x.text)) + '</p><p class="ntc-s">' + ext(x.url, t('nt_open')) + ' <span class="hint">' + esc(x.source) + '</span></p></article>';
       }).join('') + '</div>' : '<div class="card empty"><p>' + t('nt_none') + '</p></div>') + '</section>';
   }
   V.calendar = function () {
     var m = new Date().getMonth() + 1;
-    return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">🗓️ ' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
+    return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
       CALENDAR.map(function (r) {
         var now = r.m.indexOf(m) > -1;
         var mon = r.m.length ? (r.m.length === 1 ? MONTHS[App.lang][r.m[0] - 1] : MONTHS[App.lang][r.m[0] - 1] + ' – ' + MONTHS[App.lang][r.m[r.m.length - 1] - 1]) : t('cal_year');
         return '<tr' + (now ? ' class="now"' : '') + '><td data-l="' + t('cal_month') + '"><b>' + mon + '</b>' + (now ? ' <span class="badge">' + t('cal_now') + '</span>' : '') + '</td><td data-l="' + t('cal_exam') + '">' + L(r.exam) + '</td><td data-l="' + t('cal_apply') + '">' + L(r.apply) + '</td><td data-l="' + t('cal_site') + '">' + r.site.map(function (s) { return ext(s[1], s[0]); }).join('<br>') + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
-      '<h2 class="sec-t">' + t('tl_title') + '</h2><div class="timeline">' + TIMELINE.map(function (x, i) { return '<div class="tl"><span>' + (i + 1) + '</span><h4>' + L(x.t) + '</h4><p>' + L(x.d) + '</p></div>'; }).join('') + '</div>' +
+      '<h2 class="sec-t">' + t('tl_title') + '</h2><div class="timeline">' + TIMELINE.map(function (x, i) { return '<div class="tl"><span>' + (i + 1) + '</span><h3>' + L(x.t) + '</h3><p>' + L(x.d) + '</p></div>'; }).join('') + '</div>' +
       '<div class="notice">' + t('cal_note') + '</div></div>';
   };
 
@@ -4463,7 +4545,7 @@ window.FAM_FIELDS = {
 
   /* ------------------------------ ABOUT ------------------------------ */
   V.about = function () {
-    return hero(t('nav_about'), t('ab_title'), t('ab_lead')) + '<div class="wrap section"><div class="grid g2"><div class="card"><h3>' + t('ab_init') + '</h3><p>' + t('ab_init_p') + '</p></div>' +
+    return hero(t('nav_about'), t('ab_title'), t('ab_lead')) + '<div class="wrap section"><h2 class="vh">' + t('ab_more_h') + '</h2><div class="grid g2"><div class="card"><h3>' + t('ab_init') + '</h3><p>' + t('ab_init_p') + '</p></div>' +
       '<div class="card"><h3>' + t('ab_priv') + '</h3><p>' + t('ab_priv_p') + '</p></div>' +
       '<div class="card"><h3>' + t('ab_a11y') + '</h3><p>' + t('ab_a11y_p') + '</p></div>' +
       '<div class="card"><h3>' + t('rs_t') + '</h3><ul>' + ['rs_1', 'rs_2', 'rs_3', 'rs_4', 'rs_5'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul><p class="note">' + t('rs_note') + '</p></div></div>' +
@@ -4504,7 +4586,7 @@ window.FAM_FIELDS = {
     var html = '<section class="page-hero"><div class="wrap">' + crumb(t('nav_colleges')) + '<h1>' + t('dir_title') + '</h1><p class="lead">' + t('dir_lead') + '</p></div></section><div class="wrap section">' +
       chipRow([['colleges', '' + t('tab_col')], ['schools', '' + t('tab_sch')]], F.dir, 'dir_tab');
     if (onS && !API.online) {
-      return html + '<div class="card empty">' + (API.checked ? '<h3>' + t('dir_offline_t') + '</h3><p>' + t('dir_offline_p') + '</p>' : '<h3>' + t('loading') + '</h3>') + '</div></div>';
+      return html + '<div class="card empty">' + (API.checked ? '<h2>' + t('dir_offline_t') + '</h2><p>' + t('dir_offline_p') + '</p>' : '<h2>' + t('loading') + '</h2>') + '</div></div>';
     }
     html += '<div class="filters card"><label class="search"><span class="sr">' + t('search') + '</span><input type="search" value="' + esc(f.q) + '" placeholder="' + t(onS ? 'dir_q_sch' : 'col_search') + '" data-input="dir_q"></label>';
     if (onS) {
@@ -4517,7 +4599,7 @@ window.FAM_FIELDS = {
         (API.online ? '<div class="frow sel-row">' + select('district', f.district, t('all_districts'), M && M.collegeDistricts) + '</div>' : '') +
         '<div class="frow"><span>' + t('col_type') + '</span>' + chipRow(types, f.type, 'col_t') + '</div>';
     }
-    html += '</div><p class="muted dir-count" id="dircount" aria-live="polite"></p><div id="dirlist" aria-live="polite"></div><div id="dirpg"></div>';
+    html += '</div><p class="muted dir-count" id="dircount" aria-live="polite"></p><h2 class="vh">' + t('dir_list_h') + '</h2><div id="dirlist" aria-live="polite"></div><div id="dirpg"></div>';
     var asof = M ? (onS ? M.schoolsAsOf : M.collegesAsOf) : '';
     html += '<div class="notice">' + (onS ? t('src_sch') : (API.online ? t('src_col') : t('col_note'))) + (API.online && asof ? ' <b>' + t('asof') + ': ' + fmtDate(asof) + '</b>.' : '') + ' ' + t('verify_note') + ' ' +
       (onS ? ext('https://schooleducationharyana.gov.in', 'schooleducationharyana.gov.in') : ext('https://admissions.highereduhry.ac.in', 'admissions.highereduhry.ac.in')) + '</div></div>';
@@ -4694,7 +4776,7 @@ window.FAM_FIELDS = {
 
     html += '<h2 class="sec-t">' + t('br_all') + ' (' + careers.length + ')</h2><p class="muted">' + t('br_all_p') + '</p><div class="grid g2 br-careers">' + careers.map(function (c) {
       var fit = done ? App.fitFor(c) : null;
-      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + esc(L(c.name)) + '</h3><small>' + esc(L(c.dur)) + '</small></div></div><p>' + esc(L(c.about).split('. ')[0]) + '.</p>' +
+      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + esc(L(c.name)) + '</h3><small>' + esc(L(c.dur)) + '</small></div></div><p>' + esc(firstSentence(c.about)) + '</p>' +
         '<p class="mini-row"><small>' + t('f_elig') + '</small> ' + esc(L(c.elig)) + '</p><p class="mini-row"><small>' + t('f_exam') + '</small> ' + esc(L(c.exams)) + '</p>' +
         '<div class="minis"><span class="mini">' + costTxt(c.cost) + '</span><span class="mini">' + (c.earn <= 1 ? '≤1' : c.earn) + ' ' + t('yrs') + '</span>' + (fit ? '<span class="mini ok">' + t('your_fit') + ' ' + fit.prac + '%</span>' : '') + '</div><span class="go">' + t('br_read') + ' ' + icon('arrow') + '</span></a>';
     }).join('') + '</div>';
@@ -4744,7 +4826,7 @@ window.FAM_FIELDS = {
       '<ol class="steps">' + steps.map(function (k, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + t(k) + '</b><p>' + t(k + 'd') + '</p></div></li>'; }).join('') + '</ol>' +
       '<div class="notice priv">' + t('sc_priv') + '</div>';
     if (!API.online) {
-      return html + '<div class="card empty"><h3>' + (API.checked ? '' + t('sc_off_t') : '' + t('loading')) + '</h3>' + (API.checked ? '<p>' + t('sc_off_p') + '</p>' : '') + '</div></div>';
+      return html + '<div class="card empty"><h2>' + (API.checked ? '' + t('sc_off_t') : '' + t('loading')) + '</h2>' + (API.checked ? '<p>' + t('sc_off_p') + '</p>' : '') + '</div></div>';
     }
     if (done) {
       return html + '<div class="card success"><div class="ok-ico">' + icon('check') + '</div><h2>' + t('sc_done') + '</h2><p>' + t('sc_ref') + '</p><div class="refid">' + esc(done) + '</div><p class="hint">' + t('sc_done_p') + '</p>' +
@@ -4941,15 +5023,13 @@ window.FAM_FIELDS = {
     return '<div class="pb"><span>' + esc(label) + '</span><i><u style="width:' + (lvl * 33) + '%;background:' + col + '"></u></i><b>' + esc(t(b)) + '</b></div>';
   }
   function fitWord(v) { return esc(t(v >= 70 ? 'fit_great' : v >= 52 ? 'fit_good' : 'fit_poss')); }
-  /* one list, no dream / practical split: every suggested career with what it is, how long, cost and how to get in */
-  function careerList(R) {
-    var seen = {}, all = R.dream.concat(R.prac, R.more || []).filter(function (s) { return seen[s.c.id] ? false : (seen[s.c.id] = 1); });
-    all.sort(function (a, b) { return (b.dream + b.prac) - (a.dream + a.prac); });
-    return all.slice(0, 8);
+  /* the same two lists as the results screen, with the same fit word and percentage */
+  function careerCol(R, kind) {
+    return '<div class="clc"><h4>' + esc(t(kind === 'prac' ? 'res_prac' : 'res_dream').split(' — ')[0]) + '</h4><ul>' + R[kind].map(function (s) { return careerRow(s, kind); }).join('') + '</ul></div>';
   }
-  function careerRow(s) {
-    var c = s.c, v = Math.round((s.dream + s.prac) / 2);
-    return '<li><span class="ci">' + c.ico + '</span><div><b>' + esc(L(c.name)) + ' <em>' + fitWord(v) + '</em></b><p>' + esc(L(c.about)) + '</p>' +
+  function careerRow(s, kind) {
+    var c = s.c, v = Math.round(kind === 'prac' ? s.prac : s.dream);
+    return '<li><span class="ci">' + c.ico + '</span><div><b>' + esc(L(c.name)) + ' <em>' + fitWord(v) + ' · ' + v + '%</em></b><p>' + esc(L(c.about)) + '</p>' +
       '<small>' + esc(L(c.dur)) + ' · ' + ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][c.cost] + (c.exams ? ' · ' + esc(L(c.exams)) : '') + '</small></div></li>';
   }
   function back(c, R) {
@@ -4971,7 +5051,7 @@ window.FAM_FIELDS = {
       '<section class="bx"><h3>' + esc(t('res_int')) + '</h3><div class="rw"><div class="rdr">' + App.radarSvg(r) + '</div><div class="t3s">' + top3 + '</div></div></section>' +
       '<section class="bx"><h3>' + esc(t('res_apt')) + '</h3>' + apt + '<p class="sm"><b>' + esc(t('res_sub')) + ':</b> ' + subs + '</p><p class="sm"><b>' + esc(t('res_val')) + ':</b> ' + vals + '</p><h3 class="mt">' + esc(t('res_learn')) + ': ' + esc(L(ls.name)) + '</h3><p class="sm">' + esc(L(ls.tip)) + '</p></section>' +
       '</div>' + streamLine +
-      '<section class="bx careers"><h3>' + esc(L({ en: 'Careers that suit you', hi: 'आपके लिए उपयुक्त करियर' })) + ' <small>' + esc(L({ en: '— best match first', hi: '— सबसे उपयुक्त पहले' })) + '</small></h3><ul class="cl2">' + careerList(R).map(careerRow).join('') + '</ul></section>' +
+      '<section class="bx careers"><h3>' + esc(L({ en: 'Careers that suit you', hi: 'आपके लिए उपयुक्त करियर' })) + ' <small>' + esc(L({ en: '— best match first', hi: '— सबसे उपयुक्त पहले' })) + '</small></h3><div class="cl2">' + careerCol(R, 'dream') + careerCol(R, 'prac') + '</div></section>' +
       '<section class="bx extra"><p class="sm"><b>' + esc(t('res_sch')) + ':</b> ' + (sch || esc(t('sch_hint'))) + '</p><p class="sites"><b>' + esc(t('nav_links')) + ':</b> ' + sites.join(' · ') + '</p></section>' +
       '<p class="bfoot">' + esc(t('res_disc')) + '</p></div></div>';
   }

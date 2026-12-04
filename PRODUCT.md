@@ -57,7 +57,9 @@ server.
 - **New (requested): class workflow for counsellors.** Run the assessment for many students on one
   device, keep each result on that device only, and print all report cards (profile + certificate) in
   one go. No student data leaves the device.
-- No accounts, no analytics on students.
+- No accounts, no analytics on students. The only counting is an aggregate, cookie-free page and
+  event counter (GoatCounter): page names and anonymous events such as "assessment finished", never
+  answers, names or results. It is skipped when Do Not Track or Global Privacy Control is on.
 
 ## Brand Commitments
 
