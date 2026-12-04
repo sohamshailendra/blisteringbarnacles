@@ -122,6 +122,7 @@ svg.i{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em;fill:none;stroke:
 /* full-screen menu */
 .navsheet{position:fixed;inset:0;z-index:90;background:#fff;overflow-y:auto;overscroll-behavior:contain;display:none;padding:1rem 1.25rem 2rem}
 .navsheet.open{display:block;animation:sheetin .22s var(--ease)}
+.navsheet.open.still{animation:none}
 @keyframes sheetin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .navsheet-top{display:flex;align-items:center;gap:.8rem;margin-bottom:1.6rem}
 .navsheet-top .brand{flex:1}
@@ -3356,6 +3357,7 @@ window.FAM_FIELDS = {
     var menuBtn = '<button class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="navsheet" aria-label="' + t('menu') + '"><i aria-hidden="true"><b></b><b></b><b></b></i><span>' + t('menu') + '</span></button>';
     var home = active === 'home';
     document.body.classList.toggle('is-app', !home);
+    document.body.classList.remove('sheet-open');     // the header (and its menu) is drawn fresh and closed, so the page must scroll again
     document.getElementById('hdr').innerHTML =
       (home ? '<div class="wrap topline">' + brand() + '<nav aria-label="' + t('nav_label') + '">' + TOP.map(link).join('') + '</nav>' + lang + menuBtn + '</div>'
             : '<div class="side">' + brand() + lang + tools('listen') + '<nav class="side-nav" aria-label="' + t('nav_label') + '">' + groups + '</nav></div>' +
@@ -3385,8 +3387,9 @@ window.FAM_FIELDS = {
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     var h = a.getAttribute('href');
-    if (location.hash === h) App.render(); else location.hash = h;
-    var sh = document.getElementById('navsheet'); if (sh && sh.classList.contains('open')) { sh.classList.remove('open'); document.body.classList.remove('sheet-open'); }
+    var sh = document.getElementById('navsheet'); if (sh) sh.classList.remove('open');   // close the menu first: App.render() below redraws it
+    document.body.classList.remove('sheet-open');
+    if (location.hash === h) { App.render(); window.scrollTo(0, 0); } else location.hash = h;
   });
   document.addEventListener('input', function (e) {
     var el = e.target.closest('[data-input]');
@@ -3394,7 +3397,14 @@ window.FAM_FIELDS = {
   });
 
   App.actions.lang = function (el) {
+    var sh = document.getElementById('navsheet'), wasOpen = !!(sh && sh.classList.contains('open'));
     App.lang = el.getAttribute('data-v'); Store.set('lang', App.lang); App.rerender(true);
+    if (wasOpen) {                                     // switching language inside the menu keeps the menu open
+      sh = document.getElementById('navsheet'); sh.classList.add('open', 'still');
+      document.body.classList.add('sheet-open');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-act=menu][aria-controls]'), function (b) { b.setAttribute('aria-expanded', 'true'); });
+      var on = sh.querySelector('[data-act=lang][data-v=' + App.lang + ']'); if (on) on.focus();
+    }
   };
   App.actions.fs = function (el) {
     var v = +el.getAttribute('data-v');
@@ -3402,7 +3412,7 @@ window.FAM_FIELDS = {
     Store.set('fs', App.fs); document.documentElement.style.setProperty('--fs', App.fs);
   };
   App.actions.menu = function (el) {
-    var sh = document.getElementById('navsheet'), open = sh.classList.toggle('open');
+    var sh = document.getElementById('navsheet'); sh.classList.remove('still'); var open = sh.classList.toggle('open');
     document.body.classList.toggle('sheet-open', open);
     Array.prototype.forEach.call(document.querySelectorAll('[data-act=menu][aria-controls]'), function (b) { b.setAttribute('aria-expanded', open); });
     if (open) { var f = sh.querySelector('a.on') || sh.querySelector('a'); if (f) f.focus(); } else { var b = document.querySelector('[data-act=menu][aria-controls]:not([hidden])'); if (b && b.offsetParent) b.focus(); }
