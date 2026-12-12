@@ -27,6 +27,8 @@
    then: certificate sheets (A4), print scaling
    ===================================================================== */
 /* 1 ── design tokens: school wall paint. Limewash walls, geru dado, ochre, leaf-green chrome, blackboard, ink. ── */
+/* the “·” in Anek Devanagari has no width, so it sat on top of the next space; take that one character from a system font */
+@font-face{font-family:'MidDot';src:local('Roboto'),local('Noto Sans'),local('Helvetica Neue'),local('Arial'),local('Segoe UI'),local('Liberation Sans'),local('DejaVu Sans');unicode-range:U+00B7}
 :root{
   --fs:1;
   --wash:#f3e7c6; --wash-2:#ecdcb2; --geru:#9b3a24; --geru-d:#7c2d1b; --ochre:#e3a21a; --green:#1e6a3b; --green-d:#155230; --green-t:#dfeadf;
@@ -41,8 +43,8 @@
   --navy:var(--ink); --navy2:var(--ink); --amber:var(--acc); --amber-d:var(--acc); --amber-l:var(--acc-t);
   --blue:#1e6a3b; --teal:#1d2a24; --orange:#9b3a24; --magenta:#6d4c2f; --red:var(--err); --road:var(--acc); --road-d:var(--acc-d);
   --r:3px; --r-s:3px; --sh:none;
-  --head:'Khand','Anek Devanagari','Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'Anek Devanagari','Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --head:'Khand','MidDot','Anek Devanagari','Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'MidDot','Anek Devanagari','Noto Sans Devanagari','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1);
   --side:248px;
   --s-small:clamp(.875rem,.85rem + .1vw,.9375rem);
@@ -986,6 +988,39 @@ h2.q:focus{outline:none}h2.q:focus-visible{outline:3px solid var(--geru);outline
 /* bigger tap area for small text links, without moving anything */
 .foot-nav a,.crumbs a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
 .lnk{padding-block:.5rem;margin-block:-.5rem}
+/* results: the top three */
+.top3{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+@media (min-width:980px){.top3{grid-template-columns:repeat(3,1fr);align-items:start}}
+.top-c{display:flex;flex-direction:column;border-top:4px solid var(--geru)}
+.top-h{display:flex;gap:.8rem;align-items:flex-start}.top-h h3{font-family:var(--head);font-size:1.5rem;line-height:1.08;margin:0 0 .3rem}
+.top-n{flex:none;width:2.5rem;height:2.5rem;display:grid;place-items:center;background:var(--geru);color:#fff;font-family:var(--head);font-weight:700;font-size:1.6rem;line-height:1;border-radius:var(--r)}
+.top-c .why{color:var(--ink)}
+.tfacts{margin:.9rem 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.tfacts>div{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--line)}
+.tfacts dt{color:var(--mut);font-size:.875rem}.tfacts dd{margin:0;font-size:.9375rem;overflow-wrap:anywhere}
+.top-go{margin-top:auto;align-self:flex-start}
+details.res-other .sec-s{margin-top:1.4rem}details.res-other .cnt-badge{vertical-align:middle}
+@media print{.top3{grid-template-columns:1fr}.top-c{break-inside:avoid}.top-n{background:#fff;color:#000;border:2px solid #000}}
+/* changing answers after the result; pointer to class sessions */
+.edit-bar{background:var(--ochre,#d9a441);color:var(--ink);border-bottom:2px solid var(--ink)}
+.edit-bar-in{display:flex;gap:.6rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem;font-size:.9375rem}
+.edit-bar .btn{flex:none}
+.notice.cls-tip{display:flex;gap:.7rem;align-items:flex-start;border-left:4px solid var(--green)}.notice.cls-tip>.i{flex:none;width:1.4rem;height:1.4rem;margin-top:.15rem}
+.notice.cls-tip a{font-weight:600;white-space:nowrap}
+.top-dates{margin:1rem 0 1.4rem}.top-dates h3{margin:0 0 .5rem}.top-dates .hint{margin:.2rem 0 .4rem}
+.td{list-style:none;margin:0;padding:0}.td li{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem 0;border-top:1px solid var(--line)}.td li:first-child{border-top:0}
+.td-m{flex:0 0 6.2rem;font-family:var(--head);font-weight:600;color:var(--geru);line-height:1.3}.td-b{flex:1;min-width:0}.td-b b{display:inline}.td-b small{display:block;color:var(--mut);font-size:.9375rem;margin-top:.15rem}
+.td-live{border-bottom:3px solid var(--ochre);margin-bottom:.5rem}.td-live li{display:block}.td-live .badge{margin:0 0 .35rem}.td-live .td-b{display:block}.td-w{font-weight:600;white-space:nowrap}.td-all{margin:.6rem 0 0}
+@media (max-width:520px){.td-m{flex-basis:4.6rem;font-size:.9375rem}}
+@media print{.top-dates{break-inside:avoid}.td-all{display:none}}
+.as-hero .cta-row{margin-top:1.1rem}.as-meta{margin:.7rem 0 0;color:var(--mut);font-size:var(--s-small)}
+.back .cl2.one{display:block}.back .cl2.one ol{list-style:none;margin:0;padding:0;display:grid;gap:2.2mm}
+.back .cl2.one li{grid-template-columns:6mm 1fr;gap:2.4mm}
+.back .cl2 .tn{font-family:var(--head);font-weight:700;font-size:11pt;line-height:1.15;color:#9b3a24;border-right:.4mm solid #9b3a24}
+.back .cl2 .pf{display:grid;grid-template-columns:1fr 1fr;gap:.5mm 5mm}.back .cl2 .pf i{font-style:normal;font-weight:700;color:#111}
+.back .cl2.one b{font-size:11pt}.back .cl2.one em{font-size:8.6pt}.back .cl2.one p{font-size:8.9pt;line-height:1.35;margin:.6mm 0 .9mm}.back .cl2.one small{font-size:8.1pt;line-height:1.35}.back .cl2.one ol{gap:3.6mm}.back .cl2 .tn{font-size:13pt}
+.back .cl2.one .also{font-size:8.9pt;margin-top:3.2mm;padding-top:2.2mm}.back .cl2 .also b{display:inline;font-size:inherit}
+.back .cl2 em.a10{color:#1e6a3b}.back .cl2 .also{margin:2.2mm 0 0;padding-top:1.6mm;border-top:.3mm solid #c9d0da;font-size:7.9pt;color:#333}
 </style>
 </head>
 <body>
@@ -1036,7 +1071,7 @@ en: {
  as_title:'Find your direction in 12–15 minutes', as_lead:'This is a guidance tool, not an exam. There are no “right” answers about interests — be honest, and think of what you enjoy, not what others expect.',
  as_s1:'About you', as_s1d:'11 quick choices: class, stream, family budget, what your family hopes for. Used only to tailor advice.', as_s2:'Interests', as_s2d:'20 statements — how much would you enjoy each activity?',
  as_s3:'Aptitude', as_s3d:'8 short reasoning questions on numbers, logic, language and spatial thinking — a different set for every student, all at the same level.', as_s4:'Learning style', as_s4d:'2 questions on how you learn best — for study tips.',
- as_begin:'Begin assessment', as_restart:'Start again', restart_confirm:'Start again? Your current result will be replaced. If you want to keep it, save your results code or print it first.', as_resume:'Continue where I stopped', as_see_res:'See my results', as_time:'About 12–15 minutes · 54 questions', as_priv:'Stays on your device', as_step:'Step', as_finish:'See my results',
+ as_begin:'Begin assessment', as_restart:'Start again', restart_confirm:'Start again? Your current result will be replaced. If you want to keep it, save your results code or print it first. For another student, use a class session instead.', as_resume:'Continue where I stopped', as_see_res:'See my results', as_time:'About 12–15 minutes · 54 questions', as_priv:'Stays on your device', as_step:'Step', as_finish:'See my results',
  rs_t:'The research behind it', rs_p:'The assessment combines well-known ideas from career psychology:',
  rs_1:'Holland’s RIASEC theory (J. Holland, 1959/1997): people and careers can be described by six interest types. The U.S. O*NET Interest Profiler is built on it.',
  rs_2:'Super’s life-span theory (D. Super, 1990): career choice develops over time, so we show routes after Class 10 and Class 12 separately.',
@@ -1044,10 +1079,14 @@ en: {
  rs_4:'Aptitude screening: short numerical, verbal, logical and spatial items, as in common differential-aptitude batteries.',
  rs_5:'Learning-style questions (VARK-type): used only for study tips, because the evidence that styles should decide careers is weak.',
  rs_note:'Important: this is an indicative guidance tool, not a psychometric diagnosis. Discuss results with a teacher, a career counsellor and your parents.',
- pf_title:'Tell us about your situation', pf_lead:'Good advice has to be realistic. These answers adapt costs, duration and scholarships — they are not judged and never leave your device.', pf_err:'Please choose your class (and stream, for Class 12).', as_steps_h:'The nine steps', dir_list_h:'Colleges', sch_list_h:'All scholarships', ab_more_h:'About this portal', pf0_title:'First, your class', pf0_lead:'This decides which roads we can show you. It takes ten seconds.', pf_req:'required', pf_part:'part {n} of 2', pf_opt:'All optional.', pf_opt_p:'Anything you skip is taken as typical, so you can come back and change it later.', pf_skip:'Skip these', pf_priv:'These answers stay on this device. They are never sent anywhere and nobody else sees them.',
+ pf_title:'Tell us about your situation', pf_lead:'Good advice has to be realistic. These answers adapt costs, duration and scholarships — they are not judged and never leave your device.', pf_err:'Please choose your class (and stream, for Class 12).', as_steps_h:'What the nine steps cover', dir_list_h:'Colleges', sch_list_h:'All scholarships', ab_more_h:'About this portal', pf0_title:'First, your class', pf0_lead:'This decides which roads we can show you. It takes ten seconds.', pf_req:'required', pf_part:'part {n} of 2', pf_opt:'All optional.', pf_opt_p:'Anything you skip is taken as typical, so you can come back and change it later.', pf_skip:'Skip these', pf_priv:'These answers stay on this device. They are never sent anywhere and nobody else sees them.',
  q_int:'How much would you enjoy…', sc1:'Hate it', sc2:'Dislike', sc3:'Neutral', sc4:'Like', sc5:'Love it',
  /* results */
- res_eyebrow:'Your career profile', res_title:'Your best-fit roads', res_lead:'Ranked from your answers. Open any career for courses, colleges, exams and cost.', res_detail:'My profile in detail', res_detail_h:'Interests, subjects, values, family, work style, learning and aptitude: the answers behind the careers above.', res_end_t:'Take the assessment again?', res_end_p:'Save your results code first. Starting again replaces this result.', why_here:'Fits your situation:', fw_cost:'within your budget', fw_time:'earning in about {n} yrs', fw_near:'can study near home', res_code:'Your interest code:', res_none:'No results yet', res_none_p:'Complete the assessment to see your personal career profile.',
+ res_eyebrow:'Your career profile', res_title:'Your best-fit roads', res_lead:'Ranked from your answers. Open any career for courses, colleges, exams and cost.', res_dates:'Dates to remember for your top 3', res_dates_p:'Usual months each year. Always confirm the exact date on the official website.', res_dates_ap:'Forms:', res_dates_for:'For:', res_dates_all:'Full exam calendar and latest notices',
+ res_top:'Your top 3 careers', res_top_p:'Picked from {n} careers by your interests, aptitude, values and situation. Best fit first.', res_other:'Other options that also fit', res_other_h:'Open this only if none of the top 3 feels right.', res_dream_only:'If money and distance were no problem', tag_after10:'Starts right after Class 10', f_time:'Time', f_entry:'How to get in', f_near:'Near you', top_link:'Full details: courses, colleges, jobs',
+ res_detail:'My profile in detail', res_detail_h:'Interests, subjects, values, family, work style, learning and aptitude: the answers behind the careers above.', res_end_t:'Want to change something?', res_end_p:'“Change my answers” keeps everything you entered, so you only correct what is wrong. “Retake” starts from an empty form and replaces this result.',
+ ed_btn:'Change my answers', ed_t:'You are changing your answers.', ed_p:'Your earlier answers are already selected. Change only what is wrong.', ed_miss:'Your class or stream changed, so this question is new. Please answer it.', ed_done:'Done, show my results', ed_res:'Your results will be shown again when you finish.', ed_back:'Go back to my answers',
+ cls_tip_b:'Many students on one device?', cls_tip_p:'Use a class session. Every student’s result is kept separately, and you print all the report cards together.', cls_tip_res:'A class session keeps every student’s result separately.', cls_tip_a:'Open class session', why_here:'Fits your situation:', fw_cost:'within your budget', fw_time:'earning in about {n} yrs', fw_near:'can study near home', res_code:'Your interest code:', res_none:'No results yet', res_none_p:'Complete the assessment to see your personal career profile.',
  res_int:'Your interests', res_radar:'Radar chart of your six interest types', res_top3:'Your top interest types', res_apt:'Your aptitude', res_apt_h:'Quick screening — correct answers:',
  res_learn:'Learning style', res_learn_h:'Use this for study habits, not for choosing a career.', res_ctx:'Your situation',
  inc1:'income below ₹1 lakh', inc2:'income ₹1–2.5 lakh', inc3:'income ₹2.5–8 lakh', inc4:'income above ₹8 lakh',
@@ -1136,7 +1175,7 @@ hi: {
  as_title:'12–15 मिनट में अपनी दिशा खोजें', as_lead:'यह मार्गदर्शन का साधन है, परीक्षा नहीं। रुचियों के “सही” या “ग़लत” उत्तर नहीं होते — ईमानदारी से बताइए कि आपको क्या पसंद है, दूसरों की अपेक्षा नहीं।',
  as_s1:'आपके बारे में', as_s1d:'11 छोटे चुनाव: कक्षा, स्ट्रीम, पारिवारिक बजट, परिवार की आशा। केवल सलाह को आपके अनुकूल बनाने हेतु।', as_s2:'रुचियाँ', as_s2d:'20 कथन — हर गतिविधि आपको कितनी पसंद आएगी?',
  as_s3:'क्षमता', as_s3d:'संख्या, तर्क, भाषा व स्थान-बोध पर 8 छोटे तर्क-प्रश्न — हर विद्यार्थी के लिए अलग सेट, सभी एक ही स्तर के।', as_s4:'सीखने का तरीक़ा', as_s4d:'आप कैसे सबसे अच्छा सीखते हैं — पढ़ाई के सुझावों हेतु 2 प्रश्न।',
- as_begin:'आकलन शुरू करें', as_restart:'फिर से शुरू करें', restart_confirm:'फिर से शुरू करें? आपका अभी का परिणाम बदल जाएगा। उसे रखना है तो पहले परिणाम-कोड सहेजें या प्रिंट कर लें।', as_resume:'जहाँ छोड़ा था वहाँ से जारी रखें', as_see_res:'मेरे परिणाम देखें', as_time:'लगभग 12–15 मिनट · 54 प्रश्न', as_priv:'आपके डिवाइस पर ही रहता है', as_step:'चरण', as_finish:'परिणाम देखें',
+ as_begin:'आकलन शुरू करें', as_restart:'फिर से शुरू करें', restart_confirm:'फिर से शुरू करें? आपका अभी का परिणाम बदल जाएगा। उसे रखना है तो पहले परिणाम-कोड सहेजें या प्रिंट कर लें। दूसरे विद्यार्थी के लिए कक्षा सत्र का उपयोग करें।', as_resume:'जहाँ छोड़ा था वहाँ से जारी रखें', as_see_res:'मेरे परिणाम देखें', as_time:'लगभग 12–15 मिनट · 54 प्रश्न', as_priv:'आपके डिवाइस पर ही रहता है', as_step:'चरण', as_finish:'परिणाम देखें',
  rs_t:'इसके पीछे का शोध', rs_p:'यह आकलन करियर-मनोविज्ञान के जाने-माने विचारों को जोड़ता है:',
  rs_1:'हॉलैंड का RIASEC सिद्धांत (जे. हॉलैंड, 1959/1997): लोगों व करियर को छह रुचि-प्रकारों से समझा जा सकता है। अमेरिका का O*NET Interest Profiler इसी पर बना है।',
  rs_2:'सुपर का जीवन-अवधि सिद्धांत (डी. सुपर, 1990): करियर का चुनाव समय के साथ विकसित होता है, इसलिए हम 10वीं व 12वीं के बाद के रास्ते अलग-अलग दिखाते हैं।',
@@ -1144,9 +1183,13 @@ hi: {
  rs_4:'क्षमता की जाँच: संख्यात्मक, भाषाई, तार्किक व स्थान-संबंधी छोटे प्रश्न, जैसे सामान्य अभिक्षमता-परीक्षणों में होते हैं।',
  rs_5:'सीखने के तरीक़े के प्रश्न (VARK-प्रकार): केवल पढ़ाई के सुझावों हेतु, क्योंकि करियर तय करने में सीखने के तरीक़ों के प्रभाव का प्रमाण कमज़ोर है।',
  rs_note:'ज़रूरी: यह एक सांकेतिक मार्गदर्शन साधन है, मनोवैज्ञानिक निदान नहीं। परिणामों पर शिक्षक, करियर काउंसलर और माता-पिता से चर्चा करें।',
- pf_title:'अपनी परिस्थिति बताइए', pf_lead:'अच्छी सलाह व्यावहारिक होनी चाहिए। ये उत्तर ख़र्च, अवधि व छात्रवृत्ति को अनुकूल बनाते हैं — इन पर कोई निर्णय नहीं होता और ये आपके डिवाइस से बाहर नहीं जाते।', pf_err:'कृपया अपनी कक्षा (व 12वीं के लिए स्ट्रीम) चुनें।', as_steps_h:'नौ चरण', dir_list_h:'कॉलेज', sch_list_h:'सभी छात्रवृत्तियाँ', ab_more_h:'इस पोर्टल के बारे में', pf0_title:'पहले, आपकी कक्षा', pf0_lead:'इसी से तय होता है कि कौन-से रास्ते दिखाए जाएँ। बस दस सेकंड लगेंगे।', pf_req:'ज़रूरी', pf_part:'भाग {n} / 2', pf_opt:'सभी वैकल्पिक।', pf_opt_p:'जो छोड़ेंगे उसे सामान्य मान लिया जाएगा — बाद में कभी भी बदल सकते हैं।', pf_skip:'इन्हें छोड़ें', pf_priv:'ये उत्तर इसी डिवाइस पर रहते हैं। ये कहीं नहीं भेजे जाते और कोई और इन्हें नहीं देखता।',
+ pf_title:'अपनी परिस्थिति बताइए', pf_lead:'अच्छी सलाह व्यावहारिक होनी चाहिए। ये उत्तर ख़र्च, अवधि व छात्रवृत्ति को अनुकूल बनाते हैं — इन पर कोई निर्णय नहीं होता और ये आपके डिवाइस से बाहर नहीं जाते।', pf_err:'कृपया अपनी कक्षा (व 12वीं के लिए स्ट्रीम) चुनें।', as_steps_h:'नौ चरणों में क्या होगा', dir_list_h:'कॉलेज', sch_list_h:'सभी छात्रवृत्तियाँ', ab_more_h:'इस पोर्टल के बारे में', pf0_title:'पहले, आपकी कक्षा', pf0_lead:'इसी से तय होता है कि कौन-से रास्ते दिखाए जाएँ। बस दस सेकंड लगेंगे।', pf_req:'ज़रूरी', pf_part:'भाग {n} / 2', pf_opt:'सभी वैकल्पिक।', pf_opt_p:'जो छोड़ेंगे उसे सामान्य मान लिया जाएगा — बाद में कभी भी बदल सकते हैं।', pf_skip:'इन्हें छोड़ें', pf_priv:'ये उत्तर इसी डिवाइस पर रहते हैं। ये कहीं नहीं भेजे जाते और कोई और इन्हें नहीं देखता।',
  q_int:'आपको कितना पसंद आएगा…', sc1:'बिल्कुल नहीं', sc2:'पसंद नहीं', sc3:'ठीक-ठाक', sc4:'पसंद', sc5:'बहुत पसंद',
- res_eyebrow:'आपकी करियर प्रोफ़ाइल', res_title:'आपके लिए सबसे उपयुक्त रास्ते', res_lead:'आपके उत्तरों के आधार पर क्रम से। किसी भी करियर को खोलें — कोर्स, कॉलेज, परीक्षा और ख़र्च।', res_detail:'मेरी प्रोफ़ाइल विस्तार से', res_detail_h:'रुचि, विषय, मूल्य, परिवार, कार्य-शैली, सीखने का तरीका और क्षमता — ऊपर के करियर इन्हीं उत्तरों से चुने गए।', res_end_t:'आकलन दोबारा करना है?', res_end_p:'पहले अपना परिणाम-कोड सहेज लें। दोबारा करने पर यह परिणाम बदल जाएगा।', why_here:'आपकी परिस्थिति में ठीक:', fw_cost:'आपके बजट में', fw_time:'लगभग {n} वर्ष में कमाई', fw_near:'घर के पास पढ़ाई संभव', res_code:'आपका रुचि-कोड:', res_none:'अभी कोई परिणाम नहीं', res_none_p:'अपनी करियर प्रोफ़ाइल देखने के लिए आकलन पूरा करें।',
+ res_eyebrow:'आपकी करियर प्रोफ़ाइल', res_title:'आपके लिए सबसे उपयुक्त रास्ते', res_lead:'आपके उत्तरों के आधार पर क्रम से। किसी भी करियर को खोलें — कोर्स, कॉलेज, परीक्षा और ख़र्च।', res_dates:'आपके शीर्ष 3 करियर की ज़रूरी तिथियाँ', res_dates_p:'हर साल के सामान्य महीने। सही तिथि आधिकारिक वेबसाइट पर ज़रूर जाँचें।', res_dates_ap:'फ़ॉर्म:', res_dates_for:'किसके लिए:', res_dates_all:'पूरा परीक्षा कैलेंडर और ताज़ा सूचनाएँ',
+ res_top:'आपके लिए सबसे उपयुक्त 3 करियर', res_top_p:'आपकी रुचि, क्षमता, मूल्यों व परिस्थिति के आधार पर {n} करियर में से चुने गए। सबसे उपयुक्त सबसे पहले।', res_other:'अन्य विकल्प जो आप पर जँचते हैं', res_other_h:'इसे तभी खोलें जब ऊपर के तीनों में से कोई ठीक न लगे।', res_dream_only:'अगर पैसा और दूरी बाधा न हों', tag_after10:'10वीं के तुरंत बाद शुरू', f_time:'अवधि', f_entry:'दाख़िला कैसे', f_near:'आपके पास', top_link:'पूरी जानकारी: कोर्स, कॉलेज, नौकरियाँ',
+ res_detail:'मेरी प्रोफ़ाइल विस्तार से', res_detail_h:'रुचि, विषय, मूल्य, परिवार, कार्य-शैली, सीखने का तरीका और क्षमता — ऊपर के करियर इन्हीं उत्तरों से चुने गए।', res_end_t:'कुछ बदलना है?', res_end_p:'“मेरे उत्तर बदलें” में आपका भरा हुआ सब कुछ बना रहता है — बस जो ग़लत है उसे ठीक करें। “दोबारा करें” ख़ाली फ़ॉर्म से शुरू होता है और यह परिणाम बदल देता है।',
+ ed_btn:'मेरे उत्तर बदलें', ed_t:'आप अपने उत्तर बदल रहे हैं।', ed_p:'आपके पहले के उत्तर चुने हुए हैं। बस वही बदलें जो ग़लत है।', ed_miss:'आपकी कक्षा या स्ट्रीम बदली है, इसलिए यह प्रश्न नया है। कृपया इसका उत्तर दें।', ed_done:'हो गया, परिणाम दिखाएँ', ed_res:'बदलाव पूरा करते ही आपके परिणाम फिर दिखेंगे।', ed_back:'अपने उत्तरों पर वापस जाएँ',
+ cls_tip_b:'एक ही डिवाइस पर कई विद्यार्थी?', cls_tip_p:'कक्षा सत्र का उपयोग करें। हर विद्यार्थी का परिणाम अलग सहेजा जाता है, और सभी रिपोर्ट कार्ड एक साथ प्रिंट होते हैं।', cls_tip_res:'कक्षा सत्र में हर विद्यार्थी का परिणाम अलग रहता है।', cls_tip_a:'कक्षा सत्र खोलें', why_here:'आपकी परिस्थिति में ठीक:', fw_cost:'आपके बजट में', fw_time:'लगभग {n} वर्ष में कमाई', fw_near:'घर के पास पढ़ाई संभव', res_code:'आपका रुचि-कोड:', res_none:'अभी कोई परिणाम नहीं', res_none_p:'अपनी करियर प्रोफ़ाइल देखने के लिए आकलन पूरा करें।',
  res_int:'आपकी रुचियाँ', res_radar:'आपके छह रुचि-प्रकारों का रेडार चार्ट', res_top3:'आपके शीर्ष रुचि-प्रकार', res_apt:'आपकी क्षमता', res_apt_h:'त्वरित जाँच — सही उत्तर:',
  res_learn:'सीखने का तरीक़ा', res_learn_h:'इसे पढ़ाई की आदतों के लिए उपयोग करें, करियर चुनने के लिए नहीं।', res_ctx:'आपकी परिस्थिति',
  inc1:'आय ₹1 लाख से कम', inc2:'आय ₹1–2.5 लाख', inc3:'आय ₹2.5–8 लाख', inc4:'आय ₹8 लाख से अधिक',
@@ -2762,7 +2805,7 @@ window.PROFILE_FIELDS = [
  { id:'away', q:{en:'Can you study away from home?',hi:'क्या आप घर से दूर पढ़ सकते हैं?'}, o:[['yes',{en:'Yes, anywhere in India',hi:'हाँ, भारत में कहीं भी'}],['state',{en:'Within Haryana / nearby',hi:'हरियाणा / आसपास'}],['no',{en:'Only near home',hi:'केवल घर के पास'}]] },
  { id:'loan', q:{en:'If needed, are you open to an education loan?',hi:'ज़रूरत हो तो क्या आप शिक्षा-ऋण लेने को तैयार हैं?'}, o:[['yes',{en:'Yes',hi:'हाँ'}],['maybe',{en:'Maybe',hi:'शायद'}],['no',{en:'No',hi:'नहीं'}]] },
  { id:'fam', q:{en:'Which field does your family hope you will choose?',hi:'आपका परिवार चाहता है कि आप कौन-सा क्षेत्र चुनें?'}, hint:{en:'We will show how that field fits you — it does not change your results.',hi:'हम दिखाएँगे कि वह क्षेत्र आप पर कितना जँचता है — इससे आपके परिणाम नहीं बदलते।'},
-   o:[['health',{en:'Doctor / health',hi:'डॉक्टर / स्वास्थ्य'}],['eng',{en:'Engineering / IT',hi:'इंजीनियरिंग / IT'}],['govt',{en:'Government job / forces',hi:'सरकारी नौकरी / सेना'}],['biz',{en:'Business / commerce',hi:'व्यवसाय / वाणिज्य'}],['teach',{en:'Teaching',hi:'शिक्षण'}],['arts',{en:'Arts / creative',hi:'कला / रचनात्मक'}],['none',{en:'No preference / not discussed yet',hi:'कोई पसंद नहीं / अभी बात नहीं हुई'}]] },
+   o:[['health',{en:'Doctor / health',hi:'डॉक्टर / स्वास्थ्य'}],['eng',{en:'Engineering / IT',hi:'इंजीनियरिंग / IT'}],['govt',{en:'Government job / forces',hi:'सरकारी नौकरी / सेना'}],['biz',{en:'Business / commerce',hi:'व्यवसाय / वाणिज्य'}],['teach',{en:'Teaching',hi:'शिक्षण'}],['law',{en:'Law / judiciary',hi:'विधि (LLB) / न्यायपालिका'}],['arts',{en:'Arts / creative',hi:'कला / रचनात्मक'}],['none',{en:'No preference / not discussed yet',hi:'कोई पसंद नहीं / अभी बात नहीं हुई'}]] },
  { id:'net', q:{en:'Internet & device at home',hi:'घर पर इंटरनेट व उपकरण'}, o:[['pc',{en:'Computer / laptop + internet',hi:'कंप्यूटर/लैपटॉप + इंटरनेट'}],['phone',{en:'Smartphone only',hi:'केवल स्मार्टफ़ोन'}],['none',{en:'Limited / none',hi:'सीमित / नहीं'}]] }
 ];
 
@@ -2821,7 +2864,7 @@ window.ORIENT_ITEMS = [
    o:[['sec',{en:'A secure job with a fixed salary, even if it pays less',hi:'निश्चित वेतन वाली सुरक्षित नौकरी, भले ही कमाई कम हो'}],
       ['mix',{en:'A balance — some security, some chance to grow',hi:'संतुलन — कुछ सुरक्षा, कुछ आगे बढ़ने का मौक़ा'}],
       ['risk',{en:'Uncertain income, but a real chance to earn much more or be my own boss',hi:'अनिश्चित आय, पर बहुत ज़्यादा कमाने या अपना मालिक बनने का असली मौक़ा'}]] },
- { k:'stay', q:{en:'Could you keep preparing for 2–3 years for one big goal (like NEET, JEE, CA or UPSC) without giving up?',hi:'क्या आप किसी एक बड़े लक्ष्य (जैसे NEET, JEE, CA या UPSC) के लिए 2–3 साल बिना हार माने तैयारी कर सकते हैं?'},
+ { k:'stay', q:{en:'Could you keep preparing for 2–3 years for one big goal (like NEET, JEE, CLAT, CA or UPSC) without giving up?',hi:'क्या आप किसी एक बड़े लक्ष्य (जैसे NEET, JEE, CLAT, CA या UPSC) के लिए 2–3 साल बिना हार माने तैयारी कर सकते हैं?'},
    o:[['yes',{en:'Yes — I can stay with a goal for years',hi:'हाँ — मैं सालों तक एक लक्ष्य पर टिक सकता/सकती हूँ'}],
       ['maybe',{en:'Maybe, with support from family and teachers',hi:'शायद, परिवार व शिक्षकों के सहयोग से'}],
       ['no',{en:'No — I want to start working and earning soon',hi:'नहीं — मैं जल्दी काम और कमाई शुरू करना चाहता/चाहती हूँ'}]] }
@@ -2837,6 +2880,7 @@ window.FAM_FIELDS = {
  eng:{ n:{en:'Engineering / IT',hi:'इंजीनियरिंग / IT'}, ids:['engineering','cs-ai','cyber','space','architecture','ev-green','drone','polytechnic','aviation'] },
  govt:{ n:{en:'Government job / forces',hi:'सरकारी नौकरी / सेना'}, ids:['govjobs','civil-services','police','nda','agniveer','banking-insurance','teaching','fire-safety','environment-earth'] },
  biz:{ n:{en:'Business / commerce',hi:'व्यवसाय / वाणिज्य'}, ids:['ca-cs','commerce-fin','management','banking-insurance','entrepreneur','economics-stats','logistics-retail','sales-marketing'] },
+ law:{ n:{en:'Law / judiciary',hi:'विधि / न्यायपालिका'}, ids:['law'] },
  teach:{ n:{en:'Teaching',hi:'शिक्षण'}, ids:['teaching','humanities-lang','psych-social','special-education'] },
  arts:{ n:{en:'Arts / creative',hi:'कला / रचनात्मक'}, ids:['design-arts','avgc','fashion-textile','music-performing','media'] }
 };
@@ -3742,15 +3786,17 @@ window.FAM_FIELDS = {
   function introView() {
     var started = A.step !== 'intro' || Object.keys(A.ans).length;
     var steps = [['', 'as_s1', 'as_s1d'], ['', 'as_sub', 'as_subd'], ['', 'as_s2', 'as_s2d'], ['', 'as_val', 'as_vald'], ['', 'as_per', 'as_perd'], ['', 'as_ctx', 'as_ctxd'], ['', 'as_s3', 'as_s3d'], ['', 'as_s4', 'as_s4d'], ['', 'as_rd', 'as_rdd']];
-    return '<section class="page-hero"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('as_title') + '</h1><p class="lead">' + t('as_lead') + '</p></div></section>' +
-      '<div class="wrap section"><h2 class="vh">' + t('as_steps_h') + '</h2><div class="ledger steps">' + steps.map(function (s, i) {
-        return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div class="ico-tile">' + s[0] + '</div><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
-      }).join('') + '</div>' +
-      '<div class="cta-row">' + (A.step === 'done' ? '<a class="btn btn-lg" href="#/results">' + t('as_see_res') + ' ' + icon('arrow') + '</a><button class="btn btn-ghost btn-lg" data-act="a_start">' + t('as_restart') + '</button>'
+    var cta = '<div class="cta-row">' + (A.step === 'done' ? '<a class="btn btn-lg" href="#/results">' + t('as_see_res') + ' ' + icon('arrow') + '</a><button class="btn btn-ghost btn-lg" data-act="a_start">' + t('as_restart') + '</button>'
+        : started && A.step !== 'intro' ? '<button class="btn btn-lg" data-act="a_resume">' + t('as_resume') + ' ' + icon('arrow') + '</button><button class="btn btn-ghost btn-lg" data-act="a_start">' + t('as_restart') + '</button>'
         : '<button class="btn btn-lg" data-act="a_start">' + (started ? t('as_restart') : t('as_begin')) + ' ' + icon('arrow') + '</button>') +
-      (started && A.step !== 'done' && A.step !== 'intro' ? '<button class="btn btn-ghost btn-lg" data-act="a_resume">' + t('as_resume') + '</button>' : '') +
-      (started ? '<button class="btn btn-ghost btn-lg" data-act="a_clear">' + t('clear_data') + '</button>' : '') +
-      '<span class="muted">' + t('as_time') + ' · ' + t('as_priv') + '</span></div>' + restoreCard() +
+      (started ? '<button class="btn btn-ghost btn-lg" data-act="a_clear">' + t('clear_data') + '</button>' : '') + '</div>' +
+      '<p class="as-meta">' + t('as_time') + ' · ' + t('as_priv') + '</p>';
+    return '<section class="page-hero as-hero"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('as_title') + '</h1><p class="lead">' + t('as_lead') + '</p>' + cta + '</div></section>' +
+      '<div class="wrap section">' +
+      (App.classActive && App.classActive() ? '' : '<div class="notice cls-tip">' + icon('users') + '<span><b>' + t('cls_tip_b') + '</b> ' + t('cls_tip_p') + ' <a href="#/class">' + t('cls_tip_a') + ' ' + icon('arrow') + '</a></span></div>') +
+      '<h2 class="sec-t">' + t('as_steps_h') + '</h2><div class="ledger steps">' + steps.map(function (s, i) {
+        return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div class="ico-tile">' + s[0] + '</div><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
+      }).join('') + '</div>' + restoreCard() +
       '<div class="card research"><h3>' + t('rs_t') + '</h3><p>' + t('rs_p') + '</p><ul>' +
       ['rs_1', 'rs_2', 'rs_3', 'rs_6', 'rs_4', 'rs_5', 'rs_7', 'rs_8', 'rs_9', 'rs_10', 'rs_11'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
       '<p class="note">' + t('rs_note') + '</p></div></div>';
@@ -3759,7 +3805,7 @@ window.FAM_FIELDS = {
   var PF_REQ = { cls: 1, stream: 1 };                   // page 1 of the profile: required; page 2: optional situation
   function profileView() {
     var p = A.profile, pg = A.pf === 1 ? 1 : 0;
-    var html = '<section class="page-hero slim"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t(pg ? 'pf_title' : 'pf0_title') + '</h1><p class="step-of">' + t('as_step') + ' 1 / ' + (SEC_ORDER.length + 1) + ' · ' + t('pf_part').replace('{n}', pg + 1) + '</p><p class="lead">' + t(pg ? 'pf_lead' : 'pf0_lead') + '</p>' +
+    var html = editBar() + '<section class="page-hero slim"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t(pg ? 'pf_title' : 'pf0_title') + '</h1><p class="step-of">' + t('as_step') + ' 1 / ' + (SEC_ORDER.length + 1) + ' · ' + t('pf_part').replace('{n}', pg + 1) + '</p><p class="lead">' + t(pg ? 'pf_lead' : 'pf0_lead') + '</p>' +
       (pg ? '<p class="pf-opt"><b>' + t('pf_opt') + '</b> ' + t('pf_opt_p') + '</p>' : '') + '</div></section><div class="wrap section"><div class="card form">';
     PROFILE_FIELDS.forEach(function (f) {
       if (!PF_REQ[f.id] !== !!pg) return;
@@ -3823,7 +3869,7 @@ window.FAM_FIELDS = {
     } else {
       body = '<h2 class="q">' + L(q.item.q) + '</h2>' + optRows(cur, q.item.o.map(function (o) { return L(o[1]); }));
     }
-    return '<div class="wrap section qwrap"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+    return editBar() + '<div class="wrap section qwrap"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
       '<div class="q-meta"><span class="tag">' + t('as_step') + ' ' + stepNo + '/' + (SEC_ORDER.length + 1) + ' · ' + t(SEC[q.sec]) + ' ' + q.n + '/' + q.tot + '</span><span>' + t('question') + ' ' + (i + 1) + ' / ' + nq + ' · ' + timeLeft(Q, i) + '</span></div>' +
       '<div class="card qcard">' + body + '</div>' +
       '<div class="cta-row between"><button class="btn btn-ghost" data-act="a_back">' + icon('back') + ' ' + t('back') + '</button>' +
@@ -3832,7 +3878,7 @@ window.FAM_FIELDS = {
 
   /* ----------------------------- actions ----------------------------- */
   var ac = App.actions;
-  ac.a_start = function () { if (A.step === 'done' && !window.confirm(t('restart_confirm'))) return; A.step = 'profile'; A.pf = 0; A.i = 0; A.ans = {}; A.aptSeed = newSeed(); save(); App.rerender(); window.scrollTo(0, 0); };
+  ac.a_start = function () { if ((A.step === 'done' || A.edit) && !window.confirm(t('restart_confirm'))) return; delete A.edit; delete A.editMiss; A.step = 'profile'; A.pf = 0; A.i = 0; A.ans = {}; A.aptSeed = newSeed(); save(); App.rerender(); window.scrollTo(0, 0); };
   ac.a_resume = function () { App.rerender(); window.scrollTo(0, 0); };
   ac.a_clear = function () { if (window.confirm(t('clear_confirm'))) { wipe(); if (App.resetAll) App.resetAll(); App.go('assess'); App.render(); window.scrollTo(0, 0); } };
   ac.a_home = function () { A.step = 'intro'; save(); App.rerender(); };
@@ -3945,11 +3991,31 @@ window.FAM_FIELDS = {
     if (pk.length) A.ans.valpick = pk; else delete A.ans.valpick;
     save(); App.rerender(true);
   };
+  function finish() {
+    var again = !!A.edit; delete A.edit;
+    A.step = 'done'; A.justDone = Date.now(); if (again) A.reDone = A.justDone; else delete A.reDone;
+    save(); App.go('results'); App.render(); window.scrollTo(0, 0);
+  }
+  /* change answers after finishing: every earlier answer stays selected; the student walks through and changes what is wrong */
+  ac.a_edit = function () { if (A.step !== 'done') return; A.edit = 1; A.step = 'profile'; A.pf = 0; A.i = 0; save(); App.go('assess'); App.render(); window.scrollTo(0, 0); App.focusMain(); };
+  ac.a_edit_done = function () {
+    var p = A.profile;
+    if (!p.cls || (p.cls === '12' && !p.stream)) { A.step = 'profile'; A.pf = 0; save(); App.go('assess'); App.render(); window.scrollTo(0, 0); return; }
+    var Q = queue(), miss = -1;
+    Q.forEach(function (q, i) { var v = A.ans[q.key]; if (miss < 0 && (v == null || (q.type === 'pick3' && v.length < 3))) miss = i; });
+    if (miss > -1) { A.step = 'q'; A.i = miss; A.editMiss = 1; save(); App.go('assess'); App.render(); window.scrollTo(0, 0); return; }   // a new class or stream brings new questions
+    delete A.editMiss; finish();
+  };
+  function editBar() {
+    if (!A.edit) return '';
+    return '<div class="edit-bar no-print"><div class="wrap edit-bar-in"><span><b>' + t('ed_t') + '</b> ' + t(A.editMiss ? 'ed_miss' : 'ed_p') + '</span>' +
+      '<button class="btn sm" data-act="a_edit_done">' + icon('check') + t('ed_done') + '</button></div></div>';
+  }
   ac.a_next = function () {
     var Q = queue(), v = A.ans[Q[A.i].key];
     if (v == null || (Q[A.i].type === 'pick3' && v.length < 3)) return;
-    if (A.i >= Q.length - 1) { A.step = 'done'; A.justDone = Date.now(); save(); App.go('results'); App.render(); window.scrollTo(0, 0); return; }
-    A.i++; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain('h2.q');
+    if (A.i >= Q.length - 1) { finish(); return; }
+    A.i++; delete A.editMiss; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain('h2.q');
   };
   ac.a_back = function () { if (A.i === 0) { A.step = 'profile'; A.pf = 1; } else A.i--; save(); App.rerender(); window.scrollTo(0, 0); App.focusMain(A.step === 'q' ? 'h2.q' : 'h1'); };
 
@@ -4117,8 +4183,7 @@ window.FAM_FIELDS = {
     if (A.step !== 'done') return null;
     var r = compute(), cls = A.profile.cls, sc = scoreAll(pool(), r);
     var R = { r: r, cls: cls, sc: sc, ls: LEARN_STYLES[r.lstyle], dream: top(sc, 'dream', 3), prac: top(sc, 'prac', 3) };
-    var shown = R.dream.concat(R.prac).map(function (s) { return s.c.id; });
-    R.more = top(sc, 'prac', 6, shown);                                   // never repeats a card already shown
+    R.poolN = sc.length;
     if (cls === '10') {
       var long = top(sc, 'dream', 8), cnt = {};
       long.forEach(function (s, idx) { var k = s.c.rs || s.c.st[0]; if (k !== 'any') cnt[k] = (cnt[k] || 0) + (8 - idx); });
@@ -4133,8 +4198,18 @@ window.FAM_FIELDS = {
       R.streams = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
       var topGate = gate[R.streams[0]];
       if (topGate && topGate.weak.length) R.streamWeak = topGate.weak;
-      R.direct = top(scoreAll(CAREERS.filter(function (c) { return c.lv.indexOf('10') > -1; }), r), 'prac', 3);
+      var dsc = scoreAll(CAREERS.filter(function (c) { return c.lv.indexOf('10') > -1; }), r);
+      R.direct = top(dsc, 'prac', 3);
+      R.poolN += dsc.filter(function (d) { return !sc.some(function (x) { return x.c.id === d.c.id; }); }).length;
     }
+    /* ONE prioritised list: the three best fits for this student and their situation. For Class 10 the roads that
+       start right after Class 10 compete with the careers after 10+2 on the same score. Everything else is “other options”. */
+    var has = function (list, id) { return list.some(function (x) { return x.c.id === id; }); };
+    var cand = R.prac.concat((R.direct || []).filter(function (d) { return !has(R.prac, d.c.id); }));
+    R.top = top(cand, 'prac', 3);
+    R.directOnly = (R.direct || []).filter(function (d) { return !has(R.top, d.c.id); });
+    R.dreamOnly = R.dream.filter(function (d) { return !has(R.top, d.c.id) && !has(R.directOnly, d.c.id); });
+    R.more = top(sc, 'prac', 4, R.top.concat(R.directOnly, R.dreamOnly).map(function (x) { return x.c.id; }));   // never repeats a card already shown
     R.sch = SCHOLARSHIPS.map(function (s) { return { s: s, m: App.matchSch(s) }; }).filter(function (x) { return x.m && x.m.score > 0; })
       .sort(function (a, b) { return b.m.score - a.m.score; }).slice(0, 4);
     R.topVals = r.vorder.slice(0, 3);
@@ -4180,10 +4255,8 @@ window.FAM_FIELDS = {
       '<span class="mini">' + (s.c.reloc ? '' + t('may_move') : '' + t('local_ok')) + '</span>'];
     return out.join('');
   }
-  function recCard(s, r, kind) {
+  function whyNotes(s, r, kind) {
     var c = s.c, topLetters = r.code.split(''), match = c.ri.split('').filter(function (x) { return topLetters.indexOf(x) > -1; });
-    var val = Math.round(kind === 'prac' ? s.prac : s.dream);
-    var label = val >= 70 ? t('fit_great') : val >= 52 ? t('fit_good') : t('fit_poss');
     var notes = [];
     if (match.length) notes.push(t('why_int') + ' ' + match.map(function (x) { return L(RIASEC[x].name).split(' — ')[0]; }).join(' + '));
     if (s.hits.length) notes.push('' + t('why_val') + ' ' + s.hits.map(function (k) { return L(VALUE_NAMES[k]); }).join(', '));
@@ -4193,8 +4266,28 @@ window.FAM_FIELDS = {
     if (s.p >= 70) { var tk = ((CAREER_TRAITS[c.id] || [''])[0] || '').split('').filter(function (k) { return compute().trait[k] >= 70; }); if (tk.length) notes.push('' + t('why_sty') + ' ' + tk.map(function (k) { return L(TRAIT_NAMES[k]); }).join(', ')); }
     if (kind === 'prac') { var fw = fitsSituation(c); if (fw.length) notes.push(t('why_here') + ' ' + fw.join(', ')); }
     if (warn.length) notes.push('' + warn.map(function (w) { return w === 'ctx' ? t('why_ctx').replace('{s}', cxn()) : t(wmap[w]).replace('{s}', s.weak.join(', ')); }).join(' · '));
-    return '<a class="card rec" href="#/career/' + c.id + '"><div class="rec-h"><span class="ico-tile">' + c.ico + '</span><div><h4>' + L(c.name) + '</h4><span class="fit f' + (val >= 70 ? 3 : val >= 52 ? 2 : 1) + '">' + label + ' · ' + val + '%</span></div></div>' +
-      '<div class="meter"><i style="width:' + val + '%"></i></div><p class="why">' + notes.join('<br>') + '</p><div class="minis">' + chips(s) + '</div></a>';
+    return notes;
+  }
+  function fitOf(s, kind) {
+    var val = Math.round(kind === 'prac' ? s.prac : s.dream);
+    return { val: val, lvl: val >= 70 ? 3 : val >= 52 ? 2 : 1, label: val >= 70 ? t('fit_great') : val >= 52 ? t('fit_good') : t('fit_poss') };
+  }
+  function recCard(s, r, kind) {
+    var c = s.c, f = fitOf(s, kind);
+    return '<a class="card rec" href="#/career/' + c.id + '"><div class="rec-h"><span class="ico-tile">' + c.ico + '</span><div><h4>' + L(c.name) + '</h4><span class="fit f' + f.lvl + '">' + f.label + ' · ' + f.val + '%</span></div></div>' +
+      '<div class="meter"><i style="width:' + f.val + '%"></i></div><p class="why">' + whyNotes(s, r, kind).join('<br>') + '</p><div class="minis">' + chips(s) + '</div></a>';
+  }
+  /* one of the top three: why it fits, then the four facts a family asks first, then the way to the full page */
+  function topCard(s, r, n) {
+    var c = s.c, f = fitOf(s, 'prac'), near = c.near && L(c.near)[0];
+    var after10 = A.profile.cls === '10' && c.lv.indexOf('10') > -1;
+    var fact = function (k, v) { return v ? '<div><dt>' + t(k) + '</dt><dd>' + v + '</dd></div>' : ''; };
+    return '<li class="card top-c"><div class="top-h"><span class="top-n" aria-hidden="true">' + (n + 1) + '</span><div><h3>' + esc(L(c.name)) + '</h3>' +
+      '<span class="fit f' + f.lvl + '">' + f.label + ' · ' + f.val + '%</span>' + (after10 ? ' <span class="mini ok">' + t('tag_after10') + '</span>' : '') + '</div></div>' +
+      '<div class="meter"><i style="width:' + f.val + '%"></i></div><p class="why">' + whyNotes(s, r, 'prac').join('<br>') + '</p>' +
+      '<dl class="tfacts">' + fact('f_time', esc(L(c.dur))) + fact('f_cost', ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][c.cost]) +
+      fact('f_entry', esc(L(c.exams))) + fact('f_near', near ? esc(near) : '') + '</dl>' +
+      '<a class="btn btn-ghost sm top-go" href="#/career/' + c.id + '">' + t('top_link') + ' ' + icon('arrow') + '</a></li>';
   }
 
   /* the parts of the student's own situation that this career fits (only constraints the student actually has) */
@@ -4217,7 +4310,7 @@ window.FAM_FIELDS = {
     var f = FAM_FIELDS[P('fam')]; if (!f || !R.sc) return '';
     var mine = R.sc.filter(function (s) { return f.ids.indexOf(s.c.id) > -1; }).sort(function (a, b) { return b.prac - a.prac; });
     if (!mine.length) return '';
-    var best = mine[0], v = Math.round(best.prac), top = R.prac[0] && R.prac[0].c, same = top && f.ids.indexOf(top.id) > -1;
+    var best = mine[0], v = Math.round(best.prac), top = R.top[0] && R.top[0].c, same = top && f.ids.indexOf(top.id) > -1;
     var lbl = v >= 70 ? t('fit_great') : v >= 52 ? t('fit_good') : t('fit_poss');
     return '<div class="card fam"><h3>' + t('fam_t') + '</h3><p>' + t('fam_p').replace('{f}', '<b>' + esc(L(f.n)) + '</b>') + '</p>' +
       '<a class="rec slim" href="#/career/' + best.c.id + '"><span class="ico-tile">' + best.c.ico + '</span><div><h4>' + esc(L(best.c.name)) + '</h4><span class="fit f' + (v >= 70 ? 3 : v >= 52 ? 2 : 1) + '">' + lbl + ' · ' + v + '%</span></div></a>' +
@@ -4234,6 +4327,7 @@ window.FAM_FIELDS = {
   };
 
   App.views.results = function () {
+    if (A.step !== 'done' && A.edit) return '<div class="wrap section"><div class="card empty"><h2>' + t('ed_t') + '</h2><p>' + t('ed_res') + '</p><p class="cta-row"><button class="btn" data-act="a_edit_done">' + t('ed_done') + '</button><a class="btn btn-ghost" href="#/assess">' + t('ed_back') + '</a></p></div></div>';
     if (A.step !== 'done') return '<div class="wrap section"><div class="card empty"><h2>' + t('res_none') + '</h2><p>' + t('res_none_p') + '</p><a class="btn" href="#/assess">' + t('as_begin') + ' ' + icon('arrow') + '</a></div></div>';
     var R = App.report(), r = R.r, cls = R.cls, html = '';
     var ls = R.ls, NA = APT_BANK.size;             // aptitude questions asked
@@ -4254,14 +4348,20 @@ window.FAM_FIELDS = {
       (r.flat ? '<div class="notice warn no-print">' + t('res_flat') + '</div>' : '') +
       (r.careless ? '<div class="notice warn no-print">' + t('res_careless') + '</div>' : '');
     if (cls === '10') {
-      var sk = R.streams, direct = R.direct;
+      var sk = R.streams;
       html += '<h2 class="sec-t">' + t('res_stream') + '</h2><div class="card stream-card"><div class="stream-big">' + t('st_' + sk[0]) + '</div><p>' + t('res_stream_p') + (sk[1] ? ' ' + t('res_stream_2') + ' <b>' + t('st_' + sk[1]) + '</b>.' : '') + '</p>' +
-        (R.streamWeak ? '<p class="note">' + t('res_stream_marks').replace('{s}', R.streamWeak.join(', ')) + '</p>' : '') + '</div>' +
-        '<h2 class="sec-t">' + t('res_direct') + '</h2><p class="muted">' + t('res_direct_p') + '</p>' + sit + '<div class="grid g3">' + direct.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
+        (R.streamWeak ? '<p class="note">' + t('res_stream_marks').replace('{s}', R.streamWeak.join(', ')) + '</p>' : '') + '</div>';
     }
-    html += '<h2 class="sec-t">' + t('res_dream') + '</h2><p class="muted">' + t('res_dream_p') + '</p><div class="grid g3">' + R.dream.map(function (s) { return recCard(s, r, 'dream'); }).join('') + '</div>' +
-      '<h2 class="sec-t">' + t('res_prac') + '</h2><p class="muted">' + t('res_prac_p') + '</p>' + (cls === '10' ? '' : sit) + '<div class="grid g3">' + R.prac.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>';
-    html += '<h3 class="sec-s">' + t('res_more') + '</h3><div class="pills">' + R.more.map(function (s) { return '<a class="pill" href="#/career/' + s.c.id + '">' + L(s.c.name) + '</a>'; }).join('') + '</div>';
+    html += '<h2 class="sec-t">' + t('res_top') + '</h2><p class="muted">' + t('res_top_p').replace('{n}', R.poolN) + '</p>' + sit +
+      '<ol class="top3">' + R.top.map(function (s, i) { return topCard(s, r, i); }).join('') + '</ol>' + (App.topDates ? App.topDates(R.top) : '');
+
+    /* everything else that fits, folded: the page should not read as a list of fifteen careers */
+    var nOther = R.directOnly.length + R.dreamOnly.length + R.more.length;
+    if (nOther) html += '<details class="res-more res-other"><summary><span class="rm-t"><span class="rm-h">' + t('res_other') + ' <span class="cnt-badge">' + nOther + '</span></span><span class="hint">' + t('res_other_h') + '</span></span>' + icon('chev') + '</summary>' +
+      (R.directOnly.length ? '<h3 class="sec-s">' + t('res_direct') + '</h3><p class="muted">' + t('res_direct_p') + '</p><div class="grid g3">' + R.directOnly.map(function (s) { return recCard(s, r, 'prac'); }).join('') + '</div>' : '') +
+      (R.dreamOnly.length ? '<h3 class="sec-s">' + t('res_dream_only') + '</h3><p class="muted">' + t('res_dream_p') + '</p><div class="grid g3">' + R.dreamOnly.map(function (s) { return recCard(s, r, 'dream'); }).join('') + '</div>' : '') +
+      (R.more.length ? '<h3 class="sec-s">' + t('res_more') + '</h3><div class="pills">' + R.more.map(function (s) { return '<a class="pill" href="#/career/' + s.c.id + '">' + L(s.c.name) + '</a>'; }).join('') + '</div>' : '') +
+      '</details>';
 
     /* the profile behind the careers, folded */
     html += '<details class="res-more"><summary><span class="rm-t"><span class="rm-h">' + t('res_detail') + '</span><span class="hint">' + t('res_detail_h') + '</span></span>' + icon('chev') + '</summary>' +
@@ -4298,7 +4398,8 @@ window.FAM_FIELDS = {
     /* next steps — chosen by readiness stage */
     html += '<h2 class="sec-t">' + t('res_next') + '</h2><p class="muted">' + t('res_stage') + ' <b>' + esc(L(R.stage)) + '</b> — ' + t('res_stage_' + r.rd) + '</p><ol class="next card">' + R.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<div class="notice">' + t('res_disc') + '</div>' +
-      '<div class="card res-end no-print"><h3>' + t('res_end_t') + '</h3><p class="hint">' + t('res_end_p') + '</p><div class="cta-row"><a class="btn btn-ghost" href="#/assess">↺ ' + t('retake') + '</a><button class="btn btn-ghost" data-act="a_clear">' + t('clear_data') + '</button></div></div></div>';
+      '<div class="card res-end no-print"><h3>' + t('res_end_t') + '</h3><p class="hint">' + t('res_end_p') + '</p><div class="cta-row"><button class="btn" data-act="a_edit">' + icon('edit') + t('ed_btn') + '</button><a class="btn btn-ghost" href="#/assess">↺ ' + t('retake') + '</a><button class="btn btn-ghost" data-act="a_clear">' + t('clear_data') + '</button></div>' +
+      (App.classActive && App.classActive() ? '' : '<p class="note">' + t('cls_tip_b') + ' ' + t('cls_tip_res') + ' <a href="#/class">' + t('cls_tip_a') + '</a></p>') + '</div></div>';
     return html;
   };
 })();
@@ -4372,7 +4473,7 @@ window.FAM_FIELDS = {
     if (done && App.report) {
       var R = App.report();
       return '<div class="resume"><h2>' + t('wb_back') + '</h2><p class="wb-code">' + t('wb_code') + ' ' + R.r.code.split('').map(function (x) { return '<b style="background:' + RIASEC[x].c + '">' + x + '</b>'; }).join('') + '</p>' +
-        R.prac.slice(0, 3).map(function (s) { var v = Math.round(s.prac); return '<a class="match" href="#/career/' + s.c.id + '"><b>' + esc(L(s.c.name)) + '</b><small>' + lb(v) + ' · ' + v + '%</small></a>'; }).join('') +
+        R.top.map(function (s) { var v = Math.round(s.prac); return '<a class="match" href="#/career/' + s.c.id + '"><b>' + esc(L(s.c.name)) + '</b><small>' + lb(v) + ' · ' + v + '%</small></a>'; }).join('') +
         '<div class="cta-row"><a class="btn" href="#/results">' + t('wb_res') + '</a><a class="btn btn-ghost" href="#/certificate">' + t('cert_btn') + '</a><a class="btn btn-ghost" href="#/plan">' + t('nav_plan') + '</a></div><button type="button" class="linkbtn" data-act="a_clear">' + t('wb_notyou') + '</button></div>';
     }
     if (A && (A.step === 'q' || A.step === 'profile')) {
@@ -4617,7 +4718,7 @@ window.FAM_FIELDS = {
     if (NOTICES !== null || !/^https?:$/.test(location.protocol)) return;
     NOTICES = false;
     fetch('data/notices.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (d && d.items && d.items.length != null) { NOTICES = d; if (/^#\/calendar/.test(location.hash)) App.rerender(true); }
+      if (d && d.items && d.items.length != null) { NOTICES = d; if (/^#\/(calendar|results)/.test(location.hash)) App.rerender(true); }
     }).catch(function () {});
   }
   function noticesHtml() {
@@ -4635,6 +4736,41 @@ window.FAM_FIELDS = {
           '<h3>' + esc(L(x.exam)) + '</h3><p>' + esc(L(x.text)) + '</p><p class="ntc-s">' + ext(x.url, t('nt_open')) + ' <span class="hint">' + esc(x.source) + '</span></p></article>';
       }).join('') + '</div>' : '<div class="card empty"><p>' + t('nt_none') + '</p></div>') + '</section>';
   }
+  /* results page: exam months and live notices for the student's top careers */
+  App.topDates = function (list) {
+    loadNotices();
+    var keysOf = App.examKeysOf || function () { return []; }, today = isoToday(), cur = new Date().getMonth() + 1;
+    var rows = [], live = [], seenR = {}, seenL = {};
+    var hit = function (keys, name) { return keys.some(function (k) { return name.indexOf(k) > -1 || (k === 'HSSC' && /Haryana CET/.test(name)); }); };
+    list.forEach(function (s) {
+      var keys = keysOf(s.c); if (!keys.length) return;
+      CALENDAR.forEach(function (row, i) {
+        if (!hit(keys, row.exam.en)) return;
+        if (seenR[i] == null) { seenR[i] = rows.length; rows.push({ row: row, who: [] }); }
+        rows[seenR[i]].who.push(L(s.c.name));
+      });
+      if (NOTICES) NOTICES.items.forEach(function (x) {
+        if ((x.until && x.until < today) || !hit(keys, x.exam.en.replace(/[()]/g, ''))) return;
+        if (!seenL[x.id]) { seenL[x.id] = 1; live.push(x); }
+      });
+    });
+    if (!rows.length && !live.length) return '';
+    var gap = function (o) { return o.row.m.length ? (o.row.m[0] - cur + 12) % 12 : 99; };
+    rows.sort(function (a, b) { return gap(a) - gap(b); });
+    var M = MONTHS[App.lang];
+    return '<section class="card top-dates"><h3>' + t('res_dates') + '</h3>' +
+      (live.length ? '<ul class="td td-live">' + live.slice(0, 3).map(function (x) {
+        var n = x.date ? daysBetween(today, x.date) : null;
+        var when = x.date ? esc(niceDate(x.date)) + (n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
+        return '<li><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span><span class="td-b"><b>' + esc(L(x.exam)) + '</b>' + (when ? ' <span class="td-w">' + when + '</span>' : '') + '<small>' + esc(L(x.text)) + ' ' + ext(x.url, t('nt_open')) + '</small></span></li>';
+      }).join('') + '</ul>' : '') +
+      (rows.length ? '<p class="hint">' + t('res_dates_p') + '</p><ul class="td">' + rows.slice(0, 4).map(function (o) {
+        var r = o.row, mon = r.m.length ? (r.m.length === 1 ? M[r.m[0] - 1] : M[r.m[0] - 1] + ' – ' + M[r.m[r.m.length - 1] - 1]) : t('cal_year');
+        var ap = L(r.apply);
+        return '<li><span class="td-m">' + mon + '</span><span class="td-b"><b>' + esc(L(r.exam)) + '</b><small>' + (ap && ap !== '—' ? t('res_dates_ap') + ' ' + esc(ap) + ' · ' : '') + t('res_dates_for') + ' ' + o.who.map(esc).join(', ') + '</small></span></li>';
+      }).join('') + '</ul>' : '') +
+      '<p class="td-all"><a class="lnk" href="#/calendar">' + t('res_dates_all') + ' ' + icon('arrow') + '</a></p></section>';
+  };
   V.calendar = function () {
     var m = new Date().getMonth() + 1;
     return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
@@ -5139,14 +5275,15 @@ window.FAM_FIELDS = {
     return '<div class="pb"><span>' + esc(label) + '</span><i><u style="width:' + (lvl * 33) + '%;background:' + col + '"></u></i><b>' + esc(t(b)) + '</b></div>';
   }
   function fitWord(v) { return esc(t(v >= 70 ? 'fit_great' : v >= 52 ? 'fit_good' : 'fit_poss')); }
-  /* the same two lists as the results screen, with the same fit word and percentage */
-  function careerCol(R, kind) {
-    return '<div class="clc"><h4>' + esc(t(kind === 'prac' ? 'res_prac' : 'res_dream').split(' — ')[0]) + '</h4><ul>' + R[kind].map(function (s) { return careerRow(s, kind); }).join('') + '</ul></div>';
-  }
-  function careerRow(s, kind) {
-    var c = s.c, v = Math.round(kind === 'prac' ? s.prac : s.dream);
-    return '<li><span class="ci">' + c.ico + '</span><div><b>' + esc(L(c.name)) + ' <em>' + fitWord(v) + ' · ' + v + '%</em></b><p>' + esc(L(c.about)) + '</p>' +
-      '<small>' + esc(L(c.dur)) + ' · ' + ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][c.cost] + (c.exams ? ' · ' + esc(L(c.exams)) : '') + '</small></div></li>';
+  /* the same top three as the results screen, with the same fit word and percentage */
+  function topRows(R) {
+    var also = (R.directOnly || []).concat(R.dreamOnly || [], R.more || []).slice(0, 6).map(function (s) { return esc(L(s.c.name)); });
+    return '<div class="cl2 one"><ol>' + R.top.map(function (s, i) {
+      var c = s.c, v = Math.round(s.prac), near = c.near ? L(c.near) : null;
+      var f = function (k, val) { return val ? '<span><i>' + esc(t(k)) + ':</i> ' + val + '</span>' : ''; };
+      return '<li><span class="tn">' + (i + 1) + '</span><div><b>' + esc(L(c.name)) + ' <em>' + fitWord(v) + ' · ' + v + '%</em>' + (R.cls === '10' && c.lv === '10' ? ' <em class="a10">' + esc(t('tag_after10')) + '</em>' : '') + '</b><p>' + esc(L(c.about)) + '</p>' +
+        '<small class="pf">' + f('f_time', esc(L(c.dur))) + f('f_cost', ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][c.cost]) + f('f_entry', c.exams ? esc(L(c.exams)) : '') + f('f_near', near && near.length ? esc(near[0]) : '') + '</small></div></li>';
+    }).join('') + '</ol>' + (also.length ? '<p class="also"><b>' + esc(t('res_other')) + ':</b> ' + also.join(' · ') + '</p>' : '') + '</div>';
   }
   function back(c, R) {
     var r = R.r, ls = R.ls, cls = c.cls || R.cls;
@@ -5167,7 +5304,7 @@ window.FAM_FIELDS = {
       '<section class="bx"><h3>' + esc(t('res_int')) + '</h3><div class="rw"><div class="rdr">' + App.radarSvg(r) + '</div><div class="t3s">' + top3 + '</div></div></section>' +
       '<section class="bx"><h3>' + esc(t('res_apt')) + '</h3>' + apt + '<p class="sm"><b>' + esc(t('res_sub')) + ':</b> ' + subs + '</p><p class="sm"><b>' + esc(t('res_val')) + ':</b> ' + vals + '</p><h3 class="mt">' + esc(t('res_learn')) + ': ' + esc(L(ls.name)) + '</h3><p class="sm">' + esc(L(ls.tip)) + '</p></section>' +
       '</div>' + streamLine +
-      '<section class="bx careers"><h3>' + esc(L({ en: 'Careers that suit you', hi: 'आपके लिए उपयुक्त करियर' })) + ' <small>' + esc(L({ en: '— best match first', hi: '— सबसे उपयुक्त पहले' })) + '</small></h3><div class="cl2">' + careerCol(R, 'dream') + careerCol(R, 'prac') + '</div></section>' +
+      '<section class="bx careers"><h3>' + esc(t('res_top')) + ' <small>' + esc(L({ en: '— best match first', hi: '— सबसे उपयुक्त पहले' })) + '</small></h3>' + topRows(R) + '</section>' +
       '<section class="bx extra"><p class="sm"><b>' + esc(t('res_sch')) + ':</b> ' + (sch || esc(t('sch_hint'))) + '</p><p class="sites"><b>' + esc(t('nav_links')) + ':</b> ' + sites.join(' · ') + '</p></section>' +
       '<p class="bfoot">' + esc(t('res_disc')) + '</p></div></div>';
   }
@@ -5363,15 +5500,16 @@ window.FAM_FIELDS = {
   }
   function suggested() {                                  // careers from the assessment, best first
     var R = App.report && App.report(); if (!R) return [];
-    var seen = {}, all = R.dream.concat(R.prac, R.more || []).filter(function (s) { return seen[s.c.id] ? false : (seen[s.c.id] = 1); });
+    var seen = {}, all = R.top.concat(R.dream, R.prac, R.more || []).filter(function (s) { return seen[s.c.id] ? false : (seen[s.c.id] = 1); });
     all.sort(function (a, b) { return (b.dream + b.prac) - (a.dream + a.prac); });
     return all.slice(0, 8).map(function (s) { return s.c; });
   }
 
   /* exam calendar rows that mention one of this career’s exams */
   var EXAM_KEYS = ['JEE Main', 'JEE Advanced', 'NEET', 'CUET', 'NDA', 'CDS', 'CLAT', 'NID', 'UCEED', 'IPMAT', 'CA Foundation', 'Agniveer', 'HSTES', 'DMER', 'JoSAA', 'Haryana CET', 'HSSC', 'SSC', 'RRB', 'NCHM', 'NIFT', 'NATA', 'AFCAT', 'UPSC'];
+  App.examKeysOf = function (c) { var ex = c && c.exams ? c.exams.en : ''; return EXAM_KEYS.filter(function (k) { return ex.indexOf(k) > -1; }); };
   function whenToApply(c) {
-    var ex = c.exams ? c.exams.en : '', keys = EXAM_KEYS.filter(function (k) { return ex.indexOf(k) > -1; });
+    var keys = App.examKeysOf(c);
     var MON = App.lang === 'hi' ? ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     return CALENDAR.filter(function (row) { return keys.some(function (k) { return row.exam.en.indexOf(k) > -1 || (k === 'HSSC' && /Haryana CET/.test(row.exam.en)); }); })
       .map(function (row) { return { exam: L(row.exam), month: row.m.length ? row.m.map(function (m) { return MON[m - 1]; }).join('–') : '—', apply: L(row.apply) }; });
@@ -5558,7 +5696,7 @@ window.FAM_FIELDS = {
   /* ================= SHARE (Web Share API, WhatsApp link as fallback) ================= */
   App.shareText = function (kind) {
     var url = location.origin + location.pathname, R = App.report && App.A && App.A.step === 'done' ? App.report() : null;
-    if (kind === 'res' && R) return t('share_res').replace('{code}', R.r.code).replace('{list}', R.prac.slice(0, 3).map(function (s) { return L(s.c.name); }).join(', ')).replace('{url}', url);
+    if (kind === 'res' && R) return t('share_res').replace('{code}', R.r.code).replace('{list}', R.top.map(function (s) { return L(s.c.name); }).join(', ')).replace('{url}', url);
     if (kind === 'cert' && R) return t('share_cert').replace('{code}', R.r.code).replace('{url}', url);
     if (kind === 'plan') { var cs = P.c.map(career).filter(Boolean); if (cs.length) return t('share_plan').replace('{list}', cs.map(function (c) { return (P.c.indexOf(c.id) === 2 ? '' : '') + L(c.name); }).join('\n')).replace('{url}', url); }
     return t('share_site').replace('{url}', url);
@@ -5839,7 +5977,7 @@ window.FAM_FIELDS = {
   var lastDone = null;
   function finished() {
     var A = App.A, at = A && A.step === 'done' && A.justDone;
-    if (!at || at === lastDone || Date.now() - at > 5000) return;
+    if (!at || at === lastDone || Date.now() - at > 5000 || A.reDone === at) return;
     lastDone = at;
     C.event(App.classActive && App.classActive() ? 'assessment-finished-class' : 'assessment-finished');
   }
