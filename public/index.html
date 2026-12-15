@@ -603,6 +603,18 @@ body:not(.is-app) .card{box-shadow:none}
 .page-hero+.wrap.section,.page-hero+.cls-bar+.wrap.section{padding-top:1.75rem}
 .ledger.steps{padding:.4rem 1.4rem}
 .page-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--ink)}
+/* a picture in a page header: beside the title on wide screens, a short band under the text on phones */
+.page-hero.has-pic>.wrap{display:flex;align-items:center;justify-content:space-between;gap:2.5rem}
+.hero-txt{min-width:0;flex:1 1 auto}
+.hero-pic{margin:0;flex:0 0 min(19rem,32%)}
+.hero-pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;background:var(--wash-2)}
+@media (max-width:960px){.page-hero.has-pic>.wrap{display:block}.hero-pic{margin-top:1.1rem}.hero-pic img{aspect-ratio:auto;height:7rem}}
+/* a picture across the top of a card, and a small one beside a group heading */
+.card-pic{margin:-1.25rem -1.4rem 1rem}
+.card-pic img{display:block;width:100%;height:9.5rem;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--wash-2);border-bottom:3px solid var(--acc2,var(--ink))}
+.card-pic img[src*="vocational"]{object-position:50% 18%}
+.cgroup-h img{width:3.6rem;height:2.5rem;object-fit:cover;border-radius:3px;margin-right:.3rem;background:var(--wash-2)}
+@media print{.hero-pic,.card-pic,.cgroup-h img{display:none}}
 body.is-app .page-hero{padding:2rem 0 1.6rem}
 .crumbs a{color:var(--mut)}
 /* chrome: the sidebar and phone bar are painted green */
@@ -3576,7 +3588,7 @@ window.FAM_FIELDS = {
       '<div><b>' + t('foot_links') + '</b><p>' + ext('https://india.gov.in', 'india.gov.in') + '<br>' + ext('https://haryana.gov.in', 'haryana.gov.in') + '<br>' + ext('https://www.ncs.gov.in', 'ncs.gov.in') + '</p></div>' +
       '<div class="disc"><b>' + t('disc_t') + '</b><p>' + t('disc') + '</p></div></div>' +
       '<div class="wrap foot-name" aria-hidden="true">' + t('site_title') + '</div>' +
-      '<div class="wrap foot-b"><span>' + t('credit') + (home ? ' · ' + t('img_credit') : '') + '</span><span class="foot-nav"><button type="button" class="linkbtn install-btn" data-act="install" hidden>' + t('install') + '</button><a href="#/class">' + t('nav_class') + '</a><a href="#/school">' + t('hm_school') + '</a><a href="#/certificate">' + t('cert_btn') + '</a><a href="#/about">' + t('nav_about') + '</a></span></div>';
+      '<div class="wrap foot-b"><span>' + t('credit') + ' · ' + t('img_credit') + '</span><span class="foot-nav"><button type="button" class="linkbtn install-btn" data-act="install" hidden>' + t('install') + '</button><a href="#/class">' + t('nav_class') + '</a><a href="#/school">' + t('hm_school') + '</a><a href="#/certificate">' + t('cert_btn') + '</a><a href="#/about">' + t('nav_about') + '</a></span></div>';
   };
 
   /* ---- global event delegation: any element with data-act="name" calls App.actions.name ---- */
@@ -4443,8 +4455,9 @@ window.FAM_FIELDS = {
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
   };
-  function hero(eyebrow, title, lead, cls) {
-    return '<section class="page-hero ' + (cls || '') + '"><div class="wrap">' + crumb(eyebrow) + '<h1>' + title + '</h1>' + (lead ? '<p class="lead">' + lead + '</p>' : '') + '</div></section>';
+  function hero(eyebrow, title, lead, cls, picKey) {
+    var h = '<section class="page-hero ' + (cls || '') + '"><div class="wrap">' + crumb(eyebrow) + '<h1>' + title + '</h1>' + (lead ? '<p class="lead">' + lead + '</p>' : '') + '</div></section>';
+    return picKey ? App.withPic(h, picKey) : h;
   }
   function chipRow(items, current, act, extra) {
     return '<div class="chips" role="group">' + items.map(function (i) {
@@ -4489,6 +4502,21 @@ window.FAM_FIELDS = {
     ask1: 'कक्षा 10', ask2: 'या 12?', ask_or: 'या', ask_p: 'दोनों में आप पहले अपने लिए खुले हर रास्ते को देखते हैं, फिर आकलन करते हैं।',
     img_credit: 'चित्र AI से बने उदाहरण हैं, असली विद्यार्थी या विद्यालय नहीं।'
   });
+  /* pictures for inner pages and cards. A slot only shows a picture when its file is listed here, so a missing
+     file never leaves a broken image. Key → file name in img/ (…-640.webp, …-1280.webp; “t” also has …-160.webp). */
+  var PICS = { tree: 'cycle', streams: 'fork', careers: 'nursing', colleges: 'iti', sch: 'classroom', cal: 'desk', about: 'road', plan: 'plan', wellbeing: 'friends', 'class': 'computers',
+    'st-science': 'science', 'st-commerce': 'commerce', 'st-arts': 'arts', 'st-vocational': 'vocational',
+    'cg-health': 'nursing', 'cg-eng': 'engineering', 'cg-sci': 'fieldscience', 'cg-biz': 'commerce', 'cg-soc': 'teaching', 'cg-cre': 'design', 'cg-uni': 'training', 'cg-skill': 'iti' };
+  App.picFor = function (key) { return PICS[key] || ''; };
+  /* puts a picture into a rendered page header. Decorative, so the alt text is empty. On phones the picture is a
+     short band, so the browser is told it is half the screen wide and fetches the small file. */
+  App.withPic = function (html, key) {
+    var n = PICS[key], a = html.indexOf('<div class="wrap">'), b = html.indexOf('</div></section>');
+    if (!n || a < 0 || b < a) return html;
+    a += 18;
+    return html.slice(0, a).replace('class="page-hero', 'class="page-hero has-pic') + '<div class="hero-txt">' + html.slice(a, b) + '</div><figure class="hero-pic">' +
+      pic(n, '', '(max-width:960px) 50vw, 304px', true) + '</figure>' + html.slice(b);
+  };
   function pic(name, alt, sizes, eager) {
     return '<img src="img/' + name + '-1280.webp" srcset="img/' + name + '-640.webp 640w, img/' + name + '-1280.webp 1280w" sizes="' + sizes + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
   }
@@ -4578,7 +4606,7 @@ window.FAM_FIELDS = {
   }
   V.tree = function () {
     var T = TREE[F.tree];
-    return hero(t('nav_tree'), t('tr_title'), t('tr_lead')) + '<div class="wrap section">' +
+    return hero(t('nav_tree'), t('tr_title'), t('tr_lead'), '', 'tree') + '<div class="wrap section">' +
       '<div class="tree-tools">' + chipRow([['10', t('cls_10')], ['12', t('cls_12')]], F.tree, 'tree_tab') +
       '<span><button class="btn btn-ghost sm" data-act="tree_all" data-v="1">' + t('expand') + '</button> <button class="btn btn-ghost sm" data-act="tree_all" data-v="0">' + t('collapse') + '</button></span></div>' +
       '<div class="tree-root"><div class="root-node"><span></span><b>' + L(T.name) + '</b></div><ul class="tree">' + T.kids.map(function (k) { return treeNode(k, 1, '', F.tree); }).join('') + '</ul></div>' +
@@ -4594,29 +4622,30 @@ window.FAM_FIELDS = {
 
   /* ------------------------------ STREAMS ------------------------------ */
   var STREAMS = [
-    { c: 'c-blue', ico: '', b: [['pcm', 'PCM'], ['pcb', 'PCB']], name: { en: 'Science', hi: 'विज्ञान' },
+    { c: 'c-blue', p: 'science', ico: '', b: [['pcm', 'PCM'], ['pcb', 'PCB']], name: { en: 'Science', hi: 'विज्ञान' },
       d: { en: 'Study of nature — matter, energy and life. Physics (matter & motion), Chemistry (how substances change), Maths (numbers & logic), Biology (living things).', hi: 'प्रकृति का अध्ययन — पदार्थ, ऊर्जा और जीवन। भौतिकी, रसायन, गणित (संख्या व तर्क), जीव विज्ञान (पौधों, जीवों व मानव शरीर का अध्ययन)।' },
       sub: [{ en: 'PCM → Engineering, Architecture, Computer/AI, Pilot, NDA (Air Force / Navy), Research', hi: 'PCM → इंजीनियरिंग, आर्किटेक्चर, कंप्यूटर/AI, पायलट, NDA (वायुसेना/नौसेना), रिसर्च' },
         { en: 'PCB → Doctor (MBBS/BDS/AYUSH), Nursing, Paramedical, Pharmacy, Agriculture, Biotech', hi: 'PCB → डॉक्टर (MBBS/BDS/आयुष), नर्सिंग, पैरामेडिकल, फ़ार्मेसी, कृषि, बायोटेक' },
         { en: 'PCMB → both doors open — more effort, more options', hi: 'PCMB → दोनों दरवाज़े खुले — मेहनत ज़्यादा, विकल्प भी ज़्यादा' }],
       tags: [{ en: 'Regular study needed', hi: 'रोज़ नियमित पढ़ाई ज़रूरी' }, { en: 'Choose if you like Maths / Biology', hi: 'गणित/जीवविज्ञान में रुचि हो तो चुनें' }] },
-    { c: 'c-amber', ico: '', b: [['com', '']], name: { en: 'Commerce', hi: 'वाणिज्य' },
+    { c: 'c-amber', p: 'commerce', ico: '', b: [['com', '']], name: { en: 'Commerce', hi: 'वाणिज्य' },
       d: { en: 'Trade, money and accounts. Accountancy (income-expense records), Business Studies (how business runs), Economics (money, markets and the economy), Maths.', hi: 'व्यापार, धन और हिसाब-किताब की पढ़ाई। अकाउंटेंसी, बिज़नेस स्टडीज़, अर्थशास्त्र (धन, बाज़ार व अर्थव्यवस्था), गणित।' },
       sub: [{ en: 'Next: B.Com, BBA, CA, CS, CMA, Banking, Insurance, Stock market, Fintech, own business', hi: 'आगे: B.Com, BBA, CA, CS, CMA, बैंकिंग, बीमा, स्टॉक-मार्केट, फ़िनटेक व स्वयं का व्यवसाय' }],
       tags: [{ en: 'Banking & finance world', hi: 'बैंक व फ़ाइनेंस की दुनिया' }, { en: 'Entrepreneurship', hi: 'उद्यमिता (अपना कारोबार)' }] },
-    { c: 'c-magenta', ico: '', b: [['arts', '']], name: { en: 'Arts / Humanities', hi: 'कला / मानविकी' },
+    { c: 'c-magenta', p: 'arts', ico: '', b: [['arts', '']], name: { en: 'Arts / Humanities', hi: 'कला / मानविकी' },
       d: { en: 'Study of people, society and ideas — History, Geography, Political Science, Psychology, Sociology, Languages, Music, Fine Arts, Physical Education.', hi: 'मनुष्य, समाज और विचारों की पढ़ाई — इतिहास, भूगोल, राजनीति विज्ञान, मनोविज्ञान, समाजशास्त्र, भाषाएँ, संगीत, ललित कला, शारीरिक शिक्षा।' },
       sub: [{ en: 'It is a myth that Arts is for weak students — lawyers, journalists, teachers, psychologists and civil servants (IAS / IPS / HCS) all come from here.', hi: 'यह धारणा ग़लत है कि कला कमज़ोर बच्चों की स्ट्रीम है — वकील, पत्रकार, शिक्षक, मनोवैज्ञानिक और सिविल सेवक (IAS/IPS/HCS) इसी स्ट्रीम से बनते हैं।' }],
       tags: [{ en: 'Strong base for UPSC / HCS', hi: 'UPSC/HCS की मज़बूत नींव' }, { en: 'Language & society', hi: 'भाषा व समाज में रुचि' }] },
-    { c: 'c-teal', ico: '', b: [['voc', '']], name: { en: 'Vocational / Skill', hi: 'व्यावसायिक / कौशल' },
+    { c: 'c-teal', p: 'vocational', ico: '', b: [['voc', '']], name: { en: 'Vocational / Skill', hi: 'व्यावसायिक / कौशल' },
       d: { en: 'Learn a trade along with school education — IT, retail, automotive, healthcare, agriculture and more, where available in your school.', hi: 'स्कूली शिक्षा के साथ हुनर सीखें — IT, रिटेल, ऑटोमोटिव, हेल्थकेयर, कृषि आदि, जहाँ आपके स्कूल में उपलब्ध हो।' },
       sub: [{ en: 'Combine with ITI, polytechnic or short-term courses for early employment.', hi: 'जल्दी रोज़गार हेतु ITI, पॉलिटेक्निक या शॉर्ट-टर्म कोर्स के साथ जोड़ें।' }],
       tags: [{ en: 'Learn + earn', hi: 'सीखें + कमाएँ' }] }
   ];
   V.streams = function () {
     var qs = ['sq1', 'sq2', 'sq3', 'sq4'];
-    return hero(t('nav_streams'), t('stm_title'), t('stm_lead')) + '<div class="wrap section"><div class="grid g2">' + STREAMS.map(function (s) {
-      return '<article class="card stream ' + s.c + '"><h3><span class="ico-tile">' + s.ico + '</span>' + L(s.name) + '</h3><p>' + L(s.d) + '</p><ul>' + s.sub.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul><div class="minis">' + s.tags.map(function (x) { return '<span class="mini">' + L(x) + '</span>'; }).join('') + '</div>' +
+    return hero(t('nav_streams'), t('stm_title'), t('stm_lead'), '', 'streams') + '<div class="wrap section"><div class="grid g2">' + STREAMS.map(function (s) {
+      var sp = App.picFor('st-' + s.p);
+      return '<article class="card stream ' + s.c + '">' + (sp ? '<figure class="card-pic">' + pic(sp, '', '(max-width:960px) 50vw, 420px') + '</figure>' : '') + '<h3><span class="ico-tile">' + s.ico + '</span>' + L(s.name) + '</h3><p>' + L(s.d) + '</p><ul>' + s.sub.map(function (x) { return '<li>' + L(x) + '</li>'; }).join('') + '</ul><div class="minis">' + s.tags.map(function (x) { return '<span class="mini">' + L(x) + '</span>'; }).join('') + '</div>' +
         '<div class="card-actions">' + s.b.map(function (b) { return '<a class="btn btn-ghost sm" href="#/branch/' + b[0] + '/10">' + t('explore_branch') + (b[1] ? ' — ' + b[1] : '') + ' ' + icon('arrow') + '</a>'; }).join('') + '</div></article>';
     }).join('') + '</div>' +
       '<div class="card goldcard q4"><h3>' + t('stm_4q') + '</h3><div class="grid g2">' + qs.map(function (k, i) { return '<p><b>' + (i + 1) + '.</b> ' + t(k) + '</p>'; }).join('') + '</div></div>' +
@@ -4638,9 +4667,11 @@ window.FAM_FIELDS = {
       return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + firstSentence(c.about) + '</p>' +
         '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div><div class="codes">' + code(c.ri) + '</div></a>';
     };
+    var allG = CGROUPS.every(function (g) { return App.picFor('cg-' + g[0]); });   // all eight groups, or none: a picture beside only some headings looks broken
     return '<p class="muted dir-count">' + list.length + ' ' + t('n_careers') + '</p>' + CGROUPS.map(function (g) {
       var mine = list.filter(function (c) { return (CGROUP_OF[c.id] || 'skill') === g[0]; });
-      return mine.length ? '<section class="cgroup"><h2 class="cgroup-h">' + g[1] + ' ' + t('cg_' + g[0]) + ' <span class="cnt-badge">' + mine.length + '</span></h2><div class="grid g3">' + mine.map(card).join('') + '</div></section>' : '';
+      var gp = allG ? App.picFor('cg-' + g[0]) : '';
+      return mine.length ? '<section class="cgroup"><h2 class="cgroup-h">' + (gp ? '<img src="img/' + gp + '-160.webp" width="160" height="107" alt="" loading="lazy" decoding="async">' : '') + g[1] + ' ' + t('cg_' + g[0]) + ' <span class="cnt-badge">' + mine.length + '</span></h2><div class="grid g3">' + mine.map(card).join('') + '</div></section>' : '';
     }).join('');
   }
   /* headings on the careers page — every career belongs to one group (unlisted ids fall into “skills”) */
@@ -4657,7 +4688,7 @@ window.FAM_FIELDS = {
 
   V.careers = function () {
     var f = F.careers;
-    return hero(t('nav_careers'), t('car_title'), t('car_lead')) + '<div class="wrap section"><div class="filters card">' +
+    return hero(t('nav_careers'), t('car_title'), t('car_lead'), '', 'careers') + '<div class="wrap section"><div class="filters card">' +
       '<label class="search"><span class="sr">' + t('search') + '</span><input type="search" id="cq" value="' + esc(f.q) + '" placeholder="' + t('car_search') + '" data-input="car_q"></label>' +
       ftoggle(f) + '<div class="frows' + (f.open ? ' open' : '') + '"><div class="frow"><span>' + t('level') + '</span>' + chipRow([['all', t('all')], ['10', t('after') + ' 10'], ['12', t('after') + ' 12']], f.lv, 'car_lv') + '</div>' +
       '<div class="frow"><span>' + t('stream') + '</span>' + chipRow([['all', t('all')], ['pcm', t('st_pcm')], ['pcb', t('st_pcb')], ['commerce', t('st_commerce')], ['arts', t('st_arts')]], f.st, 'car_st') + '</div>' +
@@ -4689,8 +4720,8 @@ window.FAM_FIELDS = {
     var rel = CAREERS.filter(function (x) { return x.id !== c.id && x.ri[0] === c.ri[0]; }).slice(0, 4);
     var fit = App.fitFor ? App.fitFor(c) : null;
     var facts = [['', 'f_elig', L(c.elig)], ['', 'f_dur', L(c.dur)], ['', 'f_exam', L(c.exams)], ['', 'f_cost', costTxt(c.cost)], ['', 'f_earn', c.earn + ' ' + t('yrs')], ['', 'f_loc', c.reloc ? t('may_move') : t('local_ok')]];
-    return '<section class="page-hero career-hero"><div class="wrap"><a class="back" href="#/careers">' + icon('back') + ' ' + t('nav_careers') + '</a><div class="ch"><span class="ico-tile xl">' + c.ico + '</span><div><h1>' + L(c.name) + '</h1><div class="minis light">' +
-      c.lv.map(function (l) { return '<span class="mini">' + t('after') + ' ' + l + '</span>'; }).join('') + c.st.map(function (s) { return '<span class="mini">' + t('st_' + s) + '</span>'; }).join('') + (c.tag ? '<span class="mini">' + t('new26') + '</span>' : '') + '</div></div></div></div></section>' +
+    return App.withPic('<section class="page-hero career-hero"><div class="wrap"><a class="back" href="#/careers">' + icon('back') + ' ' + t('nav_careers') + '</a><div class="ch"><span class="ico-tile xl">' + c.ico + '</span><div><h1>' + L(c.name) + '</h1><div class="minis light">' +
+      c.lv.map(function (l) { return '<span class="mini">' + t('after') + ' ' + l + '</span>'; }).join('') + c.st.map(function (s) { return '<span class="mini">' + t('st_' + s) + '</span>'; }).join('') + (c.tag ? '<span class="mini">' + t('new26') + '</span>' : '') + '</div></div></div></div></section>', 'cg-' + (CGROUP_OF[c.id] || 'skill')) +
       '<div class="wrap section detail"><div class="main-col"><div class="card"><h2>' + t('overview') + '</h2><p class="big">' + L(c.about) + '</p></div>' +
       (has(c.detail) ? '<div class="card"><h2>' + t('c_detail') + '</h2>' + L(c.detail).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
       (has(c.courses) ? '<div class="card tbl-card"><h2 class="tbl-h">' + t('c_courses') + '</h2><table class="tbl"><thead><tr><th>' + t('c_course') + '</th><th>' + t('c_note') + '</th></tr></thead><tbody>' +
@@ -4718,7 +4749,7 @@ window.FAM_FIELDS = {
     var list = SCHOLARSHIPS.map(function (s) { return { s: s, m: App.matchSch(s) }; });
     if (F.sch.mine && has) list = list.filter(function (x) { return x.m.score > 0; });
     list.sort(function (a, b) { return (b.m ? b.m.score : 0) - (a.m ? a.m.score : 0); });
-    return hero(t('nav_sch'), t('sch_title'), t('sch_lead')) + '<div class="wrap section">' +
+    return hero(t('nav_sch'), t('sch_title'), t('sch_lead'), '', 'sch') + '<div class="wrap section">' +
       (has ? '<div class="card tog"><span>' + t('sch_mine_t') + '</span>' + chipRow([[false, t('all')], [true, t('sch_mine')]].map(function (x) { return [String(x[0]), x[1]]; }), String(F.sch.mine), 'sch_tog') + '</div>' :
         '<div class="notice">' + t('sch_hint') + ' <a href="#/assess">' + t('hm_cta1') + ' ' + icon('arrow') + '</a></div>') +
       '<h2 class="vh">' + t('sch_list_h') + '</h2><div class="grid g2">' + list.map(function (x) {
@@ -4798,7 +4829,7 @@ window.FAM_FIELDS = {
   };
   V.calendar = function () {
     var m = new Date().getMonth() + 1;
-    return hero(t('nav_cal'), t('cal_title'), t('cal_lead')) + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
+    return hero(t('nav_cal'), t('cal_title'), t('cal_lead'), '', 'cal') + '<div class="wrap section">' + noticesHtml() + '<h2 class="sec-t">' + t('nt_pattern') + '</h2><div class="card tbl-card"><table class="tbl"><thead><tr><th>' + t('cal_month') + '</th><th>' + t('cal_exam') + '</th><th>' + t('cal_apply') + '</th><th>' + t('cal_site') + '</th></tr></thead><tbody>' +
       CALENDAR.map(function (r) {
         var now = r.m.indexOf(m) > -1;
         var mon = r.m.length ? (r.m.length === 1 ? MONTHS[App.lang][r.m[0] - 1] : MONTHS[App.lang][r.m[0] - 1] + ' – ' + MONTHS[App.lang][r.m[r.m.length - 1] - 1]) : t('cal_year');
@@ -4822,7 +4853,7 @@ window.FAM_FIELDS = {
 
   /* ------------------------------ ABOUT ------------------------------ */
   V.about = function () {
-    return hero(t('nav_about'), t('ab_title'), t('ab_lead')) + '<div class="wrap section"><h2 class="vh">' + t('ab_more_h') + '</h2><div class="grid g2"><div class="card"><h3>' + t('ab_init') + '</h3><p>' + t('ab_init_p') + '</p></div>' +
+    return hero(t('nav_about'), t('ab_title'), t('ab_lead'), '', 'about') + '<div class="wrap section"><h2 class="vh">' + t('ab_more_h') + '</h2><div class="grid g2"><div class="card"><h3>' + t('ab_init') + '</h3><p>' + t('ab_init_p') + '</p></div>' +
       '<div class="card"><h3>' + t('ab_priv') + '</h3><p>' + t('ab_priv_p') + '</p></div>' +
       '<div class="card"><h3>' + t('ab_a11y') + '</h3><p>' + t('ab_a11y_p') + '</p></div>' +
       '<div class="card"><h3>' + t('rs_t') + '</h3><ul>' + ['rs_1', 'rs_2', 'rs_3', 'rs_4', 'rs_5'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul><p class="note">' + t('rs_note') + '</p></div></div>' +
@@ -4860,7 +4891,7 @@ window.FAM_FIELDS = {
   /* ---------------- page shell ---------------- */
   V.colleges = function () {
     var onS = F.dir === 'schools', f = onS ? F.schools : F.colleges, M = API.meta;
-    var html = '<section class="page-hero"><div class="wrap">' + crumb(t('nav_colleges')) + '<h1>' + t('dir_title') + '</h1><p class="lead">' + t('dir_lead') + '</p></div></section><div class="wrap section">' +
+    var html = App.withPic('<section class="page-hero"><div class="wrap">' + crumb(t('nav_colleges')) + '<h1>' + t('dir_title') + '</h1><p class="lead">' + t('dir_lead') + '</p></div></section>', 'colleges') + '<div class="wrap section">' +
       chipRow([['colleges', '' + t('tab_col')], ['schools', '' + t('tab_sch')]], F.dir, 'dir_tab');
     if (onS && !API.online) {
       return html + '<div class="card empty">' + (API.checked ? '<h2>' + t('dir_offline_t') + '</h2><p>' + t('dir_offline_p') + '</p>' : '<h2>' + t('loading') + '</h2>') + '</div></div>';
@@ -5514,7 +5545,7 @@ window.FAM_FIELDS = {
   function career(id) { return id ? byId(CAREERS, id) : null; }
   function costTxt(n) { return ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][n] || ''; }
   function list(o, max) { var a = o ? L(o) : []; return a && a.length ? '<ul class="ticks">' + a.slice(0, max || 99).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="hint">—</p>'; }
-  function pageHero(eye, title, lead) { return '<section class="page-hero no-print"><div class="wrap">' + crumb(eye) + '<h1>' + title + '</h1><p class="lead">' + lead + '</p></div></section>'; }
+  function pageHero(eye, title, lead, picKey) { var h = '<section class="page-hero no-print"><div class="wrap">' + crumb(eye) + '<h1>' + title + '</h1><p class="lead">' + lead + '</p></div></section>'; return picKey ? App.withPic(h, picKey) : h; }
   function careerOptions(cur, sugg) {
     var g = function (lv) { return CAREERS.filter(function (c) { return c.lv.indexOf(lv) > -1 && (lv === '10' || c.lv.indexOf('10') < 0); }); };
     var opt = function (c) { return '<option value="' + c.id + '"' + (c.id === cur ? ' selected' : '') + '>' + esc(L(c.name)) + '</option>'; };
@@ -5548,7 +5579,7 @@ window.FAM_FIELDS = {
   V.plan = function () {
     if (!P.cls) P.cls = (App.A && App.A.profile && App.A.profile.cls) || '10';
     var sugg = suggested();
-    var html = pageHero('' + t('nav_plan'), t('pl_title'), t('pl_lead')) + '<div class="wrap section">' +
+    var html = pageHero('' + t('nav_plan'), t('pl_title'), t('pl_lead'), 'plan') + '<div class="wrap section">' +
       '<form class="card plan-form no-print" onsubmit="return false"><div class="grid g2 ff">' +
       '<label class="fld"><span>' + t('pl_name') + '</span><input data-input="pl_f" data-k="name" maxlength="60" value="' + esc(P.name) + '"></label>' +
       '<label class="fld"><span>' + t('pl_cls') + '</span><select data-input="pl_f" data-k="cls"><option value="10"' + (P.cls === '10' ? ' selected' : '') + '>' + t('cls_10') + '</option><option value="12"' + (P.cls === '12' ? ' selected' : '') + '>' + t('cls_12') + '</option></select></label>' +
@@ -5628,7 +5659,7 @@ window.FAM_FIELDS = {
   /* ================= WELLBEING ================= */
   V.wellbeing = function () {
     var sec = [['', 'wb_s1'], ['', 'wb_s2'], ['', 'wb_s3'], ['', 'wb_s4'], ['', 'wb_s5'], ['', 'wb_s6']];
-    return pageHero('' + t('nav_wellbeing'), t('wb_title'), t('wb_lead')) + '<div class="wrap section">' +
+    return pageHero('' + t('nav_wellbeing'), t('wb_title'), t('wb_lead'), 'wellbeing') + '<div class="wrap section">' +
       '<div class="card helpline"><h2>' + t('wb_help_t') + '</h2><p>' + t('wb_help_p') + '</p><div class="grid g3">' +
       '<a class="hl" href="tel:14416"><b>14416</b><span>' + t('wb_telemanas') + '</span><small>1-800-891-4416</small></a>' +
       '<a class="hl" href="tel:1098"><b>1098</b><span>' + t('wb_1098') + '</span></a>' +
@@ -5852,7 +5883,7 @@ window.FAM_FIELDS = {
   V.class = function (args) {
     if (args && args[0] === 'print') return printView();
     if (C && C.active) park();
-    var html = '<section class="page-hero"><div class="wrap">' + crumb(t('cl_title')) + '<h1>' + t('cl_title') + '</h1><p class="lead">' + t('cl_lead') + '</p></div></section><div class="wrap section">';
+    var html = App.withPic('<section class="page-hero"><div class="wrap">' + crumb(t('cl_title')) + '<h1>' + t('cl_title') + '</h1><p class="lead">' + t('cl_lead') + '</p></div></section>', 'class') + '<div class="wrap section">';
     if (!C || editing) return html + '<div class="two-col">' + setupForm() + '<div>' + howTo() + '</div></div></div>';
     var done = C.students.filter(function (s) { return status(s) === 'done'; }).length, part = C.students.filter(function (s) { return status(s) === 'part'; }).length;
     html += '<div class="sec-head"><h2 class="sec-t">' + esc(C.school) + ' · ' + clsLabel() + '</h2><button class="linkbtn no-print" data-act="cl_edit">' + t('cl_edit') + '</button></div>' +

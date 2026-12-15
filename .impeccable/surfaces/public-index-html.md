@@ -11,7 +11,7 @@ Scope: every view of the single-file portal, the counsellor class session and th
 Mode: home is a short service start page; everything else is Operate/Read. One painted world covers both, chrome included.
 Audience and job: a Class 10/12 student on a low-end Android phone, Hindi first, often offline, finding a stream and next step; secondary, a school counsellor running a class on one shared device and printing every report card.
 Constraints: user-pinned world "school wall paint" (Haryana government school walls, BaLA), chosen in the direction round and confirmed as a full redo; home must be compact (key actions in the first screen, about 4,000px on desktop). Haryana emblem kept; bilingual; offline; WCAG 2.1 AA; certificate prints in black and white.
-Imagery: six Figma-AI illustrations (labelled), provenance in public/img/*.json.
+Imagery: nineteen Figma-AI illustrations (labelled), provenance in public/img/*.json; inner pages, stream cards and career groups each carry one.
 
 ## Direction contract
 
