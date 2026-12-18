@@ -3,9 +3,9 @@
    Fonts, icons and pictures: saved copy first. data/ (exam notifications) is fetched fresh, like pages.
    The /api/ backend is never cached. */
 'use strict';
-var VERSION = 'mbmn-v4';
+var VERSION = 'mbmn-v5';
 var CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  'img/students-wide.webp', 'img/students-tight.webp', 'img/cycle-640.webp', 'img/nursing-640.webp', 'img/iti-640.webp', 'img/classroom-640.webp', 'img/computers-640.webp'];
+  'img/hero-students.webp', 'img/ill-tree-400.webp', 'img/ill-careers-400.webp', 'img/ill-school-400.webp', 'img/ill-scholarship-400.webp', 'img/ill-school-800.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
