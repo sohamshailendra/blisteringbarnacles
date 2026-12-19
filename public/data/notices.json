@@ -57,6 +57,17 @@
       "verified": "2026-12-19"
     },
     {
+      "id": "hry-state-scholarships-2026-27",
+      "exam": { "en": "Haryana state scholarships 2026-27 (Har-Chhatravratti)", "hi": "हरियाणा राज्य छात्रवृत्तियाँ 2026-27 (हर-छात्रवृत्ति)" },
+      "text": { "en": "For college students: State Merit Scholarship for UG girls, Meritorious Incentives, Lower Income Group, SC stipend and free books. Apply on the Har-Chhatravratti portal by 31 December 2026. POSE science scholarship: by 12 January 2027.", "hi": "कॉलेज विद्यार्थियों हेतु: स्नातक छात्राओं की राज्य मेरिट छात्रवृत्ति, मेधावी प्रोत्साहन, निम्न आय वर्ग, SC वज़ीफ़ा व मुफ़्त पुस्तकें। हर-छात्रवृत्ति पोर्टल पर 31 दिसंबर 2026 तक आवेदन करें। POSE विज्ञान छात्रवृत्ति: 12 जनवरी 2027 तक।" },
+      "kind": "apply",
+      "date": "2026-12-31",
+      "until": "2026-12-31",
+      "source": "Har-Chhatravratti portal, Department of Higher Education Haryana: scheme list and closing dates",
+      "url": "https://harchhatravratti.highereduhry.ac.in/",
+      "verified": "2026-12-19"
+    },
+    {
       "id": "cbse-practicals-2027",
       "exam": { "en": "CBSE Class 10 and 12 practical exams 2027", "hi": "CBSE कक्षा 10 व 12 प्रायोगिक परीक्षा 2027" },
       "text": { "en": "Practical exams, project work and internal assessment from 1 January to 13 February 2027 in your school. Winter-bound schools follow a separate schedule.", "hi": "प्रायोगिक परीक्षा, प्रोजेक्ट कार्य व आंतरिक मूल्यांकन 1 जनवरी से 13 फ़रवरी 2027 तक अपने विद्यालय में। शीतकालीन (विंटर-बाउंड) विद्यालयों का कार्यक्रम अलग है।" },
@@ -76,6 +87,17 @@
       "until": "2027-01-09",
       "source": "ICAI Examination Department announcement dated 23 September 2026",
       "url": "https://www.icai.org/post/exam-jan-2027",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "hry-post-matric-2026-27",
+      "exam": { "en": "Haryana Post-Matric Scholarship 2026-27 (SC, OBC, EBC, DNT)", "hi": "हरियाणा पोस्ट-मैट्रिक छात्रवृत्ति 2026-27 (SC, OBC, EBC, DNT)" },
+      "text": { "en": "Fresh and renewal applications are on the National Scholarship Portal, not on Saral. Last date: 31 January 2027.", "hi": "नए व नवीनीकरण आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर होंगे, सरल पोर्टल पर नहीं। अंतिम तिथि: 31 जनवरी 2027।" },
+      "kind": "apply",
+      "date": "2027-01-31",
+      "until": "2027-01-31",
+      "source": "Haryana Government press release dated 1 October 2026 (SEWA Department); Har-Chhatravratti notice dated 8 October 2026",
+      "url": "https://prms.prharyana.gov.in/press-release/8033",
       "verified": "2026-12-19"
     },
     {
@@ -125,7 +147,7 @@
     {
       "id": "neet-ug-2027-awaited",
       "exam": { "en": "NEET (UG) 2027 and CUET (UG) 2027", "hi": "NEET (UG) 2027 और CUET (UG) 2027" },
-      "text": { "en": "Not announced yet. The official sites show no 2027 notice, so dates on other websites are guesses.", "hi": "अभी घोषणा नहीं हुई है। आधिकारिक साइटों पर 2027 की कोई सूचना नहीं है, इसलिए दूसरी वेबसाइटों पर दी गई तिथियाँ केवल अनुमान हैं।" },
+      "text": { "en": "Not announced yet. The official sites show no 2027 notice, so dates on other websites are guesses. The NEET exam mode (pen-paper or computer-based) is also not decided yet.", "hi": "अभी घोषणा नहीं हुई है। आधिकारिक साइटों पर 2027 की कोई सूचना नहीं है, इसलिए दूसरी वेबसाइटों पर दी गई तिथियाँ केवल अनुमान हैं। NEET की परीक्षा-पद्धति (पेन-पेपर या कंप्यूटर-आधारित) भी अभी तय नहीं है।" },
       "kind": "awaited",
       "date": null,
       "until": "2027-01-15",
