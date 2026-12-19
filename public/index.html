@@ -1004,6 +1004,7 @@ details.res-other .sec-s{margin-top:1.4rem}details.res-other .cnt-badge{vertical
     </div></div></noscript>
   </main>
   <footer id="ftr" class="site-footer"></footer>
+  <p id="sr-live" class="vh" aria-live="polite"></p><!-- screen-reader announcements (App.announce); outside #main so redraws never replace it -->
 
   <!-- Order matters: data first, then the code that uses it -->
   <script>
@@ -3533,6 +3534,11 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     App.render(); if (keepScroll) window.scrollTo(0, y);
     if (sel) { try { var n = document.querySelector(sel); if (n) n.focus({ preventScroll: true }); } catch (e) {} }
   };
+  App.announce = function (msg) {                  // say a short message to screen readers (result counts, “profile ready”)
+    var el = document.getElementById('sr-live'); if (!el) return;
+    el.textContent = ''; clearTimeout(App.announce.t);
+    App.announce.t = setTimeout(function () { el.textContent = msg; }, 60);   // cleared first, so the same words are read again
+  };
   App.focusMain = function (s) {                         // after a step change, move focus to the new heading (screen readers read it)
     var h = document.querySelector('#main ' + (s || 'h1')); if (!h) return;
     if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
@@ -3961,6 +3967,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   function toastOnce() {                                 // shown for a few seconds after finishing, however many times the page re-renders
     if (!A.justDone || Date.now() - A.justDone > 8000) { if (A.justDone) { A.justDone = 0; save(); } return ''; }
     setTimeout(function () { A.justDone = 0; save(); }, 8000);
+    if (!toastOnce.said) { toastOnce.said = 1; App.announce(t('done_toast')); }   // a toast that arrives with its text is often not read out
     return '<div class="toast" role="status">' + t('done_toast') + '</div>';
   }
   function restoreCard() {
@@ -4744,6 +4751,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       if (q && (c.name.en + ' ' + c.name.hi + ' ' + c.about.en + ' ' + c.about.hi + ' ' + c.exams.en).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
+    careerList.n = list.length;
     if (!list.length) return '<div class="card empty"><h3>' + t('none') + '</h3></div>';
     var card = function (c) {
       return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + firstSentence(c.about) + '</p>' +
@@ -4784,19 +4792,29 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
    ['skill', 'iti shortterm ites-bpo beauty-wellness']].forEach(function (g) { g[1].split(' ').forEach(function (id) { CGROUP_OF[id] = g[0]; }); });
 
   V.careers = function () {
-    var f = F.careers;
+    var f = F.careers; AC.car_q.last = f.q.trim().toLowerCase();   // the list drawn below matches this search
     return hero(t('nav_careers'), t('car_title'), t('car_lead'), '', 'careers') + '<div class="wrap section"><div class="filters card">' +
       '<label class="search"><span class="sr">' + t('search') + '</span><input type="search" id="cq" value="' + esc(f.q) + '" placeholder="' + t('car_search') + '" data-input="car_q"></label>' +
       ftoggle(f) + '<div class="frows' + (f.open ? ' open' : '') + '"><div class="frow"><span>' + t('level') + '</span>' + chipRow([['all', t('all')], ['10', t('after') + ' 10'], ['12', t('after') + ' 12']], f.lv, 'car_lv') + '</div>' +
       '<div class="frow"><span>' + t('stream') + '</span>' + chipRow([['all', t('all')], ['pcm', t('st_pcm')], ['pcb', t('st_pcb')], ['commerce', t('st_commerce')], ['arts', t('st_arts')]], f.st, 'car_st') + '</div>' +
       '<div class="frow"><span>' + t('filter') + '</span>' + chipRow([['', t('all')], ['emerging', '' + t('new26')]], f.tag, 'car_tg') + '</div></div></div>' +
-      '<div id="clist" aria-live="polite">' + careerList() + '</div></div>';
+      '<div id="clist">' + careerList() + '</div></div>';
   };
   document.addEventListener('toggle', function (e) {
     var d = e.target; if (!d || !d.matches || !d.matches('.cg-fold details.cgroup')) return;
     F.careers.openG = F.careers.openG || {}; F.careers.openG[d.getAttribute('data-g')] = d.open;
   }, true);
-  AC.car_q = function (el) { F.careers.q = el.value; document.getElementById('clist').innerHTML = careerList(); };
+  /* search: redraw once the student pauses typing (not on every key), and tell screen readers only the count */
+  Object.assign(window.UI.en, { car_found: '{n} careers found' });
+  Object.assign(window.UI.hi, { car_found: '{n} करियर मिले' });
+  AC.car_q = function (el) {
+    F.careers.q = el.value; clearTimeout(AC.car_q.t);
+    AC.car_q.t = setTimeout(function () {
+      var box = document.getElementById('clist'), q = F.careers.q.trim().toLowerCase(); if (!box || q === AC.car_q.last) return;
+      AC.car_q.last = q; box.innerHTML = careerList();
+      App.announce(t('car_found').replace('{n}', careerList.n));
+    }, 200);
+  };
   AC.car_lv = function (el) { F.careers.lv = el.getAttribute('data-v'); App.rerender(true); };
   AC.car_st = function (el) { F.careers.st = el.getAttribute('data-v'); App.rerender(true); };
   AC.car_tg = function (el) { F.careers.tag = el.getAttribute('data-v'); App.rerender(true); };
@@ -5209,7 +5227,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         (API.online ? '<div class="frow sel-row">' + select('district', f.district, t('all_districts'), M && M.collegeDistricts) + '</div>' : '') +
         '<div class="frow"><span>' + t('col_type') + '</span>' + chipRow(types, f.type, 'col_t') + '</div>';
     }
-    html += '</div><p class="muted dir-count" id="dircount" aria-live="polite"></p><h2 class="vh">' + t('dir_list_h') + '</h2><div id="dirlist" aria-live="polite"></div><div id="dirpg"></div>';
+    html += '</div><p class="muted dir-count" id="dircount" aria-live="polite"></p><h2 class="vh">' + t('dir_list_h') + '</h2><div id="dirlist"></div><div id="dirpg"></div>';
     var asof = M ? (onS ? M.schoolsAsOf : M.collegesAsOf) : '';
     html += '<div class="notice">' + (onS ? t('src_sch') : (API.online ? t('src_col') : t('col_note'))) + (API.online && asof ? ' <b>' + t('asof') + ': ' + fmtDate(asof) + '</b>.' : '') + ' ' + t('verify_note') + ' ' +
       (onS ? ext('https://schooleducationharyana.gov.in', 'schooleducationharyana.gov.in') : ext('https://admissions.highereduhry.ac.in', 'admissions.highereduhry.ac.in')) + '</div></div>';
