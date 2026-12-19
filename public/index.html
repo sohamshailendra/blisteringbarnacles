@@ -243,9 +243,9 @@ html[lang=hi] .hm-hero h1{line-height:1.3;font-weight:700}
 .hm-roads li a>svg.i:last-child{width:1.15rem;height:1.15rem}
 .hm-roads li b{display:block;font-weight:600;line-height:1.3}
 .hm-roads li small{display:block;color:var(--mut);font-size:.875rem;line-height:1.4;margin-top:.1rem}
-.hm-trust{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;justify-content:center;margin:1.1rem 0 0;padding:0;list-style:none;font-size:.8125rem;color:var(--mut)}
+.hm-trust{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:1.1rem 0 0;padding:0;list-style:none;font-size:.875rem;color:var(--mut)}
 .hm-trust li{display:flex;align-items:center;gap:.4rem}
-.hm-trust svg.i{color:var(--red);width:1.15rem;height:1.15rem}
+.hm-trust svg.i{color:var(--pri);width:1.15rem;height:1.15rem;flex:none}
 .resume{max-width:none}
 .resume h2{font-size:1.25rem;margin:0 0 .5rem}
 .match{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.6rem 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--line)}
@@ -676,7 +676,7 @@ ol.next.card{padding:1rem 1.4rem}
   .lang button{padding:.25rem .55rem}.lang .lg-l{display:none}.lang .lg-s{display:inline}
   .hbar .icon-btn{display:none}
   .navsheet-top{min-height:60px;padding:0 1rem}.navsheet .groups,.navsheet .side-tools{padding-left:1rem;padding-right:1rem}
-  .hm-photo img{aspect-ratio:3/2}
+  .hm-photo{margin-top:1.5rem}.hm-photo img{aspect-ratio:2/1}
   .hm-hero .cta-row .btn{flex:1 1 100%}
   .hm-roads,.resume{padding:1.1rem}
   .hm-cls{grid-template-columns:1fr;gap:1rem}.hm-cls a{grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:.75rem 1rem .75rem .75rem}.hc-go{margin-top:.6rem}
@@ -684,8 +684,9 @@ ol.next.card{padding:1rem 1.4rem}
   .hm-steps li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:.2rem 1rem;padding:1.1rem}.hm-steps .n{grid-row:span 2;margin:0}.hm-steps b,.hm-steps p{grid-column:2}
   .hm-roadcards{grid-template-columns:1fr}
   .rcard{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.2rem 1rem;align-items:start;padding:1rem}.rcard figure{grid-row:1 / span 3;margin:0}.rcard p{margin-bottom:.5rem}
-  .hm-tools .pill{flex:1 1 100%}
+  .hm-tools .pill{flex:1 1 calc(50% - .3rem);min-width:8.5rem}
   .hm-exams{grid-template-columns:1fr}.hm-exams li{grid-template-columns:5.25rem minmax(0,1fr);gap:.8rem;padding:.8rem .9rem}.hm-exams .mon{font-size:.8125rem;padding:.3rem .2rem}
+  .hm-exams li:nth-child(n+5){display:none}
   .hm-head .btn{flex:1 1 100%}
   .hm-sch .cta-row .btn{flex:1 1 100%}
   .foot{grid-template-columns:1fr;gap:1.6rem;padding:2.25rem 0 1.5rem}
@@ -4574,7 +4575,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     hm_sch_t: 'For schools and counsellors', chart_t: 'After Class 10: six roads', chart_t12: 'After Class 12: by stream',
     chart_e10: 'For students who have passed, or are appearing in, Class 10.', chart_e12: 'For students who have passed, or are appearing in, Class 12.',
     hm_a10: 'After Class 10', hm_a12: 'After Class 12',
-    hm_tr_free: '100% free government service', hm_tr_lang: 'Available in Hindi and English',
+    hm_tr_free: '100% free government service', hm_tr_lang: 'Available in Hindi and English', hm_tr_login: 'No login needed', hm_tr_priv: 'Your answers stay on this device',
     hm_photo_alt: 'A group of school students in uniform standing together outside their school',
     hm_c10p: 'Explore streams, diplomas, vocational education and other roads after Class 10.',
     hm_c12p: 'Explore higher education, professional courses and career opportunities after Class 12.',
@@ -4589,7 +4590,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     hm_sch_t: 'स्कूलों व परामर्शदाताओं के लिए', chart_t: '10वीं के बाद: छह रास्ते', chart_t12: '12वीं के बाद: स्ट्रीम के अनुसार',
     chart_e10: 'कक्षा 10 उत्तीर्ण या परीक्षा दे रहे विद्यार्थियों के लिए।', chart_e12: 'कक्षा 12 उत्तीर्ण या परीक्षा दे रहे विद्यार्थियों के लिए।',
     hm_a10: '10वीं के बाद', hm_a12: '12वीं के बाद',
-    hm_tr_free: '100% निःशुल्क सरकारी सेवा', hm_tr_lang: 'हिंदी व अंग्रेज़ी में उपलब्ध',
+    hm_tr_free: '100% निःशुल्क सरकारी सेवा', hm_tr_lang: 'हिंदी व अंग्रेज़ी में उपलब्ध', hm_tr_login: 'लॉगिन की ज़रूरत नहीं', hm_tr_priv: 'आपके उत्तर इसी उपकरण पर रहते हैं',
     hm_photo_alt: 'विद्यालय के बाहर यूनिफ़ॉर्म में एक साथ खड़े स्कूली विद्यार्थियों का समूह',
     hm_c10p: '10वीं के बाद की स्ट्रीम, डिप्लोमा, व्यावसायिक शिक्षा व अन्य रास्ते देखें।',
     hm_c12p: '12वीं के बाद उच्च शिक्षा, प्रोफ़ेशनल कोर्स व करियर के अवसर देखें।',
@@ -4620,9 +4621,9 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     return '<section class="hm-hero" aria-labelledby="hm-h"><div class="wrap hm-hero-in"><div class="hm-copy"><h1 id="hm-h"><span>' + esc(nm[0]) + (nm[1] ? ',' : '') + '</span> <span>' + esc(nm[1] || '') + '</span></h1>' +
       '<p class="lead">' + t('hm_sub') + '</p>' +
       (ask ? '' : '<div class="cta-row"><a class="btn btn-lg" href="#/assess">' + t('hm_cta1') + ' ' + icon('arrow') + '</a><a class="btn btn-ghost btn-lg" href="#/careers">' + t('hm_cta2') + '</a></div>') +
+      '<ul class="hm-trust"><li>' + icon('verified') + t('hm_tr_free') + '</li><li>' + icon('users') + t('hm_tr_login') + '</li><li>' + icon('shieldcheck') + t('hm_tr_priv') + '</li><li>' + icon('lang') + t('hm_tr_lang') + '</li></ul>' +
       '<figure class="hm-photo"><img src="img/hero-students.webp" width="509" height="339" alt="' + esc(t('hm_photo_alt')) + '" fetchpriority="high"></figure></div>' +
-      '<div class="hm-side">' + ((ask || started) ? resume(ask) : roads) +
-      '<ul class="hm-trust"><li>' + icon('verified') + t('hm_tr_free') + '</li><li>' + icon('lang') + t('hm_tr_lang') + '</li></ul></div></div></section>' +
+      '<div class="hm-side">' + ((ask || started) ? resume(ask) : roads) + '</div></div></section>' +
 
       '<section class="hm-band" aria-labelledby="cls-h"><div class="wrap hm-sec"><h2 id="cls-h">' + t('hm_where') + '</h2><div class="hm-cls">' +
       ['10', '12'].map(function (x) { return '<a href="#/tree" data-act="tree_go" data-v="' + x + '"><img src="img/ill-class' + x + '-300.webp" srcset="img/ill-class' + x + '-300.webp 300w, img/ill-class' + x + '-600.webp 600w" sizes="(max-width:640px) 96px, 150px" width="300" height="400" alt="" loading="lazy" decoding="async"><span class="hc-t"><b>' + t('hm_c' + x) + '</b><small>' + t('hm_c' + x + 'p') + '</small><span class="hc-go">' + t('hm_c' + x + 'd') + ' ' + icon('arrow') + '</span></span></a>'; }).join('') + '</div></div></section>' +
