@@ -268,12 +268,18 @@ Two columns of rows, each with a month chip (navy tint) and the exam name; the c
 Fit bars and aptitude bars are navy on a band track; the interest radar is navy with the same scores as text beside it; tables scroll inside their own frame on phones.
 
 ### Pictures
-One illustration style everywhere: flat shapes in navy, teal and yellow on a pale-blue blob, white ground, 4:3. Four come from the owner's preview; eighteen were made with Figma AI as two sheets of nine and cut apart, so they share one hand. They sit whole (never cropped) in a white bordered slot: page headers, stream cards, career-group headings. The home hero is the one photograph. Every picture has a `.json` sidecar with its origin. Decorative pictures have empty `alt`; the hero has a description.
+One illustration style everywhere: flat shapes in navy, teal and yellow on a pale-blue blob, white ground, 4:3. Four come from the owner's preview; eighteen were made with Figma AI as two sheets of nine and cut apart, so they share one hand. Three more (Class 10 student, Class 12 student, assessment) were made the same way as one sheet of three in December 2026; the two class pictures are portrait (3:4, `ill-class10/12-300|600.webp`) for the home "Where are you right now?" cards. They sit whole (never cropped) in a white bordered slot: page headers (the assessment page now has one), stream cards, career-group headings, home class cards. The home hero is the one photograph. Every picture has a `.json` sidecar with its origin. Decorative pictures have empty `alt`; the hero has a description.
 
 ### Phone layouts
 - Page headers: the picture sits small (5.25rem) beside the breadcrumb and page name, so content starts in the first screen.
 - Careers list: with no search or filter, each group folds to one row (tap to open; opened groups stay open). A student who has finished the assessment sees "Your top 3 matches" first. Search or any filter shows every group open.
 - Results page: one main button (Print / Save as PDF) full width, the other three side by side.
+
+### Home class cards
+"Where are you right now?" heading, then two whole-card links (I am in Class 10 / 12), each with its portrait illustration on the left, a one-line description and a text action that leads to that class's career tree. One column on phones with a smaller picture.
+
+### Assessment start page
+Page header with picture and the one primary action. The nine steps are numbered (small navy-tint squares). "The research behind it" is folded (`details.faq`) so the page ends soon after the restore-code box.
 
 ### Back to top
 A 44px round white button with a navy arrow, bottom right, shown after two screens of scrolling; it returns to the top and moves focus to the page content.
