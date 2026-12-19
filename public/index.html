@@ -346,7 +346,7 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .frow{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.frow>span{font-size:.875rem;font-weight:500;color:var(--mut);min-width:5.5rem}
 .search input,.find input,.sel-row select,.fld select,.fld input,.rinput{width:100%;min-height:44px;padding:.55rem .85rem;border:0;box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--r-s);background:#fff;font-size:max(16px,1rem);transition:box-shadow .14s var(--ease)}
 .search input::placeholder,.fld input::placeholder{color:var(--soft)}
-.search input:focus,.find input:focus,.fld select:focus,.fld input:focus,.sel-row select:focus,.rinput:focus{outline:0;box-shadow:inset 0 0 0 2px var(--pri)}
+.search input:focus,.find input:focus,.fld select:focus,.fld input:focus,.sel-row select:focus,.rinput:focus{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--pri)}
 .tog{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem;margin-bottom:1.1rem}
 /* 9 ── career tree ── */
 .tree-tools{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
@@ -589,6 +589,14 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .face.on{background:var(--pri);border-color:var(--pri);color:#fff}
 .face:hover,.opt:hover{border-color:var(--pri)}
 .opt.on{border-color:var(--pri);background:var(--pri-t)}.opt.on b{background:var(--pri);border-color:var(--pri);color:#fff}
+/* Windows High Contrast (forced colours) drops the navy fill, so selected chips and answers would look unselected:
+   paint them with the system highlight colours instead. (The transparent outlines on text fields above become visible there.) */
+@media (forced-colors:active){
+  .chip.on,.face.on,.opt.on,.lang button.on,.chip-btn.listen[aria-pressed="true"],.navg a.on{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .opt.on b{forced-color-adjust:none;background:HighlightText;color:Highlight;border-color:HighlightText}
+  .chip.on::before{content:'\2713\00a0'}
+  :focus-visible{outline-color:Highlight}
+}
 .card,.leaf,.node-b,.roster,.cmp-wrap,.tl,.steps li,.ledger{box-shadow:none;border:1px solid var(--line)}
 .car:hover,.rec:hover,.tile:hover,.linkcard:hover,.branch-card:hover,.leaf:hover,.node-b:hover,.hl:hover{box-shadow:0 4px 14px rgba(23,59,105,.08);border-color:var(--pri)}
 .hl{border:1px solid var(--line)}
@@ -611,7 +619,7 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .refid{color:var(--pri)}
 .sch.hi{box-shadow:none;border-color:var(--pri);border-width:1.5px}
 .search input,.find input,.sel-row select,.fld select,.fld input,.rinput,.savebox textarea{border-radius:var(--r-s)}
-.search input:focus,.find input:focus,.fld select:focus,.fld input:focus,.sel-row select:focus,.rinput:focus{outline:0;box-shadow:inset 0 0 0 2px var(--focus)}
+.search input:focus,.find input:focus,.fld select:focus,.fld input:focus,.sel-row select:focus,.rinput:focus{outline:2px solid transparent;box-shadow:inset 0 0 0 2px var(--focus)}
 .found-item{box-shadow:none;border:1px solid var(--line)}
 .thumb button{background:rgba(22,32,46,.85)}
 /* numbers: navy rounded squares; a pale line joins the steps of a roadmap */
