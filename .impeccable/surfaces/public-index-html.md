@@ -11,7 +11,7 @@ Scope: every view of the single-file portal, the counsellor class session and th
 Mode: home is a service start page; everything else is Operate/Read. One government-service look covers both, chrome included.
 Audience and job: a Class 10/12 student on a low-end Android phone, Hindi first, often offline, finding a stream and next step; secondary, a school counsellor running a class on one shared device and printing every report card.
 Constraints: user-supplied design preview (Figma export, desktop 1440 and phone 390, December 2026) and the user's instruction to follow GIGW 3.0. This replaces the earlier "school wall paint" world. Haryana emblem kept; bilingual; offline; WCAG 2.1 AA; certificate prints in black and white and stays exactly two pages.
-Imagery: home hero photograph and four flat illustrations taken from the preview (origin to be confirmed by the owner, noted in public/img/*.json); inner pages, stream cards and career groups keep the Figma-AI illustrations.
+Imagery: home hero photograph and four flat illustrations taken from the preview (origin to be confirmed by the owner, noted in public/img/*.json); inner pages, stream cards and career groups use eighteen flat illustrations in the same style, made with Figma AI as two sheets of nine.
 
 ## Direction contract
 
