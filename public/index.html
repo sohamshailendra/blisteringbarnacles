@@ -3905,7 +3905,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
 
   function scaleRow(cur, set, label) {
     return '<div class="scale" role="radiogroup" aria-label="' + esc(label) + '">' + set.map(function (f, k) {
-      return '<button role="radio" aria-checked="' + (cur === k + 1) + '" class="face' + (cur === k + 1 ? ' on' : '') + '" data-act="a_ans" data-v="' + (k + 1) + '"><span class="em">' + f[0] + '</span><span>' + t(f[1]) + '</span></button>';
+      return '<button role="radio" aria-checked="' + (cur === k + 1) + '" class="face' + (cur === k + 1 ? ' on' : '') + '" data-act="a_ans" data-v="' + (k + 1) + '"><span class="em" aria-hidden="true">' + f[0] + '</span><span>' + t(f[1]) + '</span></button>';
     }).join('') + '</div>';
   }
   function optRows(cur, opts) {
@@ -4535,7 +4535,11 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     }).join('') + '</div>';
   }
   function costTxt(n) { return ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][n]; }
-  function code(ri) { return ri.split('').map(function (x) { return '<b class="cdot" style="background:' + RIASEC[x].c + '" title="' + esc(L(RIASEC[x].name)) + '">' + x + '</b>'; }).join(''); }
+  /* coloured interest letters. Screen readers skip the bare letters (“S I R” means nothing aloud); with sr they hear the names instead */
+  function code(ri, sr) {
+    return ri.split('').map(function (x) { return '<b class="cdot" style="background:' + RIASEC[x].c + '" title="' + esc(L(RIASEC[x].name)) + '" aria-hidden="true">' + x + '</b>'; }).join('') +
+      (sr ? '<span class="vh">' + t('holland') + ': ' + ri.split('').map(function (x) { return esc(L(RIASEC[x].name).split(' — ')[0]); }).join(', ') + '</span>' : '');
+  }
   function leaves(n, set) { if (typeof n === 'string') set[n] = 1; else n.kids.forEach(function (k) { leaves(k, set); }); return set; }
   function leafCount(n) { return Object.keys(leaves(n, {})).length; }
 
@@ -4754,8 +4758,9 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     careerList.n = list.length;
     if (!list.length) return '<div class="card empty"><h3>' + t('none') + '</h3></div>';
     var card = function (c) {
-      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + firstSentence(c.about) + '</p>' +
-        '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div><div class="codes">' + code(c.ri) + '</div></a>';
+      var sep = '<span class="vh">, </span>';            // heard as a pause between the parts of the card; nothing visible
+      return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile" aria-hidden="true">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3>' + sep + '<small>' + L(c.dur) + '</small></div></div>' + sep + '<p>' + firstSentence(c.about) + '</p>' +
+        '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).concat(['<span class="mini">' + costTxt(c.cost) + '</span>'], c.tag ? ['<span class="mini new">' + t('new26') + '</span>'] : []).join(sep) + '</div>' + sep + '<div class="codes">' + code(c.ri, true) + '</div></a>';
     };
     var allG = CGROUPS.every(function (g) { return App.picFor('cg-' + g[0]); });   // all eight groups, or none: a picture beside only some headings looks broken
     /* phones, with no search or filter: each group folds to one row, so the 50-odd careers do not make a 15,000px page.
