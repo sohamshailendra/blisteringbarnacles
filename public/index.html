@@ -258,12 +258,18 @@ html[lang=hi] .hm-hero h1{line-height:1.3;font-weight:700}
 .hm-sec h2{font-size:clamp(1.625rem,1.25rem + 1.5vw,2.25rem);font-weight:800;margin:0 0 .5rem}
 html[lang=hi] .hm-sec h2{font-weight:700}
 .hm-sub{color:var(--mut);margin:0 0 1.6rem;max-width:70ch}
-.hm-cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2.5rem}
-.hm-cls a{display:grid;grid-template-columns:3rem minmax(0,1fr) 1.25rem;gap:1.1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.5rem;text-decoration:none;color:var(--ink);transition:border-color .14s var(--ease),box-shadow .14s var(--ease),transform .12s var(--ease)}
-.hm-cls a:hover{border-color:var(--pri);box-shadow:0 4px 14px rgba(23,59,105,.08)}.hm-cls a:active{transform:scale(.99)}
-.hm-cls b{display:block;font-family:var(--head);font-size:1.25rem;font-weight:700;color:var(--pri);line-height:1.25}
-.hm-cls small{display:block;color:var(--mut);font-size:.9375rem;margin-top:.2rem}
-.hm-cls a>svg.i:last-child{color:var(--pri);width:1.2rem;height:1.2rem}
+.hm-cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.6rem}
+.hm-cls a{display:grid;grid-template-columns:9.375rem minmax(0,1fr);gap:1.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.75rem 1rem 1rem;text-decoration:none;color:var(--ink);transition:border-color .14s var(--ease),transform .12s var(--ease)}
+.hm-cls a:hover{border-color:var(--pri)}.hm-cls a:active{transform:scale(.99)}
+.hm-cls img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.hm-cls b{display:block;font-family:var(--head);font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);font-weight:700;color:var(--pri);line-height:1.25}
+.hm-cls small{display:block;color:var(--mut);font-size:.9375rem;margin-top:.4rem}
+.hc-go{display:block;margin-top:1rem;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:transparent;transition:text-decoration-color .14s var(--ease)}
+.hm-cls a:hover .hc-go{text-decoration-color:currentColor}
+.hc-go svg.i{display:inline-block;width:1.1rem;height:1.1rem;vertical-align:-.2em;margin-left:.2rem}
+@media (max-width:960px) and (min-width:641px){.hm-cls a{grid-template-columns:7rem minmax(0,1fr);gap:1.1rem}}
+.tree-hint{margin:1rem 0 0}
+@media (max-width:400px){.hm-cls a{grid-template-columns:4.75rem minmax(0,1fr);gap:.85rem}}
 .itile{display:grid;place-items:center;width:3rem;height:3rem;border-radius:var(--r-s);background:var(--pri-t);color:var(--pri);flex:none}
 .itile svg.i{width:1.5rem;height:1.5rem}
 .hm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 3.5rem}
@@ -361,8 +367,13 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2rem;background:#fff;border-radius:var(--r);padding:.4rem 1.4rem;box-shadow:0 0 0 1px var(--line)}
 .ledger .step{padding:1rem 0;border-top:1px solid var(--line)}.ledger .step:nth-child(-n+3){border-top:0}
 .steps .step{position:relative}
-.step-n{display:none}.step p{color:var(--mut);font-size:.9375rem;margin:0}.step h3{font-size:1.0625rem;margin-bottom:.3rem}
-.research{margin-top:2rem}.research ul{padding-left:1.2rem;font-size:.9375rem}.research li{margin-bottom:.4rem}
+.ledger.steps .step{display:grid;grid-template-columns:1.75rem minmax(0,1fr);column-gap:.85rem;align-content:start}
+.ledger.steps .step>*{grid-column:2}
+.step-n{grid-column:1!important;grid-row:1 / span 2;display:grid;place-items:center;width:1.75rem;height:1.75rem;margin-top:.05rem;border-radius:6px;background:var(--pri-t);color:var(--pri);font-weight:700;font-size:.8125rem;font-variant-numeric:tabular-nums}
+.step p{color:var(--mut);font-size:.9375rem;margin:0}.step h3{font-size:1.0625rem;margin-bottom:.3rem}
+.research{margin-top:1.2rem}.research ul{padding-left:1.2rem;font-size:.9375rem}.research li{margin-bottom:.4rem}.research>summary{font-size:1.0625rem}
+.restore .frow{max-width:36rem}.restore .form-msg:empty{min-height:0;margin:0}
+.faq.research{margin-top:1.2rem}
 .form fieldset{border:0;padding:0;margin:0 0 1.6rem}.form legend{font-size:1.125rem;color:var(--ink);padding:0;margin-bottom:.35rem;font-weight:600}.form .hint{margin:-.1rem 0 .6rem}
 .err{color:var(--err);font-weight:600}
 .qwrap{max-width:760px}
@@ -668,7 +679,7 @@ ol.next.card{padding:1rem 1.4rem}
   .hm-photo img{aspect-ratio:3/2}
   .hm-hero .cta-row .btn{flex:1 1 100%}
   .hm-roads,.resume{padding:1.1rem}
-  .hm-cls{grid-template-columns:1fr}.hm-cls a{padding:1.1rem}
+  .hm-cls{grid-template-columns:1fr;gap:1rem}.hm-cls a{grid-template-columns:6rem minmax(0,1fr);gap:1rem;padding:.75rem 1rem .75rem .75rem}.hc-go{margin-top:.6rem}
   .hm-steps{grid-template-columns:1fr}
   .hm-steps li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);gap:.2rem 1rem;padding:1.1rem}.hm-steps .n{grid-row:span 2;margin:0}.hm-steps b,.hm-steps p{grid-column:2}
   .hm-roadcards{grid-template-columns:1fr}
@@ -3828,15 +3839,16 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         : '<button class="btn btn-lg" data-act="a_start">' + (started ? t('as_restart') : t('as_begin')) + ' ' + icon('arrow') + '</button>') +
       (started ? '<button class="btn btn-ghost btn-lg" data-act="a_clear">' + t('clear_data') + '</button>' : '') + '</div>' +
       '<p class="as-meta">' + t('as_time') + ' · ' + t('as_priv') + '</p>';
-    return '<section class="page-hero as-hero"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('as_title') + '</h1><p class="lead">' + t('as_lead') + '</p>' + cta + '</div></section>' +
+    var top = '<section class="page-hero as-hero"><div class="wrap">' + crumb(t('nav_assess')) + '<h1>' + t('as_title') + '</h1><p class="lead">' + t('as_lead') + '</p>' + cta + '</div></section>';
+    return (App.withPic ? App.withPic(top, 'assess') : top) +
       '<div class="wrap section">' +
       (App.classActive && App.classActive() ? '' : '<div class="notice cls-tip">' + icon('users') + '<span><b>' + t('cls_tip_b') + '</b> ' + t('cls_tip_p') + ' <a href="#/class">' + t('cls_tip_a') + ' ' + icon('arrow') + '</a></span></div>') +
       '<h2 class="sec-t">' + t('as_steps_h') + '</h2><div class="ledger steps">' + steps.map(function (s, i) {
-        return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div class="ico-tile">' + s[0] + '</div><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
+        return '<div class="step"><span class="step-n" aria-hidden="true">' + (i + 1) + '</span><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
       }).join('') + '</div>' + restoreCard() +
-      '<div class="card research"><h3>' + t('rs_t') + '</h3><p>' + t('rs_p') + '</p><ul>' +
+      '<details class="faq research"><summary><span>' + t('rs_t') + '</span>' + icon('chev') + '</summary><div><p>' + t('rs_p') + '</p><ul>' +
       ['rs_1', 'rs_2', 'rs_3', 'rs_6', 'rs_4', 'rs_5', 'rs_7', 'rs_8', 'rs_9', 'rs_10', 'rs_11'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
-      '<p class="note">' + t('rs_note') + '</p></div></div>';
+      '<p class="note">' + t('rs_note') + '</p></div></details></div>';
   }
 
   var PF_REQ = { cls: 1, stream: 1 };                   // page 1 of the profile: required; page 2: optional situation
@@ -4525,7 +4537,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   });
   /* pictures for inner pages and cards. A slot only shows a picture when its file is listed here, so a missing
      file never leaves a broken image. Key → file name in img/ (…-400.webp and …-800.webp, flat 4:3 illustrations on white). */
-  var PICS = { tree: 'ill-tree', streams: 'ill-streams', careers: 'ill-careers', colleges: 'ill-school', sch: 'ill-scholarship', cal: 'ill-calendar', about: 'ill-about', plan: 'ill-plan', wellbeing: 'ill-wellbeing', 'class': 'ill-class', school: 'ill-counsel', help: 'ill-counsel',
+  var PICS = { tree: 'ill-tree', streams: 'ill-streams', careers: 'ill-careers', colleges: 'ill-school', sch: 'ill-scholarship', cal: 'ill-calendar', about: 'ill-about', plan: 'ill-plan', wellbeing: 'ill-wellbeing', 'class': 'ill-class', school: 'ill-counsel', help: 'ill-counsel', assess: 'ill-assess',
     'st-science': 'ill-science', 'st-commerce': 'ill-commerce', 'st-arts': 'ill-arts', 'st-vocational': 'ill-vocational',
     'cg-health': 'ill-health', 'cg-eng': 'ill-engineering', 'cg-sci': 'ill-fieldscience', 'cg-biz': 'ill-commerce', 'cg-soc': 'ill-teaching', 'cg-cre': 'ill-design', 'cg-uni': 'ill-uniform', 'cg-skill': 'ill-skill' };
   App.picFor = function (key) { return PICS[key] || ''; };
@@ -4612,8 +4624,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<div class="hm-side">' + ((ask || started) ? resume(ask) : roads) +
       '<ul class="hm-trust"><li>' + icon('verified') + t('hm_tr_free') + '</li><li>' + icon('lang') + t('hm_tr_lang') + '</li></ul></div></div></section>' +
 
-      '<section class="hm-band" aria-label="' + esc(t('hm_where')) + '"><div class="wrap hm-sec hm-cls">' +
-      [['10', 'signpost', 'hm_c10p'], ['12', 'bank', 'hm_c12p']].map(function (x) { return '<a href="#/tree" data-act="tree_go" data-v="' + x[0] + '"><span class="itile">' + icon(x[1]) + '</span><span><b>' + t('cls_' + x[0]) + '</b><small>' + t(x[2]) + '</small></span>' + icon('arrow') + '</a>'; }).join('') + '</div></section>' +
+      '<section class="hm-band" aria-labelledby="cls-h"><div class="wrap hm-sec"><h2 id="cls-h">' + t('hm_where') + '</h2><div class="hm-cls">' +
+      ['10', '12'].map(function (x) { return '<a href="#/tree" data-act="tree_go" data-v="' + x + '"><img src="img/ill-class' + x + '-300.webp" srcset="img/ill-class' + x + '-300.webp 300w, img/ill-class' + x + '-600.webp 600w" sizes="(max-width:640px) 96px, 150px" width="300" height="400" alt="" loading="lazy" decoding="async"><span class="hc-t"><b>' + t('hm_c' + x) + '</b><small>' + t('hm_c' + x + 'p') + '</small><span class="hc-go">' + t('hm_c' + x + 'd') + ' ' + icon('arrow') + '</span></span></a>'; }).join('') + '</div></div></section>' +
 
       '<section class="wrap hm-sec" aria-labelledby="how-h"><h2 id="how-h">' + t('how_t') + '</h2><p class="hm-sub">' + t('how_p') + '</p><ol class="hm-steps">' +
       [1, 2, 3, 4].map(function (i) { return '<li><span class="n" aria-hidden="true">0' + i + '</span><b>' + t('st' + i) + '</b><p>' + t('st' + i + 'd') + '</p></li>'; }).join('') + '</ol></section>' +
@@ -4654,7 +4666,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<div class="tree-tools">' + chipRow([['10', t('cls_10')], ['12', t('cls_12')]], F.tree, 'tree_tab') +
       '<span><button class="btn btn-ghost sm" data-act="tree_all" data-v="1">' + t('expand') + '</button> <button class="btn btn-ghost sm" data-act="tree_all" data-v="0">' + t('collapse') + '</button></span></div>' +
       '<div class="tree-root"><div class="root-node"><span></span><b>' + L(T.name) + '</b></div><ul class="tree">' + T.kids.map(function (k) { return treeNode(k, 1, '', F.tree); }).join('') + '</ul></div>' +
-      '<p class="muted center">' + t('tr_hint') + '</p></div>';
+      '<p class="hint tree-hint">' + t('tr_hint') + '</p></div>';
   };
   AC.tree_tab = function (el) { F.tree = el.getAttribute('data-v'); App.rerender(true); };
   AC.tnode = function (el) { var id = el.getAttribute('data-id'); App.treeOpen[id] = !App.treeOpen[id]; App.rerender(true); };
