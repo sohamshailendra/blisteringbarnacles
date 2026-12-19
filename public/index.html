@@ -164,6 +164,11 @@ body:not(.is-app) .site-footer{margin-top:0}
 .btn.warn-btn{color:var(--err);border-color:var(--err)}.btn.warn-btn:hover{background:var(--err-t);color:var(--err);border-color:var(--err)}
 .linkbtn{background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;margin-top:.8rem;padding:0}
 .cta-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1.5rem}.cta-row.between{justify-content:space-between}
+@media (max-width:640px){
+  .res-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .res-acts .btn{min-width:0;padding:.45rem .35rem;font-size:.875rem;line-height:1.2;white-space:normal;text-align:center}
+  .res-acts .btn:first-child{grid-column:1 / -1;font-size:1rem}
+}
 .chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .chip{display:inline-flex;align-items:center;border:1px solid var(--line-2);background:var(--card);border-radius:999px;padding:.35rem .95rem;min-height:44px;font-size:.9375rem;cursor:pointer;color:var(--ink);transition:background-color .14s var(--ease),border-color .14s var(--ease),transform .12s var(--ease)}
 .chip:hover{border-color:var(--pri);color:var(--pri)}
@@ -201,6 +206,15 @@ body:not(.is-app) .site-footer{margin-top:0}
 .hero-pic{margin:0;flex:0 0 min(19rem,32%)}
 .hero-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
 @media (max-width:960px){.page-hero.has-pic>.wrap{display:block}.hero-pic{margin-top:1.1rem}.hero-pic img{aspect-ratio:auto;height:8.5rem}}
+/* phones: the picture sits small beside the breadcrumb and page name, so the page starts higher */
+@media (max-width:640px){
+  .page-hero.has-pic>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 5.25rem;gap:0 .9rem;align-items:start}
+  .page-hero.has-pic .hero-txt{display:contents}
+  .page-hero.has-pic .hero-txt>*{grid-column:1 / -1}
+  .page-hero.has-pic .hero-txt>:nth-child(-n+2){grid-column:1}
+  .hero-pic{margin:0;grid-column:2;grid-row:1 / span 2;align-self:center}
+  .hero-pic img{height:auto;aspect-ratio:4/3;border-radius:var(--r-s)}
+}
 /* a picture across the top of a card, and a small one beside a group heading */
 .card-pic{margin:-1.25rem -1.4rem 1rem}
 .card-pic img{display:block;width:100%;height:10.5rem;object-fit:contain;padding:.5rem 0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;background:#fff;border-bottom:3px solid var(--acc2,var(--pri))}
@@ -442,7 +456,14 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .refid{font-size:2rem;font-weight:600;background:var(--tint);border-radius:var(--r);display:inline-block;padding:.3rem 1.2rem;margin:.4rem 0 .8rem;font-variant-numeric:tabular-nums}
 .ticks.num{list-style:decimal;padding-left:1.3rem}.ticks.num li::before{content:none}
 /* 14 ── careers groups, journey, save, toast ── */
-.cgroup{margin-bottom:2rem}.cgroup .grid{align-items:start}.cgroup-h{font-size:1.3rem;margin:1.6rem 0 .8rem;display:flex;align-items:center;gap:.4rem}
+.cgroup{margin-bottom:2rem}.cgroup .grid{align-items:start}
+.cg-fold .cgroup{margin:0 0 .6rem;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.cg-fold .cgroup.cg-mine{border-color:var(--pri);background:var(--pri-t)}
+.cg-fold summary{list-style:none;cursor:pointer;border-radius:var(--r)}.cg-fold summary::-webkit-details-marker{display:none}
+.cg-fold .cgroup-h{margin:0;padding:.55rem .9rem;min-height:56px;font-size:1.0625rem}
+.cg-fold .cg-chev{margin-left:auto;display:inline-flex;color:var(--pri);transition:transform .16s var(--ease)}
+.cg-fold details[open] .cg-chev{transform:rotate(180deg)}
+.cg-fold .cgroup>.grid{padding:0 .75rem .75rem}.cgroup-h{font-size:1.3rem;margin:1.6rem 0 .8rem;display:flex;align-items:center;gap:.4rem}
 .ftoggle{display:none}.frows{display:grid;gap:.9rem}
 .jr-wrap{margin-top:2rem}
 .journey .jr-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.journey h3{margin:0}
@@ -3454,6 +3475,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     ['g_more', [['wellbeing', 'nav_wellbeing'], ['class', 'nav_class'], ['certificate', 'cert_btn'], ['school', 'hm_school'], ['about', 'nav_about']]]
   ];
   var TOP = [['assess', 'nav_assess'], ['tree', 'nav_tree'], ['careers', 'nav_careers'], ['colleges', 'nav_colleges'], ['scholarships', 'nav_sch']];
+  Object.assign(window.UI.en, { cg_tap: 'tap a group to open it', cg_top: 'Your top 3 matches' });
+  Object.assign(window.UI.hi, { cg_tap: 'खोलने के लिए किसी समूह पर टैप करें', cg_top: 'आपके शीर्ष 3 करियर' });
   Object.assign(window.UI.en, { g_start: 'Start here', g_explore: 'Explore', g_find: 'Find', g_more: 'Help and schools', menu: 'Menu', close: 'Close', gov: 'Government of Haryana' });
   Object.assign(window.UI.hi, { g_start: 'यहाँ से शुरू करें', g_explore: 'खोजें', g_find: 'ढूँढें', g_more: 'सहायता व विद्यालय', menu: 'मेनू', close: 'बंद करें', gov: 'हरियाणा सरकार' });
 
@@ -4376,7 +4399,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     html += '<section class="page-hero results-hero"><div class="wrap">' + crumb(t('res_eyebrow'), ['#/assess', t('nav_assess')]) + '<h1>' + t('res_title') + '</h1>' +
       '<p class="lead">' + t('res_lead') + '</p>' +
       '<div class="code-line"><span>' + t('res_code') + '</span>' + codeTiles + '</div>' +
-      '<div class="cta-row no-print"><button class="btn" data-act="print">' + icon('print') + t('print') + '</button><a class="btn btn-light" href="#/certificate">' + t('cert_btn') + '</a><button class="btn btn-light" data-act="save_code">' + t('save_btn') + '</button>' + (App.shareButtons ? App.shareButtons('res', true) : '') + '</div></div></section>';
+      '<div class="cta-row res-acts no-print"><button class="btn" data-act="print">' + icon('print') + t('print') + '</button><a class="btn btn-light" href="#/certificate">' + t('cert_btn') + '</a><button class="btn btn-light" data-act="save_code">' + t('save_btn') + '</button>' + (App.shareButtons ? App.shareButtons('res', true) : '') + '</div></div></section>';
 
     html += toastOnce() + '<div class="wrap"><div id="savebox" class="card savebox no-print" hidden><h3>' + t('save_t') + '</h3><p class="hint">' + t('save_p') + '</p>' +
       '<textarea readonly rows="3" aria-label="' + t('save_t') + '"></textarea><div class="cta-row"><button class="btn sm" data-act="copy_code">' + t('copy') + '</button><button class="btn btn-ghost sm" data-act="share_code">' + t('share_wa') + '</button></div></div></div>';
@@ -4516,7 +4539,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       pic(n, '', '(max-width:960px) 40vw, 304px', true) + '</figure>' + html.slice(b);
   };
   function pic(name, alt, sizes, eager) {
-    return '<img src="img/' + name + '-800.webp" srcset="img/' + name + '-400.webp 400w, img/' + name + '-800.webp 800w" width="800" height="600" sizes=""' + sizes + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
+    return '<img src="img/' + name + '-800.webp" srcset="img/' + name + '-400.webp 400w, img/' + name + '-800.webp 800w" width="800" height="600" sizes="' + sizes + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
   }
   /* returning visitors: carry on, or see their matches, instead of the class choice */
   function resume(done) {
@@ -4689,11 +4712,26 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div><div class="codes">' + code(c.ri) + '</div></a>';
     };
     var allG = CGROUPS.every(function (g) { return App.picFor('cg-' + g[0]); });   // all eight groups, or none: a picture beside only some headings looks broken
-    return '<p class="muted dir-count">' + list.length + ' ' + t('n_careers') + '</p>' + CGROUPS.map(function (g) {
+    /* phones, with no search or filter: each group folds to one row, so the 50-odd careers do not make a 15,000px page.
+       Groups the student opens stay open when the list redraws. */
+    var fold = !q && f.lv === 'all' && f.st === 'all' && !f.tag && window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+    var openG = f.openG || {};
+    var head = function (gp, label, n) { return '<h2 class="cgroup-h">' + (gp ? '<img src="img/' + gp + '-400.webp" width="400" height="300" alt="" loading="lazy" decoding="async">' : '') + label + ' <span class="cnt-badge">' + n + '</span>' + (fold ? '<span class="cg-chev" aria-hidden="true">' + icon('chev') + '</span>' : '') + '</h2>'; };
+    var group = function (key, gp, label, items) {
+      var body = '<div class="grid g3">' + items.map(card).join('') + '</div>';
+      return fold ? '<details class="cgroup" data-g="' + key + '"' + (openG[key] ? ' open' : '') + '><summary>' + head(gp, label, items.length) + '</summary>' + body + '</details>'
+                  : '<section class="cgroup">' + head(gp, label, items.length) + body + '</section>';
+    };
+    var top = '';
+    if (fold && App.A && App.A.step === 'done' && App.report) {
+      try { var R = App.report(), ids = R.top.map(function (s) { return s.c.id; }); var mineTop = list.filter(function (c) { return ids.indexOf(c.id) > -1; });
+        mineTop.sort(function (x, y) { return ids.indexOf(x.id) - ids.indexOf(y.id); });
+        if (mineTop.length) top = group('top', '', '★ ' + t('cg_top'), mineTop).replace('<details class="cgroup"', '<details class="cgroup cg-mine"'); } catch (e) { top = ''; }
+    }
+    return '<p class="muted dir-count">' + list.length + ' ' + t('n_careers') + (fold ? ' · ' + t('cg_tap') : '') + '</p><div' + (fold ? ' class="cg-fold"' : '') + '>' + top + CGROUPS.map(function (g) {
       var mine = list.filter(function (c) { return (CGROUP_OF[c.id] || 'skill') === g[0]; });
-      var gp = allG ? App.picFor('cg-' + g[0]) : '';
-      return mine.length ? '<section class="cgroup"><h2 class="cgroup-h">' + (gp ? '<img src="img/' + gp + '-400.webp" width="400" height="300" alt=""" loading="lazy" decoding="async">' : '') + g[1] + ' ' + t('cg_' + g[0]) + ' <span class="cnt-badge">' + mine.length + '</span></h2><div class="grid g3">' + mine.map(card).join('') + '</div></section>' : '';
-    }).join('');
+      return mine.length ? group(g[0], allG ? App.picFor('cg-' + g[0]) : '', g[1] + ' ' + t('cg_' + g[0]), mine) : '';
+    }).join('') + '</div>';
   }
   /* headings on the careers page — every career belongs to one group (unlisted ids fall into “skills”) */
   var CGROUPS = [['health', ''], ['eng', ''], ['sci', ''], ['biz', ''], ['soc', ''], ['cre', ''], ['uni', ''], ['skill', '']];
@@ -4716,6 +4754,10 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<div class="frow"><span>' + t('filter') + '</span>' + chipRow([['', t('all')], ['emerging', '' + t('new26')]], f.tag, 'car_tg') + '</div></div></div>' +
       '<div id="clist" aria-live="polite">' + careerList() + '</div></div>';
   };
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d || !d.matches || !d.matches('.cg-fold details.cgroup')) return;
+    F.careers.openG = F.careers.openG || {}; F.careers.openG[d.getAttribute('data-g')] = d.open;
+  }, true);
   AC.car_q = function (el) { F.careers.q = el.value; document.getElementById('clist').innerHTML = careerList(); };
   AC.car_lv = function (el) { F.careers.lv = el.getAttribute('data-v'); App.rerender(true); };
   AC.car_st = function (el) { F.careers.st = el.getAttribute('data-v'); App.rerender(true); };
