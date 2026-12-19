@@ -41,8 +41,9 @@ function load() {
   const collegeItems = colleges.items || [];
   schoolItems.forEach((s) => { s._q = norm([s.name, s.udise, s.village, s.block, s.district, s.pincode].join(' ')); });
   collegeItems.forEach((c) => { c._q = norm([c.name_en, c.name_hi, c.city_en, c.city_hi, c.district, c.state, c.university, c.exam, c.aishe_code].join(' ')); });
-  // featured institutions first, then alphabetical
-  collegeItems.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(a.name_en).localeCompare(String(b.name_en)));
+  // Haryana first (this is a Haryana portal), then featured institutions, then alphabetical
+  const hry = (c) => (c.state === 'Haryana' ? 1 : 0);
+  collegeItems.sort((a, b) => hry(b) - hry(a) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(a.name_en).localeCompare(String(b.name_en)));
   DB = {
     schools: schoolItems,
     byUdise: new Map(schoolItems.map((s) => [String(s.udise), s])),
