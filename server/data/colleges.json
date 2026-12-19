@@ -206,7 +206,7 @@
    "state": "Haryana",
    "type": "uni",
    "exam": "Merit / CUET (online portal)",
-   "url": "https://admissions.highereduhry.ac.in",
+   "url": "https://admissions.highereduhry.ac.in/Home",
    "featured": true,
    "source": "Portal featured list",
    "updated": "2026-10-21"
@@ -289,7 +289,7 @@
    "district": "",
    "state": "",
    "type": "sci",
-   "exam": "JEE Advanced / NEET / IAT (UG programmes)",
+   "exam": "JEE Advanced / IAT (BS Research)",
    "url": "https://iisc.ac.in",
    "featured": true,
    "source": "Portal featured list",
@@ -514,7 +514,7 @@
    "state": "",
    "type": "design",
    "exam": "NCHM JEE",
-   "url": "https://nchm.nic.in",
+   "url": "https://nchm.gov.in",
    "featured": true,
    "source": "Portal featured list",
    "updated": "2026-10-21"
