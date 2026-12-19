@@ -8,7 +8,7 @@
    The Google Fonts style sheet is shown from the saved copy and refreshed in the background.
    The /api/ backend is never cached. */
 'use strict';
-var VERSION = 'mbmn-v9';
+var VERSION = 'mbmn-v10';
 var PAGE = 'index.html';
 var WAIT = 3000;                                   // ms to wait for the network before showing the saved page
 var CORE = [PAGE, 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
@@ -46,7 +46,12 @@ self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.pathname.indexOf('/api/') > -1) return;
   var same = url.origin === location.origin;
-  if (req.mode === 'navigate' || (same && /\.html?$/.test(url.pathname))) { e.respondWith(fresh(e, PAGE, isPage)); return; }
+  // Only the site's own page ('/', '/index.html' in this folder) is saved as PAGE; any other HTML or navigation
+  // goes to the network untouched, so a stray .html file can never replace the saved site.
+  var scope = new URL(self.registration.scope).pathname;
+  var isApp = same && (url.pathname === scope || url.pathname === scope + 'index.html');
+  if (isApp) { e.respondWith(fresh(e, PAGE, isPage)); return; }
+  if (req.mode === 'navigate' || (same && /\.html?$/.test(url.pathname))) return;
   if (same && url.pathname.indexOf('/data/') > -1) { e.respondWith(fresh(e, req, any)); return; }
   if (url.hostname === 'fonts.googleapis.com') {           // font style sheet: saved copy now, refreshed in the background
     e.respondWith(caches.match(req).then(function (hit) {
