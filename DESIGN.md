@@ -270,6 +270,11 @@ Fit bars and aptitude bars are navy on a band track; the interest radar is navy 
 ### Pictures
 One illustration style everywhere: flat shapes in navy, teal and yellow on a pale-blue blob, white ground, 4:3. Four come from the owner's preview; eighteen were made with Figma AI as two sheets of nine and cut apart, so they share one hand. They sit whole (never cropped) in a white bordered slot: page headers, stream cards, career-group headings. The home hero is the one photograph. Every picture has a `.json` sidecar with its origin. Decorative pictures have empty `alt`; the hero has a description.
 
+### Phone layouts
+- Page headers: the picture sits small (5.25rem) beside the breadcrumb and page name, so content starts in the first screen.
+- Careers list: with no search or filter, each group folds to one row (tap to open; opened groups stay open). A student who has finished the assessment sees "Your top 3 matches" first. Search or any filter shows every group open.
+- Results page: one main button (Print / Save as PDF) full width, the other three side by side.
+
 ### Back to top
 A 44px round white button with a navy arrow, bottom right, shown after two screens of scrolling; it returns to the top and moves focus to the page content.
 
