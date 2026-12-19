@@ -4620,9 +4620,18 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   });
   /* pictures for inner pages and cards. A slot only shows a picture when its file is listed here, so a missing
      file never leaves a broken image. Key → file name in img/ (…-400.webp and …-800.webp, flat 4:3 illustrations on white). */
-  var PICS = { tree: 'ill-tree', streams: 'ill-streams', careers: 'ill-careers', colleges: 'ill-school', sch: 'ill-scholarship', cal: 'ill-calendar', about: 'ill-about', plan: 'ill-plan', wellbeing: 'ill-wellbeing', 'class': 'ill-class', school: 'ill-counsel', help: 'ill-counsel', assess: 'ill-assess',
+  var PICS = { tree: 'ill-careertree', streams: 'ill-streams', careers: 'ill-careers', colleges: 'ill-school', sch: 'ill-scholarship', cal: 'ill-calendar', about: 'ill-about', plan: 'ill-plan', wellbeing: 'ill-wellbeing', 'class': 'ill-classday', school: 'ill-counsel', help: 'ill-counsel', assess: 'ill-assess',
     'st-science': 'ill-science', 'st-commerce': 'ill-commerce', 'st-arts': 'ill-arts', 'st-vocational': 'ill-vocational',
-    'cg-health': 'ill-health', 'cg-eng': 'ill-engineering', 'cg-sci': 'ill-fieldscience', 'cg-biz': 'ill-commerce', 'cg-soc': 'ill-teaching', 'cg-cre': 'ill-design', 'cg-uni': 'ill-uniform', 'cg-skill': 'ill-skill' };
+    'cg-health': 'ill-health', 'cg-eng': 'ill-engineering', 'cg-sci': 'ill-fieldscience', 'cg-biz': 'ill-commerce', 'cg-soc': 'ill-teaching', 'cg-cre': 'ill-design', 'cg-uni': 'ill-uniform', 'cg-skill': 'ill-skill',
+    /* branch pages (#/branch/<id>/<10|12>) */
+    'br-plus2': 'ill-streams', 'br-poly': 'ill-polytechnic', 'br-iti-road': 'ill-skill', 'br-para': 'ill-health', 'br-short': 'ill-shortcourse', 'br-jobs': 'ill-uniform',
+    'br-pcm': 'ill-science', 'br-pcb': 'ill-science', 'br-com': 'ill-commerce', 'br-arts': 'ill-arts', 'br-voc': 'ill-vocational', 'br-any': 'ill-careers',
+    /* one career's own picture, used instead of its group's picture on the career page (a missing career never asks) */
+    'c-agri-dairy': 'ill-agri', 'c-veterinary': 'ill-agri', 'c-sports': 'ill-sports', 'c-cs-ai': 'ill-computing', 'c-cyber': 'ill-computing', 'c-ites-bpo': 'ill-computing',
+    'c-law': 'ill-law', 'c-civil-services': 'ill-law', 'c-beauty-wellness': 'ill-shortcourse', 'c-hotel': 'ill-hospitality', 'c-chef-culinary': 'ill-hospitality',
+    'c-aviation': 'ill-transport', 'c-merchant-navy': 'ill-transport', 'c-drone': 'ill-transport', 'c-media': 'ill-media', 'c-music-performing': 'ill-media',
+    'c-work-abroad-legal': 'ill-abroad', 'c-patient-care-caregiving': 'ill-caregiving', 'c-plastics-tool-die': 'ill-plastics', 'c-electronics-manufacturing': 'ill-electronics',
+    'c-geoinformatics-survey': 'ill-geoinfo', 'c-mechatronics-dual': 'ill-mechatronics', 'c-agri-allied-enterprise': 'ill-agriallied' };
   App.picFor = function (key) { return PICS[key] || ''; };
   /* puts a picture into a rendered page header. Decorative, so the alt text is empty. On phones the picture is a
      short band, so the browser is told it is half the screen wide and fetches the small file. */
@@ -4694,7 +4703,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     }
     var MON = MONTHS[App.lang] || MONTHS.en;
     var tk = F.homeTab === '12' ? '12' : '10';
-    var rows = [['tree', 'nav_tree', 'hm_t2', 'tree', 'go_tree'], ['careers', 'nav_careers', 'hm_t4', 'careers', 'go_car'], ['colleges', 'hm_col_t', 'hm_t5', 'school', 'go_col'], ['scholarships', 'nav_sch', 'hm_t6', 'scholarship', 'go_sch']];
+    var rows = [['tree', 'nav_tree', 'hm_t2', 'careertree', 'go_tree'], ['careers', 'nav_careers', 'hm_t4', 'careers', 'go_car'], ['colleges', 'hm_col_t', 'hm_t5', 'school', 'go_col'], ['scholarships', 'nav_sch', 'hm_t6', 'scholarship', 'go_sch']];
     var ill = function (n, sizes) { return '<img src="img/ill-' + n + '-800.webp" srcset="img/ill-' + n + '-400.webp 400w, img/ill-' + n + '-800.webp 800w" sizes="' + sizes + '" width="800" height="600" alt="" loading="lazy" decoding="async">'; };
     /* the roads card: a plain two-way switch (Class 10 / Class 12) rather than a carousel, so nothing moves by itself */
     /* one block answers "where are you right now?": the Class 10 / 12 switch, that class's roads, and the full tree for that class */
@@ -4727,7 +4736,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<section class="hm-band hm-last" aria-labelledby="sch-h"><div class="wrap hm-sec hm-sch"><div><h2 id="sch-h">' + t('hm_sch_t') + '</h2><p>' + t('hm_sch_p') + '</p>' +
       '<p class="hm-priv">' + icon('shieldcheck') + '<span>' + t('sch_p2') + '</span></p>' +
       '<p class="cta-row"><a class="btn" href="#/class">' + icon('users') + t('hm_cls') + '</a><a class="btn btn-ghost" href="#/school">' + t('hm_school') + '</a></p></div>' +
-      '<figure>' + ill('school', '(max-width:960px) 90vw, 480px') + '</figure></div></section>';
+      '<figure>' + ill('classday', '(max-width:960px) 90vw, 480px') + '</figure></div></section>';
   };
   App.after = App.after || {};
   AC.hm_tab = function (el) { F.homeTab = F.tree = el.getAttribute('data-v'); App.rerender(true); };   // the career tree opens on the same class
@@ -4892,7 +4901,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     /* phones: jump links to the long page's main parts */
     var jumps = [['c-ov', 'cj_ov'], has(c.courses) && ['c-courses', 'cj_courses'], ['c-road', 'cj_road'], has(c.near) && ['c-near', 'cj_col'], ['c-off', 'cj_off']].filter(Boolean);
     return App.withPic('<section class="page-hero career-hero"><div class="wrap"><a class="back" href="#/careers">' + icon('back') + ' ' + t('nav_careers') + '</a><div class="ch"><span class="ico-tile xl">' + c.ico + '</span><div><h1>' + L(c.name) + '</h1><div class="minis light">' +
-      c.lv.map(function (l) { return '<span class="mini">' + t('after') + ' ' + l + '</span>'; }).join('') + c.st.map(function (s) { return '<span class="mini">' + t('st_' + s) + '</span>'; }).join('') + (c.tag ? '<span class="mini">' + t('new26') + '</span>' : '') + '</div></div></div></div></section>', 'cg-' + (CGROUP_OF[c.id] || 'skill')) +
+      c.lv.map(function (l) { return '<span class="mini">' + t('after') + ' ' + l + '</span>'; }).join('') + c.st.map(function (s) { return '<span class="mini">' + t('st_' + s) + '</span>'; }).join('') + (c.tag ? '<span class="mini">' + t('new26') + '</span>' : '') + '</div></div></div></div></section>', (App.picFor('c-' + c.id) ? 'c-' + c.id : 'cg-' + (CGROUP_OF[c.id] || 'skill'))) +
       '<div class="wrap section detail"><div class="main-col">' +
       '<div class="card glance"><h2>' + t('facts') + '</h2><div class="facts">' + facts.map(function (f) { return '<div><span class="fi">' + f[0] + '</span><small>' + t(f[1]) + '</small><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div></div>' + fitCard('fit-m') +
       '<nav class="cjump no-print" aria-label="' + t('cj_label') + '">' + jumps.map(function (j) { return '<a href="#' + j[0] + '" data-act="cjump" data-v="' + j[0] + '">' + t(j[1]) + '</a>'; }).join('') + '</nav>' +
@@ -5511,8 +5520,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var crumbs = '<nav class="crumbs" aria-label="' + t('br_crumb') + '"><a href="#/tree" data-act="tree_go" data-v="' + tk + '">' + t('nav_tree') + '</a><span>›</span><a href="#/tree" data-act="tree_go" data-v="' + tk + '">' + esc(L(TREE[tk].name)) + '</a>' +
       path.map(function (p, i) { return '<span>›</span>' + (i < path.length - 1 ? '<a href="#/branch/' + p.id + '/' + tk + '">' + esc(L(p.name)) + '</a>' : '<b aria-current="page">' + esc(L(p.name)) + '</b>'); }).join('') + '</nav>';
 
-    var html = '<section class="page-hero branch-hero ' + (path[0].c || '') + '"><div class="wrap">' + crumbs + '<h1><span class="ico-tile big-ico">' + n.ico + '</span> ' + esc(L(n.name)) + '</h1>' +
-      (n.note ? '<p class="lead">' + esc(L(n.note)) + '</p>' : '') + '</div></section><div class="wrap section"><div class="detail"><div class="main-col">';
+    var html = App.withPic('<section class="page-hero branch-hero ' + (path[0].c || '') + '"><div class="wrap">' + crumbs + '<h1><span class="ico-tile big-ico">' + n.ico + '</span> ' + esc(L(n.name)) + '</h1>' +
+      (n.note ? '<p class="lead">' + esc(L(n.note)) + '</p>' : '') + '</div></section>', 'br-' + n.id) + '<div class="wrap section"><div class="detail"><div class="main-col">';
 
     if (B.d) html += '<div class="card"><h2>' + t('br_about') + '</h2><p class="big">' + esc(L(B.d)) + '</p></div>';
     html += '<div class="grid g2">' +
