@@ -993,7 +993,7 @@ details.res-other .sec-s{margin-top:1.4rem}details.res-other .cnt-badge{vertical
 </style>
 </head>
 <body>
-  <a class="skip" href="#main" data-act="skip">Skip to content / मुख्य सामग्री पर जाएँ</a>
+  <a class="skip" href="#main" data-act="skip"><span lang="en">Skip to content</span> / <span lang="hi">मुख्य सामग्री पर जाएँ</span></a>
   <header id="hdr" class="site-header"></header>
   <main id="main" tabindex="-1">
     <noscript><div class="wrap section"><div class="card">
@@ -3483,13 +3483,23 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
+  /* esc() for text whose language may differ from the page: English-only text on a Hindi page (an official name,
+     an exam, a source line, an untranslated fallback) is marked lang="en", and Hindi-only text on an English page lang="hi",
+     so screen readers and the Hindi read-aloud voice pronounce it correctly. Mixed text (Hindi with English acronyms) stays as it is.
+     Only for element content, never inside an attribute. */
+  window.Lx = function (s) {
+    var e = esc(s), str = String(s == null ? '' : s), dev = /[\u0900-\u097F]/.test(str), lat = /[A-Za-z]/.test(str);
+    if (App.lang === 'hi' && lat && !dev) return '<span lang="en">' + e + '</span>';
+    if (App.lang !== 'hi' && dev && !lat) return '<span lang="hi">' + e + '</span>';
+    return e;
+  };
   window.firstSentence = function (o) {          // first sentence of a bilingual text, ending in the script's own full stop
     var x = L(o) || '', hi = App.lang === 'hi', cut = x.split(hi ? /।\s|\.\s/ : /\.\s/)[0];
     return cut === x ? x : cut + (hi && x.charAt(cut.length) === '।' ? '।' : '.');
   };
   window.byId = function (list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; };
   window.ext = function (url, label, cls) {       // external link (opens in new tab)
-    return '<a class="' + (cls || 'lnk') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ' + icon('ext') + '<span class="sr"> (' + t('newtab') + ')</span></a>';
+    return '<a class="' + (cls || 'lnk') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + Lx(label) + ' ' + icon('ext') + '<span class="sr"> (' + t('newtab') + ')</span></a>';
   };
 
   /* ---- navigation: grouped; the header, the full-screen menu, the sitemap and the search all read this ---- */
@@ -3596,7 +3606,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var tools = function (id) { return '<div class="side-tools" role="group" aria-label="' + t('tools_label') + '"><button class="chip-btn" data-act="fs" data-v="-1" aria-label="A−, ' + t('smaller') + '" title="' + t('smaller') + '">A−</button>' +
       '<button class="chip-btn" data-act="fs" data-v="0" aria-label="A, ' + t('normal') + '" title="' + t('normal') + '">A</button>' +
       '<button class="chip-btn" data-act="fs" data-v="1" aria-label="A+, ' + t('larger') + '" title="' + t('larger') + '">A+</button>' +
-      '<button' + (id ? ' id="' + id + '"' : '') + ' type="button" class="chip-btn listen" data-act="listen" aria-label="' + t('ls_btn') + '" lang="hi">' + icon('speaker') + '<span>' + t('ls_btn') + '</span></button></div>'; };
+      '<button' + (id ? ' id="' + id + '"' : '') + ' type="button" class="chip-btn listen" data-act="listen" aria-label="' + t('ls_btn') + '">' + icon('speaker') + '<span>' + t('ls_btn') + '</span></button></div>'; };
     var menuBtn = '<button class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="navsheet" aria-label="' + t('menu') + '"><i aria-hidden="true"><b></b><b></b><b></b></i><span>' + t('menu') + '</span></button>';
     var home = active === 'home';
     document.body.classList.toggle('is-app', !home);
@@ -4917,7 +4927,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         var n = x.date ? daysBetween(today, x.date) : null;
         var when = x.date ? esc(niceDate(x.date)) + (n < 0 ? ' · ' + t('nt_past') : n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
         return '<article class="card ntc-i' + (n != null && n >= 0 && n <= 7 ? ' soon' : '') + '"><div class="ntc-h"><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span>' + (when ? '<span class="ntc-d">' + when + '</span>' : '') + '</div>' +
-          '<h3>' + esc(L(x.exam)) + '</h3><p>' + esc(L(x.text)) + '</p><p class="ntc-s">' + ext(x.url, t('nt_open')) + ' <span class="hint">' + esc(x.source) + '</span></p></article>';
+          '<h3>' + Lx(L(x.exam)) + '</h3><p>' + Lx(L(x.text)) + '</p><p class="ntc-s">' + ext(x.url, t('nt_open')) + ' <span class="hint">' + Lx(x.source) + '</span></p></article>';
       }).join('') + '</div>' : '<div class="card empty"><p>' + t('nt_none') + '</p></div>') + '</section>';
   }
   /* results page: exam months and live notices for the student's top careers */
@@ -4946,7 +4956,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       (live.length ? '<ul class="td td-live">' + live.slice(0, 3).map(function (x) {
         var n = x.date ? daysBetween(today, x.date) : null;
         var when = x.date ? esc(niceDate(x.date)) + (n === 0 ? ' · ' + t('nt_today') : n === 1 ? ' · ' + t('nt_tomorrow') : n > 1 && n <= 60 ? ' · ' + t('nt_in').replace('{n}', n) : '') : '';
-        return '<li><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span><span class="td-b"><b>' + esc(L(x.exam)) + '</b>' + (when ? ' <span class="td-w">' + when + '</span>' : '') + '<small>' + esc(L(x.text)) + ' ' + ext(x.url, t('nt_open')) + '</small></span></li>';
+        return '<li><span class="badge k-' + esc(x.kind) + '">' + t('nt_k_' + x.kind) + '</span><span class="td-b"><b>' + Lx(L(x.exam)) + '</b>' + (when ? ' <span class="td-w">' + when + '</span>' : '') + '<small>' + Lx(L(x.text)) + ' ' + ext(x.url, t('nt_open')) + '</small></span></li>';
       }).join('') + '</ul>' : '') +
       (rows.length ? '<p class="hint">' + t('res_dates_p') + '</p><ul class="td">' + rows.slice(0, 4).map(function (o) {
         var r = o.row, mon = r.m.length ? (r.m.length === 1 ? M[r.m[0] - 1] : M[r.m[0] - 1] + ' – ' + M[r.m[r.m.length - 1] - 1]) : t('cal_year');
@@ -4961,7 +4971,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       CALENDAR.map(function (r) {
         var now = r.m.indexOf(m) > -1;
         var mon = r.m.length ? (r.m.length === 1 ? MONTHS[App.lang][r.m[0] - 1] : MONTHS[App.lang][r.m[0] - 1] + ' – ' + MONTHS[App.lang][r.m[r.m.length - 1] - 1]) : t('cal_year');
-        return '<tr' + (now ? ' class="now"' : '') + '><td data-l="' + t('cal_month') + '"><b>' + mon + '</b>' + (now ? ' <span class="badge">' + t('cal_now') + '</span>' : '') + '</td><td data-l="' + t('cal_exam') + '">' + L(r.exam) + '</td><td data-l="' + t('cal_apply') + '">' + L(r.apply) + '</td><td data-l="' + t('cal_site') + '">' + r.site.map(function (s) { return ext(s[1], s[0]); }).join('<br>') + '</td></tr>';
+        return '<tr' + (now ? ' class="now"' : '') + '><td data-l="' + t('cal_month') + '"><b>' + mon + '</b>' + (now ? ' <span class="badge">' + t('cal_now') + '</span>' : '') + '</td><td data-l="' + t('cal_exam') + '">' + Lx(L(r.exam)) + '</td><td data-l="' + t('cal_apply') + '">' + L(r.apply) + '</td><td data-l="' + t('cal_site') + '">' + r.site.map(function (s) { return ext(s[1], s[0]); }).join('<br>') + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       '<h2 class="sec-t">' + t('tl_title') + '</h2><div class="timeline">' + TIMELINE.map(function (x, i) { return '<div class="tl"><span>' + (i + 1) + '</span><h3>' + L(x.t) + '</h3><p>' + L(x.d) + '</p></div>'; }).join('') + '</div>' +
       '<div class="notice">' + t('cal_note') + '</div></div>';
@@ -5274,7 +5284,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     if (!list.length) return '<div class="card empty"><h3>' + t('none') + '</h3></div>';
     return '<div class="grid g3">' + list.map(function (c) {
       return '<div class="card col"><span class="mini ' + (c.region === 'hry' ? 'ok' : '') + '">' + (c.region === 'hry' ? t('hry') : t('india')) + '</span><h3>' + esc(L(c.n)) + '</h3><p class="loc">' + esc(L(c.city)) + '</p>' +
-        '<p><small>' + t('col_type') + '</small> ' + esc(L(COLLEGE_TYPES[c.type])) + '</p><p><small>' + t('f_exam') + '</small> ' + esc(c.exam) + '</p>' + ext(c.url, t('visit')) + '</div>';
+        '<p><small>' + t('col_type') + '</small> ' + esc(L(COLLEGE_TYPES[c.type])) + '</p><p><small>' + t('f_exam') + '</small> ' + Lx(c.exam) + '</p>' + ext(c.url, t('visit')) + '</div>';
     }).join('') + '</div>';
   }
 
@@ -5284,9 +5294,9 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var tp = COLLEGE_TYPES[c.type] ? L(COLLEGE_TYPES[c.type]) : esc(c.type);
     return '<article class="card col"><div class="minis"><span class="mini ' + (c.state === 'Haryana' ? 'ok' : '') + '">' + (c.state === 'Haryana' ? t('hry') : t('india')) + '</span>' + (c.featured ? '<span class="mini new">' + t('featured') + '</span>' : '') + '</div>' +
       '<h3>' + esc(name) + '</h3>' + (loc ? '<p class="loc">' + esc(loc) + '</p>' : '') +
-      row(t('col_type'), tp) + row(t('university'), esc(c.university)) + row(t('kind'), esc(c.kind)) + row(t('f_exam'), esc(c.exam)) + row(t('aishe'), esc(c.aishe_code)) +
+      row(t('col_type'), tp) + row(t('university'), Lx(c.university)) + row(t('kind'), Lx(c.kind)) + row(t('f_exam'), Lx(c.exam)) + row(t('aishe'), esc(c.aishe_code)) +
       row(t('phone'), c.phone ? '<a href="tel:' + esc(String(c.phone).replace(/[^\d+]/g, '')) + '">' + esc(c.phone) + '</a>' : '') + row(t('address'), esc(c.address)) +
-      (c.url ? ext(c.url, t('visit')) : '<p class="hint">' + t('no_site') + '</p>') + '<p class="hint src">' + t('source') + ': ' + esc(c.source) + ' · ' + fmtDate(c.updated) + '</p></article>';
+      (c.url ? ext(c.url, t('visit')) : '<p class="hint">' + t('no_site') + '</p>') + '<p class="hint src">' + t('source') + ': ' + Lx(c.source) + ' · ' + fmtDate(c.updated) + '</p></article>';
   }
 
   function schoolCard(s) {
@@ -5299,7 +5309,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       row(t('est'), esc(s.est)) + row(t('teachers'), s.teachers === '' ? '' : esc(s.teachers)) +
       row(t('stud10'), s.students_x === '' ? '' : esc(s.students_x)) + (s.class_to >= 12 ? row(t('stud12'), s.students_xii === '' ? '' : esc(s.students_xii)) : '') +
       '<div class="card-actions">' + map + '<button type="button" class="btn btn-ghost sm" data-act="dir_pick" data-u="' + esc(s.udise) + '">' + t('use_sch') + '</button></div>' +
-      '<p class="hint src">' + t('source') + ': ' + esc(s.source) + ' · ' + fmtDate(s.updated) + '</p></article>';
+      '<p class="hint src">' + t('source') + ': ' + Lx(s.source) + ' · ' + fmtDate(s.updated) + '</p></article>';
   }
 
   /* ---------------- actions ---------------- */
