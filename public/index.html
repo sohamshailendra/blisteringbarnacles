@@ -199,13 +199,12 @@ body:not(.is-app) .site-footer{margin-top:0}
 .page-hero.has-pic>.wrap{display:flex;align-items:center;justify-content:space-between;gap:2.5rem}
 .hero-txt{min-width:0;flex:1 1 auto}
 .hero-pic{margin:0;flex:0 0 min(19rem,32%)}
-.hero-pic img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);background:var(--tint-2)}
-@media (max-width:960px){.page-hero.has-pic>.wrap{display:block}.hero-pic{margin-top:1.1rem}.hero-pic img{aspect-ratio:auto;height:7rem}}
+.hero-pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+@media (max-width:960px){.page-hero.has-pic>.wrap{display:block}.hero-pic{margin-top:1.1rem}.hero-pic img{aspect-ratio:auto;height:8.5rem}}
 /* a picture across the top of a card, and a small one beside a group heading */
 .card-pic{margin:-1.25rem -1.4rem 1rem}
-.card-pic img{display:block;width:100%;height:9.5rem;object-fit:cover;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;background:var(--tint-2);border-bottom:3px solid var(--acc2,var(--pri))}
-.card-pic img[src*="vocational"]{object-position:50% 18%}
-.cgroup-h img{width:3.6rem;height:2.5rem;object-fit:cover;border-radius:6px;margin-right:.3rem;background:var(--tint-2)}
+.card-pic img{display:block;width:100%;height:10.5rem;object-fit:contain;padding:.5rem 0;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;background:#fff;border-bottom:3px solid var(--acc2,var(--pri))}
+.cgroup-h img{width:3.6rem;height:2.7rem;object-fit:contain;border-radius:6px;margin-right:.3rem;background:#fff;border:1px solid var(--line)}
 @media print{.hero-pic,.card-pic,.cgroup-h img{display:none}}
 /* 6 ── home ── */
 .hm-hero{padding:clamp(2rem,5vw,4.5rem) 0 clamp(2.5rem,5vw,4.5rem)}
@@ -662,7 +661,8 @@ ol.next.card{padding:1rem 1.4rem}
 }
 /* short pages: the footer still sits at the bottom of the window */
 @media screen{body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:1 0 auto}body>.site-header,body>.site-footer{flex:none}}
-@media print{.page-hero{background:#fff;border-bottom:0}.site-footer{display:none}}
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:40;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pri);background:#fff;color:var(--pri);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,32,46,.18);transition:background-color .16s var(--ease)}.totop[hidden]{display:none}.totop:hover{background:var(--pri-t)}
+@media print{.page-hero{background:#fff;border-bottom:0}.site-footer,.totop{display:none}}
 
 /* ---- certificate sheets (A4 = 210 x 297 mm) ---- */
 :root{--sc:1}
@@ -3570,6 +3570,16 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<div class="wrap foot-b"><div><span>' + t('ft_copy') + '</span><span>' + t('ft_updated').replace('{d}', App.fmtDate(window.SITE.updated)) + '</span></div>' +
       '<div><span>' + t('ft_std') + '</span><button type="button" class="linkbtn install-btn" data-act="install" hidden>' + t('install') + '</button></div></div>';
   };
+  /* “Back to top”: appears after two screens of scrolling, on long pages */
+  App.actions.top = function () { var m = document.getElementById('main'); window.scrollTo(0, 0); if (m) m.focus({ preventScroll: true }); };
+  (function () {
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'totop'; b.className = 'totop no-print'; b.hidden = true; b.setAttribute('data-act', 'top');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+    var label = function () { var x = App.lang === 'hi' ? 'ऊपर जाएँ' : 'Back to top'; b.setAttribute('aria-label', x); b.title = x; };
+    var tick = false, show = function () { tick = false; label(); b.hidden = window.scrollY < window.innerHeight * 2 || document.body.classList.contains('sheet-open'); };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(show); } }, { passive: true });
+    document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(b); });
+  })();
   App.actions.skip = function (el, e) {              // “Skip to main content”: the address stays on the same page (links starting with # would otherwise change the route)
     if (e) e.preventDefault();
     var m = document.getElementById('main'); if (!m) return;
@@ -4491,10 +4501,10 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     ask1: 'कक्षा 10', ask2: 'या 12?', ask_or: 'या', ask_p: 'दोनों में आप पहले अपने लिए खुले हर रास्ते को देखते हैं, फिर आकलन करते हैं।'
   });
   /* pictures for inner pages and cards. A slot only shows a picture when its file is listed here, so a missing
-     file never leaves a broken image. Key → file name in img/ (…-640.webp, …-1280.webp; “t” also has …-160.webp). */
-  var PICS = { tree: 'cycle', streams: 'fork', careers: 'nursing', colleges: 'iti', sch: 'classroom', cal: 'desk', about: 'road', plan: 'plan', wellbeing: 'friends', 'class': 'computers',
-    'st-science': 'science', 'st-commerce': 'commerce', 'st-arts': 'arts', 'st-vocational': 'vocational',
-    'cg-health': 'nursing', 'cg-eng': 'engineering', 'cg-sci': 'fieldscience', 'cg-biz': 'commerce', 'cg-soc': 'teaching', 'cg-cre': 'design', 'cg-uni': 'training', 'cg-skill': 'iti' };
+     file never leaves a broken image. Key → file name in img/ (…-400.webp and …-800.webp, flat 4:3 illustrations on white). */
+  var PICS = { tree: 'ill-tree', streams: 'ill-streams', careers: 'ill-careers', colleges: 'ill-school', sch: 'ill-scholarship', cal: 'ill-calendar', about: 'ill-about', plan: 'ill-plan', wellbeing: 'ill-wellbeing', 'class': 'ill-class', school: 'ill-counsel', help: 'ill-counsel',
+    'st-science': 'ill-science', 'st-commerce': 'ill-commerce', 'st-arts': 'ill-arts', 'st-vocational': 'ill-vocational',
+    'cg-health': 'ill-health', 'cg-eng': 'ill-engineering', 'cg-sci': 'ill-fieldscience', 'cg-biz': 'ill-commerce', 'cg-soc': 'ill-teaching', 'cg-cre': 'ill-design', 'cg-uni': 'ill-uniform', 'cg-skill': 'ill-skill' };
   App.picFor = function (key) { return PICS[key] || ''; };
   /* puts a picture into a rendered page header. Decorative, so the alt text is empty. On phones the picture is a
      short band, so the browser is told it is half the screen wide and fetches the small file. */
@@ -4503,10 +4513,10 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     if (!n || a < 0 || b < a) return html;
     a += 18;
     return html.slice(0, a).replace('class="page-hero', 'class="page-hero has-pic') + '<div class="hero-txt">' + html.slice(a, b) + '</div><figure class="hero-pic">' +
-      pic(n, '', '(max-width:960px) 50vw, 304px', true) + '</figure>' + html.slice(b);
+      pic(n, '', '(max-width:960px) 40vw, 304px', true) + '</figure>' + html.slice(b);
   };
   function pic(name, alt, sizes, eager) {
-    return '<img src="img/' + name + '-1280.webp" srcset="img/' + name + '-640.webp 640w, img/' + name + '-1280.webp 1280w" sizes="' + sizes + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
+    return '<img src="img/' + name + '-800.webp" srcset="img/' + name + '-400.webp 400w, img/' + name + '-800.webp 800w" width="800" height="600" sizes=""' + sizes + '" alt="' + esc(alt) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
   }
   /* returning visitors: carry on, or see their matches, instead of the class choice */
   function resume(done) {
@@ -4682,7 +4692,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     return '<p class="muted dir-count">' + list.length + ' ' + t('n_careers') + '</p>' + CGROUPS.map(function (g) {
       var mine = list.filter(function (c) { return (CGROUP_OF[c.id] || 'skill') === g[0]; });
       var gp = allG ? App.picFor('cg-' + g[0]) : '';
-      return mine.length ? '<section class="cgroup"><h2 class="cgroup-h">' + (gp ? '<img src="img/' + gp + '-160.webp" width="160" height="107" alt="" loading="lazy" decoding="async">' : '') + g[1] + ' ' + t('cg_' + g[0]) + ' <span class="cnt-badge">' + mine.length + '</span></h2><div class="grid g3">' + mine.map(card).join('') + '</div></section>' : '';
+      return mine.length ? '<section class="cgroup"><h2 class="cgroup-h">' + (gp ? '<img src="img/' + gp + '-400.webp" width="400" height="300" alt=""" loading="lazy" decoding="async">' : '') + g[1] + ' ' + t('cg_' + g[0]) + ' <span class="cnt-badge">' + mine.length + '</span></h2><div class="grid g3">' + mine.map(card).join('') + '</div></section>' : '';
     }).join('');
   }
   /* headings on the careers page — every career belongs to one group (unlisted ids fall into “skills”) */
@@ -4993,7 +5003,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       ['मैं शिक्षक हूँ। पूरी कक्षा के लिए इसे कैसे चलाऊँ?', '<a href="#/class">कक्षा सत्र</a> खोलें। अपने विद्यार्थी जोड़ें, हर एक को उसी कंप्यूटर या टैबलेट पर बारी-बारी से आकलन करने दें, और अंत में सभी रिपोर्ट कार्ड प्रिंट करें।'],
       ['यह किन फ़ोन व ब्राउज़र पर चलता है?', 'फ़ोन, टैबलेट व कंप्यूटर पर Chrome, Edge, Firefox और Safari के नए संस्करणों में। JavaScript चालू होना चाहिए।']
     ];
-    return hero(t('nav_help'), t('nav_help'), B('Short answers to the questions students, parents and teachers ask most.', 'विद्यार्थियों, अभिभावकों व शिक्षकों के सबसे आम प्रश्नों के छोटे उत्तर।')) +
+    return hero(t('nav_help'), t('nav_help'), B('Short answers to the questions students, parents and teachers ask most.', 'विद्यार्थियों, अभिभावकों व शिक्षकों के सबसे आम प्रश्नों के छोटे उत्तर।'), '', 'help') +
       '<div class="wrap section"><div class="prose">' + B(en, hi).map(function (q) { return '<details class="faq"><summary><span>' + q[0] + '</span>' + icon('chev') + '</summary><div><p>' + q[1] + '</p></div></details>'; }).join('') +
       '<p class="note">' + B('Did not find your answer? See <a href="#/contact">Contact and feedback</a>.', 'उत्तर नहीं मिला? <a href="#/contact">संपर्क व सुझाव</a> देखें।') + '</p></div></div>';
   };
@@ -5342,7 +5352,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
 
   V.school = function () {
     var steps = ['sc_s1', 'sc_s2', 'sc_s3', 'sc_s4'];
-    var html = '<section class="page-hero"><div class="wrap">' + crumb(t('sc_eyebrow')) + '<h1>' + t('sc_title') + '</h1><p class="lead">' + t('sc_lead') + '</p></div></section><div class="wrap section">' +
+    var html = App.withPic('<section class="page-hero"><div class="wrap">' + crumb(t('sc_eyebrow')) + '<h1>' + t('sc_title') + '</h1><p class="lead">' + t('sc_lead') + '</p></div></section>', 'school') + '<div class="wrap section">' +
       '<ol class="steps">' + steps.map(function (k, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + t(k) + '</b><p>' + t(k + 'd') + '</p></div></li>'; }).join('') + '</ol>' +
       '<div class="notice priv">' + t('sc_priv') + '</div>';
     if (!API.online) {

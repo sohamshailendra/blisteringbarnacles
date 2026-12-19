@@ -268,7 +268,10 @@ Two columns of rows, each with a month chip (navy tint) and the exam name; the c
 Fit bars and aptitude bars are navy on a band track; the interest radar is navy with the same scores as text beside it; tables scroll inside their own frame on phones.
 
 ### Pictures
-The home hero photograph and four flat illustrations come from the owner's preview; inner pages keep the earlier Figma-AI illustrations. Every picture has a `.json` sidecar with its origin. Decorative pictures have empty `alt`; the hero has a description.
+One illustration style everywhere: flat shapes in navy, teal and yellow on a pale-blue blob, white ground, 4:3. Four come from the owner's preview; eighteen were made with Figma AI as two sheets of nine and cut apart, so they share one hand. They sit whole (never cropped) in a white bordered slot: page headers, stream cards, career-group headings. The home hero is the one photograph. Every picture has a `.json` sidecar with its origin. Decorative pictures have empty `alt`; the hero has a description.
+
+### Back to top
+A 44px round white button with a navy arrow, bottom right, shown after two screens of scrolling; it returns to the top and moves focus to the page content.
 
 ### Policy and help pages
 Privacy policy, Terms and policies (terms of use, copyright, hyperlinking, content review, disclaimer), Accessibility statement, Help and FAQ, Contact and feedback, Sitemap, Search. One reading column (`.prose`), plain headings, a "last updated" line. Privacy and Terms carry a "working draft" notice until `SITE.policiesApproved` is true. Contact fields come from `window.SITE`; empty ones read "To be notified".
