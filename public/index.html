@@ -2684,7 +2684,7 @@ window.SCHOLARSHIPS = [
  { id:'inspire', from:12, tags:['merit','stem'], url:'https://online-inspire.gov.in', site:'online-inspire.gov.in',
    name:{en:'INSPIRE (SHE)', hi:'INSPIRE (SHE)'},
    who:{en:'Top Class 12 students pursuing B.Sc / BS (basic sciences) — up to ₹80,000 per year.', hi:'12वीं के शीर्ष विद्यार्थी जो B.Sc/BS (बेसिक साइंस) पढ़ें — ₹80,000/वर्ष तक।'} },
- { id:'pragati', from:12, tags:['girls','stem'], url:'https://scholarships.gov.in', site:'scholarships.gov.in',
+ { id:'pragati', from:12, only:'girls', tags:['girls','stem'], url:'https://scholarships.gov.in', site:'scholarships.gov.in',
    name:{en:'AICTE Pragati (for girls)', hi:'AICTE प्रगति (छात्राएँ)'},
    who:{en:'Girls in AICTE-approved technical degree / diploma programmes — ₹50,000 a year. Apply on the National Scholarship Portal.', hi:'AICTE-मान्य तकनीकी डिग्री/डिप्लोमा की छात्राओं हेतु — ₹50,000 प्रति वर्ष। आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर।'} },
  { id:'vidyalaxmi', from:12, tags:['loan','all'], url:'https://pmvidyalaxmi.co.in', site:'pmvidyalaxmi.co.in',
@@ -2700,7 +2700,7 @@ window.SCHOLARSHIPS = [
  { id:'yasasvi', from:9, tags:['bc','income'], url:'https://scholarships.gov.in', site:'scholarships.gov.in',
    name:{en:'PM YASASVI (OBC / EBC / DNT)', hi:'PM यशस्वी (OBC / EBC / DNT)'},
    who:{en:'Students of OBC, EBC and denotified tribes — school and post-school levels, via NSP.', hi:'OBC, EBC व विमुक्त जनजातियों के विद्यार्थी — स्कूल व स्कूल-पश्चात स्तर, NSP के माध्यम से।'} },
- { id:'saksham', from:12, tags:['disabled','stem'], url:'https://scholarships.gov.in', site:'scholarships.gov.in',
+ { id:'saksham', from:12, only:'dis', tags:['disabled','stem'], url:'https://scholarships.gov.in', site:'scholarships.gov.in',
    name:{en:'AICTE Saksham (differently-abled)', hi:'AICTE सक्षम (दिव्यांग)'},
    who:{en:'Differently-abled students in AICTE-approved technical programmes — ₹50,000 a year. Apply on the National Scholarship Portal.', hi:'AICTE-मान्य तकनीकी पाठ्यक्रमों में दिव्यांग विद्यार्थी — ₹50,000 प्रति वर्ष। आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर।'} }
 ];
@@ -4433,8 +4433,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var m = [], cls = +(A.profile.cls || 12), tg = s.tags;
     if (!A.profile.cls) return null;
     var cat = P('cat'), inc = +P('income');
-    /* a scheme only for girls or only for the differently-abled is not "for me" unless the student said so */
-    if ((tg.indexOf('girls') > -1 && P('gender') !== 'f') || (tg.indexOf('disabled') > -1 && P('dis') !== 'y')) return { reasons: [], score: 0, later: false };
+    /* a scheme ONLY for girls or ONLY for the differently-abled (s.only) is not "for me" unless the student said so; umbrella schemes that merely include such a part (tags) stay open to all */
+    if ((s.only === 'girls' && P('gender') !== 'f') || (s.only === 'dis' && P('dis') !== 'y')) return { reasons: [], score: 0, later: false };
     if (tg.indexOf('girls') > -1 && P('gender') === 'f') m.push('sm_girl');
     if (tg.indexOf('sc') > -1 && cat === 'sc') m.push('sm_sc');
     if (tg.indexOf('bc') > -1 && cat === 'bc') m.push('sm_bc');
