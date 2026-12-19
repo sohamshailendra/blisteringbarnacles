@@ -5141,12 +5141,12 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   var S_IDX = null;
   function sIndex() {
     if (S_IDX) return S_IDX;
-    var out = [], add = function (kind, en, hi, href, more) { out.push({ k: kind, en: en, hi: hi, h: href, s: (en + ' ' + hi + ' ' + (more || '')).toLowerCase() }); };
+    var out = [], add = function (kind, en, hi, href, more, tk) { out.push({ k: kind, en: en, hi: hi, h: href, tk: tk, s: sNorm(en + ' ' + hi + ' ' + (more || '')) }); };
     var ui = window.UI, both = function (key) { return [ui.en[key] || key, ui.hi[key] || ui.en[key] || key]; };
     App.NAVG.forEach(function (g) { g[1].forEach(function (n) { var b = both(n[1]); add('page', b[0], b[1], '#/' + n[0]); }); });
     App.POLICY.forEach(function (n) { if (n[0] !== 'search') { var b = both(n[1]); add('page', b[0], b[1], '#/' + n[0]); } });
     CAREERS.forEach(function (c) { add('career', c.name.en, c.name.hi || c.name.en, '#/career/' + c.id, c.about ? c.about.en + ' ' + (c.about.hi || '') : ''); });
-    ['10', '12'].forEach(function (tk) { (function walk(list) { list.forEach(function (n) { if (typeof n === 'string') return; add('branch', n.name.en, n.name.hi || n.name.en, '#/branch/' + n.id + '/' + tk); walk(n.kids || []); }); })(TREE[tk].kids); });
+    ['10', '12'].forEach(function (tk) { (function walk(list) { list.forEach(function (n) { if (typeof n === 'string') return; add('branch', n.name.en, n.name.hi || n.name.en, '#/branch/' + n.id + '/' + tk, '', tk); walk(n.kids || []); }); })(TREE[tk].kids); });
     SCHOLARSHIPS.forEach(function (s) { add('sch', s.name.en, s.name.hi || s.name.en, '#/scholarships'); });
     CALENDAR.forEach(function (r) { add('exam', r.exam.en, r.exam.hi || r.exam.en, '#/calendar'); });
     LINKS.forEach(function (l) { add('link', l.name.en, l.name.hi || l.name.en, '#/links'); });
@@ -5154,21 +5154,66 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     S_IDX = out.filter(function (x) { var key = x.k + x.h + x.en; if (seen[key]) return false; seen[key] = 1; return true; });
     return S_IDX;
   }
+  /* lower case, and the nukta dropped, so फ़ौज and फौज are the same word */
+  function sNorm(x) { return String(x).toLowerCase().replace(/\u093c/g, ''); }
+  /* everyday, Roman-Hindi and Hindi words a student types, and the words the portal uses for them */
+  var S_SYN = [
+    ['fauj fauji फौज फौजी army sena सेना military soldier sainik सैनिक jawan जवान', 'army सेना agniveer अग्निवीर defence'],
+    ['master masterji मास्टर teacher टीचर adhyapak अध्यापक shikshak शिक्षक padhana पढाना', 'teach शिक्षक'],
+    ['daktar doctar dactor doctor डाक्टर डॉक्टर', 'doctor डॉक्टर mbbs'],
+    ['naukri नौकरी sarkari सरकारी govt government', 'govt government सरकारी नौकरी'],
+    ['computer kampyutar कंप्यूटर कम्प्यूटर coding कोडिंग software सॉफ्टवेयर', 'computer कंप्यूटर copa software'],
+    ['nurse nars नर्स', 'nurs नर्स'],
+    ['vakil वकील lawyer advocate judge जज', 'law llb विधि वकील'],
+    ['police pulis पुलिस daroga दरोगा sipahi सिपाही constable', 'police पुलिस'],
+    ['vajifa wazifa वजीफा chhatravritti scholarship', 'scholarship छात्रवृत्ति'],
+    ['kheti खेती kisan किसान krishi कृषि farming farmer', 'agri कृषि'],
+    ['bijli बिजली mistri मिस्त्री electrician fitter फिटर welder वेल्डर', 'iti electrician इलेक्ट्रीशियन'],
+    ['vyapar व्यापार dukan dukaan दुकान business बिजनेस karobar कारोबार', 'business entrepreneur कारोबार उद्यम'],
+    ['pilot पायलट plane jahaz जहाज hawai हवाई', 'pilot aviation पायलट विमान'],
+    ['cook khana खाना halwai हलवाई chef', 'chef culinary शेफ'],
+    ['parlour parlor पार्लर beautician makeup मेकअप', 'beauty ब्यूटी'],
+    ['singer gana गाना gayak गायक dancer', 'music dance संगीत नृत्य'],
+    ['khel खेल cricket क्रिकेट player khiladi खिलाडी gym जिम', 'sport खेल fitness'],
+    ['engineer injiniyar enginiyar इंजीनियर', 'engineer इंजीनियर'],
+    ['ias ips collector कलेक्टर afsar अफसर', 'civil serv upsc सिविल सेवा']
+  ].map(function (r) { return [sNorm(r[0]).split(' '), sNorm(r[1]).split(' ')]; });
+  var S_STOP = sNorm('के की का को में से और ke ki ka ko me mein se aur liye लिए kaise कैसे kya क्या bane बने बनें banna बनना how to become a the of in for').split(' ');
+  var S_C10 = sNorm('10 10th 10वीं 10वी दसवीं dasvi dasvin').split(' '), S_C12 = sNorm('12 12th 12वीं 12वी बारहवीं barvi barahvi').split(' '), S_AFTER = sNorm('baad बाद after pass पास class कक्षा').split(' ');
   function sResults() {
-    var q = (F.search.q || '').trim().toLowerCase();
+    var q = sNorm((F.search.q || '').trim());
     if (q.length < 2) return '<p class="hint">' + B('Type at least two letters, for example “nurse”, “ITI”, “scholarship” or “NEET”.', 'कम से कम दो अक्षर लिखें, जैसे “नर्स”, “ITI”, “छात्रवृत्ति” या “NEET”।') + '</p>';
     var words = q.split(/\s+/), kinds = { page: B('Page', 'पृष्ठ'), career: B('Career', 'करियर'), branch: B('Career Tree', 'करियर ट्री'), sch: t('nav_sch'), exam: t('nav_cal'), link: t('nav_links') };
-    /* "nurse" should find "Nursing": also try the word without a common English ending */
+    var after = { '10': B('After Class 10', '10वीं के बाद'), '12': B('After Class 12', '12वीं के बाद') };
+    /* "after Class 10 / 12" (in any spelling): the Career Tree for that class (and the stream guide after 10) come first */
+    var first = [], tk = words.some(function (w) { return S_C10.indexOf(w) > -1; }) ? '10' : words.some(function (w) { return S_C12.indexOf(w) > -1; }) ? '12' : '';
+    if (tk && words.every(function (w) { return S_C10.indexOf(w) > -1 || S_C12.indexOf(w) > -1 || S_AFTER.indexOf(w) > -1 || S_STOP.indexOf(w) > -1; })) {
+      first.push({ k: 'page', en: t('nav_tree') + ' — ' + after[tk], hi: t('nav_tree') + ' — ' + after[tk], h: '#/tree', act: 'tree_go', v: tk });
+      if (tk === '10') first.push({ k: 'page', en: t('nav_streams'), hi: t('nav_streams'), h: '#/streams' });
+      TREE[tk].kids.forEach(function (n) { if (typeof n !== 'string') first.push({ k: 'branch', en: n.name.en, hi: n.name.hi || n.name.en, h: '#/branch/' + n.id + '/' + tk, tk: tk }); });
+      words = [];
+    }
+    var cl = S_C10.concat(S_C12, S_AFTER), rest = words.filter(function (w) { return S_STOP.indexOf(w) < 0 && (!tk || cl.indexOf(w) < 0); });
+    if (rest.length) words = rest;   // "doctor kaise bane" → "doctor", "ITI after 10th" → "iti"
+    /* "nurse" should find "Nursing": also try the word without a common English ending; and every word also as its everyday synonyms */
     var stem = function (w) { return /^[a-z]{5,}$/.test(w) ? w.replace(/(ing|es|e|s)$/, '') : w; };
-    var hits = sIndex().filter(function (x) { return words.every(function (w) { return x.s.indexOf(w) > -1 || x.s.indexOf(stem(w)) > -1; }); });
-    /* best first: the exact word in the name, then a near word in the name, then the description */
-    var inName = function (x) { var n = (x.en + ' ' + x.hi).toLowerCase();
-      if (words.every(function (w) { return n.indexOf(w) > -1; })) return 0;
-      if (words.every(function (w) { return n.indexOf(w) > -1 || n.indexOf(stem(w)) > -1; })) return 1;
+    var alts = words.map(function (w) { var a = [w, stem(w)]; S_SYN.forEach(function (r) { if (r[0].indexOf(w) > -1) a = a.concat(r[1]); }); return a; });
+    /* a short English word must start a word ("iti" finds ITI, not "humanities"); longer words and Hindi match anywhere */
+    var RX = {}, hit = function (hay, x) {
+      if (x.length > 4 || !/^[a-z0-9]/.test(x)) return hay.indexOf(x) > -1;
+      return (RX[x] = RX[x] || new RegExp('(^|[^a-z0-9])' + x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))).test(hay);
+    };
+    var has = function (hay, a) { return a.some(function (x) { return hit(hay, x); }); };
+    var hits = !words.length ? [] : sIndex().filter(function (x) { return alts.every(function (a) { return has(x.s, a); }); });
+    /* best first: the exact word in the name, then a near word or synonym in the name, then the description */
+    var inName = function (x) { var n = sNorm(x.en + ' ' + x.hi);
+      if (words.every(function (w) { return hit(n, w); })) return 0;
+      if (alts.every(function (a) { return has(n, a); })) return 1;
       return 2; };
     hits = hits.map(function (x, i) { return [inName(x), i, x]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
+    hits = first.concat(hits.filter(function (x) { return !first.some(function (y) { return y.h === x.h; }); }));
     if (!hits.length) return '<p><b>' + B('Nothing found for', 'कुछ नहीं मिला:') + ' “' + esc(F.search.q.trim()) + '”.</b> ' + B('Try a shorter word, or open the <a href="#/sitemap">sitemap</a>.', 'छोटा शब्द लिखकर देखें, या <a href="#/sitemap">साइटमैप</a> खोलें।') + '</p>';
-    return '<p class="dir-count">' + B(hits.length + (hits.length === 1 ? ' result' : ' results'), hits.length + ' परिणाम') + '</p><ul class="s-res">' + hits.slice(0, 40).map(function (x) { return '<li><a href="' + x.h + '"><b>' + esc(App.lang === 'hi' ? x.hi : x.en) + '</b><small>' + kinds[x.k] + '</small></a></li>'; }).join('') + '</ul>';
+    return '<p class="dir-count">' + B(hits.length + (hits.length === 1 ? ' result' : ' results'), hits.length + ' परिणाम') + '</p><ul class="s-res">' + hits.slice(0, 40).map(function (x) { return '<li><a href="' + x.h + '"' + (x.act ? ' data-act="' + x.act + '" data-v="' + x.v + '"' : '') + '><b>' + esc(App.lang === 'hi' ? x.hi : x.en) + '</b><small>' + kinds[x.k] + (x.tk ? ' · ' + after[x.tk] : '') + '</small></a></li>'; }).join('') + '</ul>';
   }
   V.search = function () {
     return hero(t('nav_search'), B('Search the portal', 'पोर्टल में खोजें'), B('Find a career, a course, a scholarship, an exam or a page by its name.', 'करियर, कोर्स, छात्रवृत्ति, परीक्षा या पृष्ठ उसके नाम से खोजें।')) +
