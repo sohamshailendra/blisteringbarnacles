@@ -86,7 +86,7 @@ rounded:
 spacing:
   page: "min(1200px, 100% - 3rem)"
   gutter-phone: "16px"
-  strip: "40px"
+  strip: "44px"
   header: "72px"
   section: "clamp(2.75rem, 6vw, 4.5rem)"
   tap: "44px"
@@ -218,7 +218,7 @@ Inter carries English; Noto Sans Devanagari carries Hindi and is listed right af
 
 ## Layout
 
-Content sits in a 1200px column with 1.5rem side margins (16px on phones). The home page alternates white and band sections: hero with the roads card, class cards, four steps, explore cards and tools, upcoming exams, schools band. Inner pages start with a band header (breadcrumb, h1, one sentence, optional picture) and continue on white with cards.
+Content sits in a 1200px column with 1.5rem side margins (16px on phones). The home page alternates white and band sections: hero with the "Where are you right now?" roads card, four steps, explore cards and tools, upcoming exams, schools band. Inner pages start with a band header (breadcrumb, h1, one sentence, optional picture) and continue on white with cards.
 
 Breakpoints: top navigation links show from 1248px (below that the menu button carries navigation); grids drop to two columns at 960px and one at 640px; tested down to 320px with no sideways scrolling.
 
@@ -236,7 +236,7 @@ Flat. Cards are white with a 1px line; hover darkens the border. The only shadow
 12px for cards and pictures, 8px for buttons, inputs, tiles and month chips, full pills for filter chips and tags. Number markers are navy rounded squares.
 
 ### Named Rules
-- **44px targets.** Every button, chip, link row and form control is at least 44px tall on touch screens (the strip's text-size buttons are 32px and repeated in the menu at full size).
+- **44px targets.** Every button, chip, link row and form control is at least 44px tall on touch screens (the strip's text-size, listen and language buttons too).
 
 ## Components
 
@@ -244,7 +244,7 @@ Flat. Cards are white with a 1px line; hover darkens the border. The only shadow
 Primary: navy, white text, 8px, 44px (48px large). Secondary: white, navy text and 1.5px navy border. One primary action per view. Pressed: scale .97, off under reduced motion.
 
 ### Government strip and header
-Strip: "हरियाणा सरकार | Government of Haryana", a visible "Skip to main content", A− A A+, listen. Header: emblem and name (link to home), five main links with a navy underline on the current one, हिन्दी / English switch, search, menu. The menu is a full-width sheet with every page in groups, the policies group and the text-size tools; Escape closes it and returns focus to the button.
+Strip: "हरियाणा सरकार | Government of Haryana", a visible "Skip to main content", A− A A+, listen. Header: emblem and name (link to home), five main links with a navy underline on the current one, हिन्दी / English switch, search, menu. The menu is a full-width sheet with every page in groups, the policies group and the text-size tools; Escape closes it and returns focus to the button. On phones the strip keeps the identity and a short "सुनें" listen button (text size is in the menu), and the header shows one language button (the other language), search and menu.
 
 ### Footer
 Navy. Brand and one-line purpose; three link columns (Portal, For schools, Policies and access, including the language switch); useful government portals; disclaimer and picture note; © line, last-updated date and the "Designed to follow GIGW 3.0 and WCAG 2.1 (Level AA)" line.
@@ -272,11 +272,14 @@ One illustration style everywhere: flat shapes in navy, teal and yellow on a pal
 
 ### Phone layouts
 - Page headers: the picture sits small (5.25rem) beside the breadcrumb and page name, so content starts in the first screen.
+- Career page: quick facts ("एक नज़र में") open the page at every width; below 960px the student's fit follows them, then a row of jump links (overview, courses, roadmap, colleges, official sites), and "Add to my plan" / "Compare" sit in a bar fixed to the bottom of the screen.
+- Tables: the first cell is the row's name and carries no label; two-column tables show one line per row; tables over 8 rows show 6 and a "Show all N" button.
+- Career tree: a closed road is one tap target; its detail page is the first row inside the opened road.
 - Careers list: with no search or filter, each group folds to one row (tap to open; opened groups stay open). A student who has finished the assessment sees "Your top 3 matches" first. Search or any filter shows every group open.
 - Results page: one main button (Print / Save as PDF) full width, the other three side by side.
 
-### Home class cards
-"Where are you right now?" heading, then two whole-card links (I am in Class 10 / 12), each with its portrait illustration on the left, a one-line description and a text action that leads to that class's career tree. One column on phones with a smaller picture.
+### Home "Where are you right now?" card
+One block: the question, a Class 10 / Class 12 switch, that class's roads (each a link to its branch page) and a link to the career tree for that class. It sits beside the hero; for a returning student, whose results take the hero's side, it moves to the band below the hero. (The portrait class pictures `ill-class10/12` are no longer used on home.)
 
 ### Assessment start page
 Page header with picture and the one primary action. The nine steps are numbered (small navy-tint squares). "The research behind it" is folded (`details.faq`) so the page ends soon after the restore-code box.

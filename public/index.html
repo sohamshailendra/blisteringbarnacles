@@ -80,16 +80,17 @@ main:focus{outline:none}
 svg.i{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* 3 ── chrome: a government strip, one white header on every page, one full-screen menu, a navy footer ── */
 .gov-strip{background:var(--band);border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--ink)}
-.gov-in{display:flex;align-items:center;gap:.5rem 1rem;height:40px}
+.gov-in{display:flex;align-items:center;gap:.5rem 1rem;height:44px}
 .gov-id{font-weight:600;display:flex;gap:.5rem;align-items:center;min-width:0;white-space:nowrap}
 .gov-id i{font-style:normal;color:var(--soft)}
 .gov-skip{margin-left:auto;color:var(--ink);font-weight:500;white-space:nowrap}
 .gov-strip .side-tools{display:flex;gap:.15rem;align-items:center;padding:0;margin:0}
 .gov-strip .gov-skip+.side-tools{border-left:1px solid var(--line);padding-left:.6rem}
-.chip-btn{border:0;background:transparent;color:var(--ink);border-radius:var(--r-s);min-height:32px;min-width:32px;padding:.1rem .5rem;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;transition:background-color .16s var(--ease)}
+.chip-btn{border:0;background:transparent;color:var(--ink);border-radius:var(--r-s);min-height:44px;min-width:44px;padding:.1rem .5rem;cursor:pointer;font-weight:600;display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:.35rem;transition:background-color .16s var(--ease)}
 .chip-btn:hover{background:var(--tint-2)}
 .chip-btn.listen[aria-pressed="true"]{background:var(--pri);color:#fff}
-#hdr{position:sticky;top:-41px;z-index:40;background:#fff}   /* the 41px government strip scrolls away; the header bar stays */
+.listen .ls-s{display:none}
+#hdr{position:sticky;top:-45px;z-index:40;background:#fff}   /* the 45px government strip scrolls away; the header bar stays */
 .hbar{background:#fff;border-bottom:1px solid var(--line)}
 .hbar-in{display:flex;align-items:center;gap:1rem;min-height:72px}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--pri);min-width:0}
@@ -106,7 +107,7 @@ svg.i{width:1.1em;height:1.1em;flex:none;vertical-align:-.18em;fill:none;stroke:
 .topnav a.on::after{content:"";position:absolute;left:.55rem;right:.55rem;bottom:.1rem;height:3px;border-radius:2px;background:var(--pri)}
 .hbar .lang{margin-left:auto}.hbar .topnav+.lang{margin-left:.5rem}
 .lang{display:inline-flex;background:var(--band);border:1px solid var(--line);border-radius:var(--r-s);padding:3px;flex:none}
-.lang button{border:0;background:transparent;border-radius:6px;padding:.3rem .7rem;font-weight:600;font-size:.875rem;cursor:pointer;color:var(--ink);min-height:32px;transition:background-color .16s var(--ease),color .16s var(--ease)}
+.lang button{border:0;background:transparent;border-radius:6px;padding:.3rem .7rem;font-weight:600;font-size:.875rem;cursor:pointer;color:var(--ink);min-height:44px;min-width:44px;transition:background-color .16s var(--ease),color .16s var(--ease)}
 .lang button.on{background:var(--pri);color:#fff}
 .lang .lg-s{display:none}
 .icon-btn,.menu-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--r-s);min-height:44px;min-width:44px;padding:0 .8rem;font-weight:600;cursor:pointer;text-decoration:none;flex:none;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease)}
@@ -179,6 +180,8 @@ body:not(.is-app) .site-footer{margin-top:0}
 .mini{display:inline-block;background:var(--tint);color:var(--mut);border-radius:999px;padding:.05rem .6rem;font-size:.8125rem;font-weight:500}
 .mini.ok{background:var(--grn-t);color:#0a5a46}.mini svg.i{margin-right:.2em;width:.95em;height:.95em}.mini.new,.mini.lv{background:var(--pri-t);color:var(--pri)}
 .minis{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.6rem}
+.codes .mini{border-radius:var(--r-s);padding:.15rem .6rem}
+.ri-words{list-style:none;margin:0 0 .6rem;padding:0;display:grid;gap:.45rem}.ri-words li{display:flex;align-items:center;gap:.5rem;font-weight:500}
 .cdot{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:6px;color:#fff;font-size:.8125rem;font-weight:700;margin-right:.2rem}.codes{margin-top:.6rem}.codes.lg .cdot{width:2.4rem;height:2.4rem;font-size:1.1rem}
 .pills{display:flex;flex-wrap:wrap;gap:.4rem}
 .pill{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:.45rem .9rem;min-height:40px;text-decoration:none;color:var(--pri);font-weight:600;font-size:.9375rem;transition:background-color .14s var(--ease),border-color .14s var(--ease)}
@@ -234,7 +237,9 @@ html[lang=hi] .hm-hero h1{line-height:1.3;font-weight:700}
 .hm-roads h2{font-size:1.25rem;margin:0 0 .2rem}
 .hm-roads .hint{margin:0 0 1rem}
 .hm-tabs{display:flex;gap:.4rem;margin:0 0 1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
-.hm-tabs .chip{min-height:40px;font-weight:600}
+.hm-tabs .chip{min-height:44px;font-weight:600}
+.hm-roads h3{font-size:1.0625rem;margin:0 0 .2rem}.hm-tree{margin:1rem 0 0}.hm-tree .lnk{font-weight:600}
+.hm-band .hm-roads{background:#fff;max-width:44rem}.hm-hero+.hm-sec{border-top:1px solid var(--line)}
 .hm-roads ol{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .hm-roads li+li{border-top:1px solid var(--line)}
 .hm-roads li a{display:grid;grid-template-columns:1.5rem minmax(0,1fr) 1.25rem;gap:.9rem;align-items:center;padding:.7rem 1rem;color:var(--ink);text-decoration:none;transition:background-color .14s var(--ease)}
@@ -356,10 +361,10 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .c-blue{--acc2:var(--blue)}.c-orange{--acc2:var(--orange)}.c-teal{--acc2:var(--teal)}.c-green{--acc2:var(--ok)}.c-amber{--acc2:#8a5a00}.c-magenta{--acc2:var(--magenta)}
 .node-b{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:#fff;border:0;box-shadow:0 0 0 1px var(--line);border-radius:var(--r);padding:.75rem 1rem;cursor:pointer;transition:box-shadow .16s var(--ease)}
 .node-b::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--acc2)}
-.node-b:hover{box-shadow:0 0 0 1px var(--line-2)}.node.open>.node-b{box-shadow:0 0 0 1.5px var(--pri)}
+.node-b:hover{box-shadow:0 0 0 1px var(--line-2)}.node.open>.node-row>.node-b{box-shadow:0 0 0 1.5px var(--pri)}
 .nt{display:flex;flex-direction:column;flex:1;min-width:0}.nt b{font-size:1.0625rem;font-weight:600}.nt small{color:var(--mut);font-size:.875rem}
 .cnt{background:var(--tint);color:var(--ink);border-radius:999px;min-width:1.9rem;height:1.6rem;display:grid;place-items:center;font-size:.8125rem;font-weight:600;padding:0 .45rem;font-variant-numeric:tabular-nums}
-.chev{transition:transform .2s var(--ease);color:var(--mut)}.node.open>.node-b .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s var(--ease);color:var(--mut)}.node.open>.node-row .chev{transform:rotate(180deg)}
 .leaf{display:flex;align-items:center;gap:.7rem;background:#fff;border-radius:var(--r-s);padding:.55rem .9rem;text-decoration:none;color:var(--ink);box-shadow:0 0 0 1px var(--line);transition:box-shadow .16s var(--ease)}
 .leaf:hover{box-shadow:0 0 0 1px var(--line-2)}.lt{display:flex;flex-direction:column;line-height:1.3}.lt b{font-size:1rem;font-weight:600}.lt small{color:var(--mut);font-size:.875rem}
 .leaf-li::before{top:1.3rem!important}
@@ -413,9 +418,23 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .tbl td{padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tr.now{background:var(--acc-t)!important}.tbl-card{padding:0;overflow:hidden}
+.tbl-more{display:none}   /* phones: long tables show 6 rows and this button */
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .tl{background:#fff;border-radius:var(--r);padding:1rem 1.1rem;box-shadow:0 0 0 1px var(--line)}.tl span{display:block;font-weight:600;margin-bottom:.2rem}.tl p{font-size:.9375rem;color:var(--mut);margin:0}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1.25rem;align-items:start}.main-col{display:grid;gap:1rem;min-width:0}.side-col{display:grid;gap:1rem}.big{font-size:1.125rem}
+/* career page: quick facts first; below 960px the fit card follows them, jump links lead into the long page and the two actions stay at the bottom */
+.fit-m,.cjump,.abar{display:none}
+.detail [id^="c-"]{scroll-margin-top:5.5rem}.detail [id^="c-"] [tabindex="-1"]:focus{outline:none}   /* headings a jump link moved focus to */
+@media (max-width:960px){
+  .fit-m{display:block}.side-col .fit-d{display:none}
+  .cjump{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem;margin:-.15rem;scrollbar-width:none}.cjump::-webkit-scrollbar{display:none}
+  .cjump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--pri);font-weight:600;text-decoration:none;white-space:nowrap}
+  .cjump a:hover{border-color:var(--pri);background:var(--pri-t)}
+  .abar{display:block;position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .abar .wrap{display:flex;gap:.6rem}.abar .btn{flex:1 1 0;min-width:0;padding-left:.5rem;padding-right:.5rem;text-align:center;justify-content:center}
+  body:has(.abar) .totop{bottom:5.25rem}
+}
+@media (max-width:640px){.glance .facts{grid-template-columns:1fr 1fr;grid-auto-flow:row dense}.glance .facts>div{padding:.55rem .75rem}.glance .facts>div:nth-child(1),.glance .facts>div:nth-child(3){grid-column:1 / -1}}
 .road{list-style:none;padding:0;margin:0;position:relative}
 .road li{display:flex;gap:.9rem;align-items:center;padding:.5rem 0;position:relative;font-weight:500}
 .road li span{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--pri);color:#fff;flex:none;z-index:1;font-size:.875rem;font-weight:600}
@@ -431,8 +450,12 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .rules{margin-top:1.6rem}.rules ol{columns:2;column-gap:2rem;padding-left:1.2rem}.rules li{margin-bottom:.5rem;break-inside:avoid}
 /* 13 ── directory, branch pages, school corner ── */
 .node-row{display:flex;align-items:stretch;gap:.4rem}.node-row .node-b{flex:1;min-width:0}
-.node-more{display:flex;align-items:center;padding:0 1rem;background:var(--pill);border-radius:999px;font-weight:600;font-size:.875rem;white-space:nowrap;color:var(--ink);text-decoration:none;align-self:center;min-height:36px}
+.node-more{display:flex;align-items:center;padding:0 1rem;background:var(--pill);border-radius:999px;font-weight:600;font-size:.875rem;white-space:nowrap;color:var(--ink);text-decoration:none;align-self:center;min-height:44px}
 .node-more:hover{background:var(--pill-h);color:var(--ink)}
+/* phones: a closed node is one tap target; the road's detail page is the first row inside the opened node */
+.more-li{display:none}.node-full{display:flex;align-items:center;gap:.4rem;min-height:44px;padding:.5rem .9rem;background:var(--band);border:1px solid var(--line);border-radius:var(--r-s);color:var(--pri);font-weight:600;text-decoration:none}
+.node-full:hover{border-color:var(--pri);background:var(--pri-t)}
+@media (max-width:640px){.node-row>.node-more{display:none}.more-li{display:block}}
 .card-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:.6rem 0 .2rem}
 .branch-hero h1{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
 .branch-card{text-decoration:none;color:inherit;display:block;transition:box-shadow .16s var(--ease)}
@@ -549,6 +572,9 @@ html[lang=hi] .hm-sec h2{font-weight:700}
   .scale{gap:.3rem}.face{font-size:.8125rem;min-height:3.4rem;padding:.5rem .15rem}
   .qcard{padding:1.3rem 1rem}.frow>span{min-width:100%}.bar,.subrow{grid-template-columns:5.75rem 1fr auto}
   .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{padding:.6rem 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:.3rem 1rem}.tbl td::before{content:attr(data-l);display:block;font-size:.8125rem;font-weight:500;color:var(--mut)}
+  .tbl td:first-child::before{content:none}   /* the first cell names the row: no label needed */
+  .tbl.kv2 tr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem 1rem;padding:.6rem 1rem}.tbl.kv2 td{width:auto;padding:0}.tbl.kv2 td::before{content:none}.tbl.kv2 td+td{color:var(--mut);font-size:.9375rem}
+  .tbl.clip:not(.all) tr.x{display:none}.tbl-more{display:flex;min-height:44px;margin:.4rem 1rem 1rem}
   .tree{margin-left:.2rem;padding-left:1.5rem}.tree li::before,.kids li::before{left:-.95rem;width:.95rem}.node-b{padding:.65rem .75rem}
   .steps,.ledger{grid-template-columns:1fr}.ledger .step:nth-child(2){border-top:1px solid var(--line)}.node-row{flex-wrap:wrap}.node-more{flex:1 0 100%;justify-content:center}
   .ftoggle{display:inline-flex;justify-self:start}.frows{display:none}.frows.open{display:grid}
@@ -563,7 +589,6 @@ html[lang=hi] .hm-sec h2{font-weight:700}
   html{scroll-behavior:auto}
   *{transition-property:color,background-color,box-shadow,opacity!important}
   .btn:active,.chip:active,.face:active,.opt:active,.menu-btn:active{transform:none}
-  .chev{transform:none!important}
   .rv{transform:none}
   .meter i,.bar-t i,.navsheet.open{animation:none!important}
   .toast{animation:toastfade 4.5s linear forwards}
@@ -589,7 +614,7 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .car:hover,.rec:hover,.tile:hover,.linkcard:hover,.branch-card:hover,.leaf:hover,.node-b:hover,.hl:hover{box-shadow:0 4px 14px rgba(23,59,105,.08);border-color:var(--pri)}
 .hl{border:1px solid var(--line)}
 .car h3,.rec h4,.branch-card h3,.tile h3,.linkcard b,.lt b,.nt b{color:var(--pri)}
-.node.open>.node-b{box-shadow:none;border-color:var(--pri);background:var(--pri-t)}
+.node.open>.node-row>.node-b{box-shadow:none;border-color:var(--pri);background:var(--pri-t)}
 .notice{background:var(--tint);border:1px solid var(--line);border-radius:var(--r-s)}
 .notice.priv{background:var(--tint)}
 .notice.warn{background:var(--amb-t);border-color:var(--amb-l);color:var(--ink)}
@@ -674,7 +699,8 @@ ol.next.card{padding:1rem 1.4rem}
 @media (max-width:640px){
   .hbar-in{min-height:60px;gap:.5rem}.brand{gap:.5rem}.brand img{height:36px}.brand-t b{font-size:.9375rem}.brand-t small{font-size:.75rem}
   .lang button{padding:.25rem .55rem}.lang .lg-l{display:none}.lang .lg-s{display:inline}
-  .hbar .icon-btn{display:none}
+  .hbar .lang{padding:0;background:#fff}.hbar .lang button.on{display:none}   /* phones: the header shows one button, the language to switch to; the menu shows both */
+  .gov-strip .chip-btn[data-act=fs]{display:none}.gov-strip .listen .ls-l{display:none}.gov-strip .listen .ls-s{display:inline}   /* text size stays in the menu at full size */
   .navsheet-top{min-height:60px;padding:0 1rem}.navsheet .groups,.navsheet .side-tools{padding-left:1rem;padding-right:1rem}
   .hm-photo{margin-top:1.5rem}.hm-photo img{aspect-ratio:2/1}
   .hm-hero .cta-row .btn{flex:1 1 100%}
@@ -692,6 +718,8 @@ ol.next.card{padding:1rem 1.4rem}
   .foot{grid-template-columns:1fr;gap:1.6rem;padding:2.25rem 0 1.5rem}
   .foot-b{flex-direction:column;align-items:flex-start}
 }
+@media (max-width:400px){html[lang=en] .hbar .brand-t small,html[lang=en] .gov-id>span[lang=hi],html[lang=en] .gov-id i{display:none}html[lang=en] .gov-id .gx{display:inline}}   /* English: "Government of Haryana" moves up to the strip so the name fits beside the buttons */
+@media (max-width:359px){.hbar-in{gap:.4rem}.hbar .brand-t small{display:none}.hbar .brand-t .nw{white-space:normal}}   /* 320px: the name may wrap; the strip above already says Government of Haryana */
 /* short pages: the footer still sits at the bottom of the window */
 @media screen{body{display:flex;flex-direction:column;min-height:100vh}body>main{flex:1 0 auto}body>.site-header,body>.site-footer{flex:none}}
 .totop{position:fixed;right:1rem;bottom:1rem;z-index:40;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pri);background:#fff;color:var(--pri);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(22,32,46,.18);transition:background-color .16s var(--ease)}.totop[hidden]{display:none}.totop:hover{background:var(--pri-t)}
@@ -1233,7 +1261,7 @@ hi: {
     src_sch: 'Source: UDISE+ (Ministry of Education) published on the India Data Portal; secondary and senior-secondary schools of Haryana.', src_col: 'Source: AISHE list of colleges (Ministry of Education) plus the portal’s featured institutions.',
     asof: 'Data as of', verify_note: 'Details can change — please confirm with the school / institute and the official site:',
     /* tree + branches */
-    tr_details: 'Details', tr_careers: 'careers', explore_branch: 'Explore branches & careers', st_schools: 'Schools listed',
+    tr_details: 'Details', tr_full: 'Full details', tr_careers: 'careers', explore_branch: 'Explore branches & careers', st_schools: 'Schools listed',
     br_where: 'Where this career sits in the Career Tree', br_crumb: 'You are here', br_about: 'About this branch', br_study: 'What you study', br_elig: 'Who can enter', br_exams: 'Exams & admission', br_tip: 'Advice',
     br_inside: 'Branches inside', br_all: 'All careers in this branch', br_all_p: 'Every career that can be reached from this branch. Tap a card for the full roadmap.', br_read: 'Full details', br_compare: 'Compare the careers side by side', br_career: 'Career',
     br_here: 'This branch', br_n_sub: 'Sub-branches', br_n_car: 'Careers', br_back: 'Back to the Career Tree', br_sib: 'Other branches at this level',
@@ -1274,7 +1302,7 @@ hi: {
     map: 'नक़्शा', udise: 'UDISE कोड', classes: 'कक्षाएँ', sch_cat: 'स्कूल का प्रकार', est: 'स्थापना', teachers: 'शिक्षक', stud10: '10वीं के विद्यार्थी', stud12: '12वीं के विद्यार्थी', use_sch: 'स्कूल कॉर्नर में उपयोग करें',
     src_sch: 'स्रोत: UDISE+ (शिक्षा मंत्रालय), India Data Portal पर प्रकाशित; हरियाणा के माध्यमिक व वरिष्ठ माध्यमिक स्कूल।', src_col: 'स्रोत: कॉलेजों की AISHE सूची (शिक्षा मंत्रालय) तथा पोर्टल के चयनित संस्थान।',
     asof: 'डेटा की तिथि', verify_note: 'विवरण बदल सकते हैं — कृपया स्कूल / संस्थान व आधिकारिक साइट से पुष्टि करें:',
-    tr_details: 'विवरण', tr_careers: 'करियर', explore_branch: 'शाखाएँ व करियर देखें', st_schools: 'सूचीबद्ध स्कूल',
+    tr_details: 'विवरण', tr_full: 'पूरा विवरण', tr_careers: 'करियर', explore_branch: 'शाखाएँ व करियर देखें', st_schools: 'सूचीबद्ध स्कूल',
     br_where: 'यह करियर करियर-ट्री में कहाँ है', br_crumb: 'आप यहाँ हैं', br_about: 'इस शाखा के बारे में', br_study: 'क्या पढ़ेंगे', br_elig: 'कौन प्रवेश ले सकता है', br_exams: 'परीक्षा व प्रवेश', br_tip: 'सलाह',
     br_inside: 'इसके भीतर की शाखाएँ', br_all: 'इस शाखा के सभी करियर', br_all_p: 'इस शाखा से पहुँचे जा सकने वाले सभी करियर। पूरा रोडमैप देखने के लिए कार्ड पर टैप करें।', br_read: 'पूरा विवरण', br_compare: 'करियर की आमने-सामने तुलना', br_career: 'करियर',
     br_here: 'यह शाखा', br_n_sub: 'उप-शाखाएँ', br_n_car: 'करियर', br_back: 'करियर ट्री पर वापस', br_sib: 'इसी स्तर की अन्य शाखाएँ',
@@ -3502,7 +3530,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   Object.assign(window.UI.en, { cg_tap: 'tap a group to open it', cg_top: 'Your top 3 matches' });
   Object.assign(window.UI.hi, { cg_tap: 'खोलने के लिए किसी समूह पर टैप करें', cg_top: 'आपके शीर्ष 3 करियर' });
   Object.assign(window.UI.en, { g_start: 'Start here', g_explore: 'Explore', g_find: 'Find', g_more: 'Help and schools', menu: 'Menu', close: 'Close', gov: 'Government of Haryana' });
-  Object.assign(window.UI.hi, { g_start: 'यहाँ से शुरू करें', g_explore: 'खोजें', g_find: 'ढूँढें', g_more: 'सहायता व विद्यालय', menu: 'मेनू', close: 'बंद करें', gov: 'हरियाणा सरकार' });
+  Object.assign(window.UI.hi, { g_start: 'यहाँ से शुरू करें', g_explore: 'करियर जानें', g_find: 'ढूँढें', g_more: 'सहायता व विद्यालय', menu: 'मेनू', close: 'बंद करें', gov: 'हरियाणा सरकार' });
 
   function route() {
     var h = (location.hash || '#/').replace(/^#\/?/, '');
@@ -3590,7 +3618,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var tools = function (id) { return '<div class="side-tools" role="group" aria-label="' + t('tools_label') + '"><button class="chip-btn" data-act="fs" data-v="-1" aria-label="A−, ' + t('smaller') + '" title="' + t('smaller') + '">A−</button>' +
       '<button class="chip-btn" data-act="fs" data-v="0" aria-label="A, ' + t('normal') + '" title="' + t('normal') + '">A</button>' +
       '<button class="chip-btn" data-act="fs" data-v="1" aria-label="A+, ' + t('larger') + '" title="' + t('larger') + '">A+</button>' +
-      '<button' + (id ? ' id="' + id + '"' : '') + ' type="button" class="chip-btn listen" data-act="listen" aria-label="' + t('ls_btn') + '" lang="hi">' + icon('speaker') + '<span>' + t('ls_btn') + '</span></button></div>'; };
+      '<button' + (id ? ' id="' + id + '"' : '') + ' type="button" class="chip-btn listen" data-act="listen" aria-label="' + t('ls_btn') + '" lang="hi">' + icon('speaker') + '<span class="ls-l">' + t('ls_btn') + '</span><span class="ls-s">' + t('ls_s') + '</span></button></div>'; };
     var menuBtn = '<button class="menu-btn" data-act="menu" aria-expanded="false" aria-controls="navsheet" aria-label="' + t('menu') + '"><i aria-hidden="true"><b></b><b></b><b></b></i><span>' + t('menu') + '</span></button>';
     var home = active === 'home';
     document.body.classList.toggle('is-app', !home);
@@ -4547,6 +4575,16 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     }).join('') + '</div>';
   }
   function costTxt(n) { return ['', '₹ ' + t('c_low'), '₹₹ ' + t('c_mid'), '₹₹₹ ' + t('c_high')][n]; }
+  /* phone tables longer than 8 rows: rows after the 6th get class "x" and fold behind a "show all" button */
+  App.tblRow = function (i, n) { return n > 8 && i >= 6 ? ' class="x"' : ''; };
+  App.tblMore = function (n) { return n > 8 ? '<button type="button" class="btn btn-ghost sm tbl-more" data-act="tbl_more" data-n="' + n + '" aria-expanded="false">' + t('tbl_all').replace('{n}', n) + '</button>' : ''; };
+  AC.tbl_more = function (el) {
+    var tb = el.previousElementSibling, on = tb.classList.toggle('all');
+    el.setAttribute('aria-expanded', on); el.textContent = on ? t('tbl_less') : t('tbl_all').replace('{n}', el.getAttribute('data-n'));
+    if (!on) tb.scrollIntoView({ block: 'nearest' });
+  };
+  Object.assign(window.UI.en, { tbl_all: 'Show all {n}', tbl_less: 'Show fewer' });
+  Object.assign(window.UI.hi, { tbl_all: 'सभी {n} देखें', tbl_less: 'कम दिखाएँ' });
   function code(ri) { return ri.split('').map(function (x) { return '<b class="cdot" style="background:' + RIASEC[x].c + '" title="' + esc(L(RIASEC[x].name)) + '">' + x + '</b>'; }).join(''); }
   function leaves(n, set) { if (typeof n === 'string') set[n] = 1; else n.kids.forEach(function (k) { leaves(k, set); }); return set; }
   function leafCount(n) { return Object.keys(leaves(n, {})).length; }
@@ -4557,7 +4595,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     hm_sch_p: 'Plan a counselling period for a whole class on one computer or tablet. Each student takes the assessment in turn, results stay on that device, and you print every report card at the end.',
     hm_cls: 'Run a class session', hm_cls_p: 'Add students, run the assessment one by one, print all report cards.',
     st1: 'First, tell us about you.', st1d: 'Your class, your subjects and what your family can manage: 11 quick choices.',
-    st2: 'Then answer 54 questions.', st2d: 'Interests, aptitude and work style. About 15 minutes, and there are no wrong answers.',
+    st2: 'Then answer 54 questions.', st2d: 'Interests, aptitude and work style. About 12–15 minutes, and there are no wrong answers.',
     st3: 'We match you to careers.', st3d: 'Two honest lists: what suits you, and what suits you and your family’s situation.',
     st4: 'Print your report card.', st4d: 'A certificate and a one-page career profile to talk over at home and at school.',
     rows_t: 'Every road, in one place.', go_open: 'Open', also: 'Also here:',
@@ -4571,7 +4609,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     hm_sch_p: 'एक कंप्यूटर या टैबलेट पर पूरी कक्षा के लिए करियर परामर्श का पीरियड चलाएँ। हर विद्यार्थी बारी-बारी से आकलन करता है, परिणाम उसी उपकरण पर रहते हैं, और अंत में आप सभी रिपोर्ट कार्ड प्रिंट करते हैं।',
     hm_cls: 'कक्षा सत्र चलाएँ', hm_cls_p: 'विद्यार्थी जोड़ें, एक-एक करके आकलन कराएँ, सभी रिपोर्ट कार्ड प्रिंट करें।',
     st1: 'पहले, अपने बारे में बताइए।', st1d: 'आपकी कक्षा, विषय और परिवार क्या कर सकता है: 11 छोटे सवाल।',
-    st2: 'फिर 54 प्रश्नों के उत्तर दीजिए।', st2d: 'रुचि, अभिरुचि और काम करने का ढंग। लगभग 15 मिनट, कोई उत्तर गलत नहीं।',
+    st2: 'फिर 54 प्रश्नों के उत्तर दीजिए।', st2d: 'रुचि, अभिरुचि और काम करने का ढंग। लगभग 12–15 मिनट, कोई उत्तर गलत नहीं।',
     st3: 'हम आपको करियर से मिलाते हैं।', st3d: 'दो ईमानदार सूचियाँ: जो आपको जँचे, और जो आपको व आपके परिवार की स्थिति को जँचे।',
     st4: 'अपना रिपोर्ट कार्ड प्रिंट करें।', st4d: 'एक प्रमाण-पत्र और एक पेज की करियर प्रोफ़ाइल, घर व स्कूल में बात करने के लिए।',
     rows_t: 'हर रास्ता, एक जगह।', go_open: 'खोलें', also: 'यहाँ और भी:',
@@ -4659,9 +4697,12 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var rows = [['tree', 'nav_tree', 'hm_t2', 'tree', 'go_tree'], ['careers', 'nav_careers', 'hm_t4', 'careers', 'go_car'], ['colleges', 'hm_col_t', 'hm_t5', 'school', 'go_col'], ['scholarships', 'nav_sch', 'hm_t6', 'scholarship', 'go_sch']];
     var ill = function (n, sizes) { return '<img src="img/ill-' + n + '-800.webp" srcset="img/ill-' + n + '-400.webp 400w, img/ill-' + n + '-800.webp 800w" sizes="' + sizes + '" width="800" height="600" alt="" loading="lazy" decoding="async">'; };
     /* the roads card: a plain two-way switch (Class 10 / Class 12) rather than a carousel, so nothing moves by itself */
-    var roads = '<div class="hm-roads"><h2>' + t(tk === '12' ? 'chart_t12' : 'chart_t') + '</h2><p class="hint">' + t('chart_e' + tk) + '</p>' +
-      '<div class="hm-tabs" role="group" aria-label="' + esc(t('hm_where')) + '">' + ['10', '12'].map(function (v) { return '<button type="button" class="chip' + (tk === v ? ' on' : '') + '" aria-pressed="' + (tk === v) + '" data-act="hm_tab" data-v="' + v + '">' + t('hm_a' + v) + '</button>'; }).join('') + '</div>' +
-      '<ol>' + TREE[tk].kids.map(function (n) { return '<li><a href="#/branch/' + n.id + '/' + tk + '">' + icon(RICON[n.id] || 'book') + '<span><b>' + esc(L(n.name)) + '</b>' + (n.note ? '<small>' + esc(L(n.note)) + '</small>' : '') + '</span>' + icon('arrow') + '</a></li>'; }).join('') + '</ol></div>';
+    /* one block answers "where are you right now?": the Class 10 / 12 switch, that class's roads, and the full tree for that class */
+    var roads = '<div class="hm-roads"><h2 id="cls-h">' + t('hm_where') + '</h2>' +
+      '<div class="hm-tabs" role="group" aria-labelledby="cls-h">' + ['10', '12'].map(function (v) { return '<button type="button" class="chip' + (tk === v ? ' on' : '') + '" aria-pressed="' + (tk === v) + '" data-act="hm_tab" data-v="' + v + '">' + t('hm_c' + v) + '</button>'; }).join('') + '</div>' +
+      '<h3>' + t(tk === '12' ? 'chart_t12' : 'chart_t') + '</h3><p class="hint">' + t('chart_e' + tk) + '</p>' +
+      '<ol>' + TREE[tk].kids.map(function (n) { return '<li><a href="#/branch/' + n.id + '/' + tk + '">' + icon(RICON[n.id] || 'book') + '<span><b>' + esc(L(n.name)) + '</b>' + (n.note ? '<small>' + esc(L(n.note)) + '</small>' : '') + '</span>' + icon('arrow') + '</a></li>'; }).join('') + '</ol>' +
+      '<p class="hm-tree"><a class="lnk" href="#/tree" data-act="tree_go" data-v="' + tk + '">' + t('go_tree') + '\u00a0' + icon('arrow') + '</a></p></div>';
     return '<section class="hm-hero" aria-labelledby="hm-h"><div class="wrap hm-hero-in"><div class="hm-copy"><h1 id="hm-h"><span>' + esc(nm[0]) + (nm[1] ? ',' : '') + '</span> <span>' + esc(nm[1] || '') + '</span></h1>' +
       '<p class="lead">' + t('hm_sub') + '</p>' +
       (ask ? '' : '<div class="cta-row"><a class="btn btn-lg" href="#/assess">' + t('hm_cta1') + ' ' + icon('arrow') + '</a><a class="btn btn-ghost btn-lg" href="#/careers">' + t('hm_cta2') + '</a></div>') +
@@ -4669,8 +4710,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<figure class="hm-photo"><img src="img/hero-students.webp" width="509" height="339" alt="' + esc(t('hm_photo_alt')) + '" fetchpriority="high"></figure></div>' +
       '<div class="hm-side">' + ((ask || started) ? resume(ask) : roads) + '</div></div></section>' +
 
-      '<section class="hm-band" aria-labelledby="cls-h"><div class="wrap hm-sec"><h2 id="cls-h">' + t('hm_where') + '</h2><div class="hm-cls">' +
-      ['10', '12'].map(function (x) { return '<a href="#/tree" data-act="tree_go" data-v="' + x + '"><img src="img/ill-class' + x + '-300.webp" srcset="img/ill-class' + x + '-300.webp 300w, img/ill-class' + x + '-600.webp 600w" sizes="(max-width:640px) 96px, 150px" width="300" height="400" alt="" loading="lazy" decoding="async"><span class="hc-t"><b>' + t('hm_c' + x) + '</b><small>' + t('hm_c' + x + 'p') + '</small><span class="hc-go">' + t('hm_c' + x + 'd') + ' ' + icon('arrow') + '</span></span></a>'; }).join('') + '</div></div></section>' +
+      /* a returning student sees their results in the hero, so the class question and the roads move to the band below */
+      ((ask || started) ? '<section class="hm-band" aria-labelledby="cls-h"><div class="wrap hm-sec">' + roads + '</div></section>' : '') +
 
       '<section class="wrap hm-sec" aria-labelledby="how-h"><h2 id="how-h">' + t('how_t') + '</h2><p class="hm-sub">' + t('how_p') + '</p><ol class="hm-steps">' +
       [1, 2, 3, 4].map(function (i) { return '<li><span class="n" aria-hidden="true">0' + i + '</span><b>' + t('st' + i) + '</b><p>' + t('st' + i + 'd') + '</p></li>'; }).join('') + '</ol></section>' +
@@ -4689,7 +4730,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       '<figure>' + ill('school', '(max-width:960px) 90vw, 480px') + '</figure></div></section>';
   };
   App.after = App.after || {};
-  AC.hm_tab = function (el) { F.homeTab = el.getAttribute('data-v'); App.rerender(true); };
+  AC.hm_tab = function (el) { F.homeTab = F.tree = el.getAttribute('data-v'); App.rerender(true); };   // the career tree opens on the same class
   AC.tree_go = function (el) { F.tree = el.getAttribute('data-v'); };
   AC.car_tag = function () { F.careers = { lv: 'all', st: 'all', q: '', tag: 'emerging' }; };
 
@@ -4703,7 +4744,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     return '<li class="node d' + depth + ' ' + (cc || '') + (open ? ' open' : '') + '"><div class="node-row"><button class="node-b" data-act="tnode" data-id="' + key + '" aria-expanded="' + !!open + '">' +
       '<span class="ico">' + n.ico + '</span><span class="nt"><b>' + L(n.name) + '</b>' + (n.note ? '<small>' + L(n.note) + '</small>' : '') + '</span><span class="cnt" title="' + t('tr_careers') + '">' + leafCount(n) + '</span><span class="chev" aria-hidden="true">' + icon('chev') + '</span></button>' +
       '<a class="node-more" href="#/branch/' + n.id + '/' + tk + '" aria-label="' + t('tr_details') + ': ' + esc(L(n.name)) + '">' + t('tr_details') + ' ' + icon('arrow') + '</a></div>' +
-      (open ? '<ul class="kids">' + n.kids.map(function (k) { return treeNode(k, depth + 1, cc, tk); }).join('') + '</ul>' : '') + '</li>';
+      (open ? '<ul class="kids"><li class="more-li"><a class="node-full" href="#/branch/' + n.id + '/' + tk + '">' + t('tr_full') + ': ' + esc(L(n.name)) + ' ' + icon('arrow') + '</a></li>' + n.kids.map(function (k) { return treeNode(k, depth + 1, cc, tk); }).join('') + '</ul>' : '') + '</li>';
   }
   V.tree = function () {
     var T = TREE[F.tree];
@@ -4764,9 +4805,15 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       return true;
     });
     if (!list.length) return '<div class="card empty"><h3>' + t('none') + '</h3></div>';
+    var my2 = ''; try { if (App.A && App.A.step === 'done' && App.report) my2 = App.report().r.code.slice(0, 2); } catch (e) { my2 = ''; }
+    /* no unexplained Latin letters on cards: a card says in words when its leading interest type is one of the student's two strongest */
+    var riMatch = function (c) {
+      var m = my2.indexOf(c.ri[0]) > -1 ? c.ri.slice(0, 2).split('').filter(function (x) { return my2.indexOf(x) > -1; }) : [];
+      return m.length ? '<div class="codes"><span class="mini ok">' + icon('check') + t('ri_match') + ': ' + m.map(function (x) { return esc(L(RIASEC[x].name).split(' — ')[0]); }).join(' · ') + '</span></div>' : '';
+    };
     var card = function (c) {
       return '<a class="card car" href="#/career/' + c.id + '"><div class="car-h"><span class="ico-tile">' + c.ico + '</span><div><h3>' + L(c.name) + '</h3><small>' + L(c.dur) + '</small></div></div><p>' + firstSentence(c.about) + '</p>' +
-        '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div><div class="codes">' + code(c.ri) + '</div></a>';
+        '<div class="minis">' + c.lv.map(function (l) { return '<span class="mini lv">' + t('after') + ' ' + l + '</span>'; }).join('') + '<span class="mini">' + costTxt(c.cost) + '</span>' + (c.tag ? '<span class="mini new">' + t('new26') + '</span>' : '') + '</div>' + riMatch(c) + '</a>';
     };
     var allG = CGROUPS.every(function (g) { return App.picFor('cg-' + g[0]); });   // all eight groups, or none: a picture beside only some headings looks broken
     /* phones, with no search or filter: each group folds to one row, so the 50-odd careers do not make a 15,000px page.
@@ -4840,26 +4887,45 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var rel = CAREERS.filter(function (x) { return x.id !== c.id && x.ri[0] === c.ri[0]; }).slice(0, 4);
     var fit = App.fitFor ? App.fitFor(c) : null;
     var facts = [['', 'f_elig', L(c.elig)], ['', 'f_dur', L(c.dur)], ['', 'f_exam', L(c.exams)], ['', 'f_cost', costTxt(c.cost)], ['', 'f_earn', c.earn + ' ' + t('yrs')], ['', 'f_loc', c.reloc ? t('may_move') : t('local_ok')]];
+    /* the student's fit sits beside the page on wide screens; on phones (side column below everything) a copy sits under the quick facts */
+    var fitCard = function (cls) { return (fit ? '<div class="card ' + cls + '"><h3>' + t('your_fit') + '</h3>' + (fit.closed ? '<p class="big"><b>' + t('fit_closed_t') + '</b></p><p class="hint">' + t('fit_closed_p').replace('{need}', esc(c.st.map(function (k) { return t('st_' + k); }).join(' / '))).replace('{mine}', esc(t('st_' + App.A.profile.stream))) + '</p>' : '<p class="big"><b>' + t(fit.prac >= 70 ? 'fit_great' : fit.prac >= 52 ? 'fit_good' : 'fit_poss') + '</b> · ' + fit.prac + '%</p><p class="hint">' + t('fit_note') + '</p>') + '<div class="bar"><span class="bar-l">' + t('fit_int') + '</span><span class="bar-t"><i style="width:' + fit.i + '%"></i></span><b>' + fit.i + '%</b></div></div>' : '<div class="card ' + cls + '"><h3>' + t('your_fit') + '</h3><p>' + t('fit_none') + '</p><a class="btn sm" href="#/assess">' + t('hm_cta1') + '</a></div>'); };
+    /* phones: jump links to the long page's main parts */
+    var jumps = [['c-ov', 'cj_ov'], has(c.courses) && ['c-courses', 'cj_courses'], ['c-road', 'cj_road'], has(c.near) && ['c-near', 'cj_col'], ['c-off', 'cj_off']].filter(Boolean);
     return App.withPic('<section class="page-hero career-hero"><div class="wrap"><a class="back" href="#/careers">' + icon('back') + ' ' + t('nav_careers') + '</a><div class="ch"><span class="ico-tile xl">' + c.ico + '</span><div><h1>' + L(c.name) + '</h1><div class="minis light">' +
       c.lv.map(function (l) { return '<span class="mini">' + t('after') + ' ' + l + '</span>'; }).join('') + c.st.map(function (s) { return '<span class="mini">' + t('st_' + s) + '</span>'; }).join('') + (c.tag ? '<span class="mini">' + t('new26') + '</span>' : '') + '</div></div></div></div></section>', 'cg-' + (CGROUP_OF[c.id] || 'skill')) +
-      '<div class="wrap section detail"><div class="main-col"><div class="card"><h2>' + t('overview') + '</h2><p class="big">' + L(c.about) + '</p></div>' +
+      '<div class="wrap section detail"><div class="main-col">' +
+      '<div class="card glance"><h2>' + t('facts') + '</h2><div class="facts">' + facts.map(function (f) { return '<div><span class="fi">' + f[0] + '</span><small>' + t(f[1]) + '</small><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div></div>' + fitCard('fit-m') +
+      '<nav class="cjump no-print" aria-label="' + t('cj_label') + '">' + jumps.map(function (j) { return '<a href="#' + j[0] + '" data-act="cjump" data-v="' + j[0] + '">' + t(j[1]) + '</a>'; }).join('') + '</nav>' +
+      '<div class="card" id="c-ov"><h2>' + t('overview') + '</h2><p class="big">' + L(c.about) + '</p></div>' +
       (has(c.detail) ? '<div class="card"><h2>' + t('c_detail') + '</h2>' + L(c.detail).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' : '') +
-      (has(c.courses) ? '<div class="card tbl-card"><h2 class="tbl-h">' + t('c_courses') + '</h2><table class="tbl"><thead><tr><th>' + t('c_course') + '</th><th>' + t('c_note') + '</th></tr></thead><tbody>' +
-        L(c.courses).map(function (r) { return '<tr><td data-l="' + esc(t('c_course')) + '"><b>' + esc(r[0]) + '</b></td><td data-l="' + esc(t('c_note')) + '">' + esc(r[1] || '—') + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
-      '<div class="card"><h2>' + t('roadmap') + '</h2><ol class="road">' + L(c.path).map(function (s, i) { return '<li><span>' + (i + 1) + '</span>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
+      (has(c.courses) ? '<div class="card tbl-card" id="c-courses"><h2 class="tbl-h">' + t('c_courses') + '</h2><table class="tbl kv2' + (L(c.courses).length > 8 ? ' clip' : '') + '"><thead><tr><th>' + t('c_course') + '</th><th>' + t('c_note') + '</th></tr></thead><tbody>' +
+        L(c.courses).map(function (r, i, all) { return '<tr' + App.tblRow(i, all.length) + '><td data-l="' + esc(t('c_course')) + '"><b>' + esc(r[0]) + '</b></td><td data-l="' + esc(t('c_note')) + '">' + esc(r[1] || '—') + '</td></tr>'; }).join('') + '</tbody></table>' + App.tblMore(L(c.courses).length) + '</div>' : '') +
+      '<div class="card" id="c-road"><h2>' + t('roadmap') + '</h2><ol class="road">' + L(c.path).map(function (s, i) { return '<li><span>' + (i + 1) + '</span>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
       (has(c.work) || has(c.after) ? '<div class="grid g2">' + tickCard('', 'c_work', c.work) + tickCard('', 'c_after', c.after) + '</div>' : '') +
       (has(c.skills) ? '<div class="card"><h2>' + t('c_skills') + '</h2><div class="minis skills">' + L(c.skills).map(function (x) { return '<span class="mini">' + esc(x) + '</span>'; }).join('') + '</div></div>' : '') +
-      '<div class="card"><h2>' + t('facts') + '</h2><div class="facts">' + facts.map(function (f) { return '<div><span class="fi">' + f[0] + '</span><small>' + t(f[1]) + '</small><b>' + esc(f[2]) + '</b></div>'; }).join('') + '</div></div>' +
       '</div>' +
-      '<aside class="side-col">' + (fit ? '<div class="card"><h3>' + t('your_fit') + '</h3>' + (fit.closed ? '<p class="big"><b>' + t('fit_closed_t') + '</b></p><p class="hint">' + t('fit_closed_p').replace('{need}', esc(c.st.map(function (k) { return t('st_' + k); }).join(' / '))).replace('{mine}', esc(t('st_' + App.A.profile.stream))) + '</p>' : '<p class="big"><b>' + t(fit.prac >= 70 ? 'fit_great' : fit.prac >= 52 ? 'fit_good' : 'fit_poss') + '</b> · ' + fit.prac + '%</p><p class="hint">' + t('fit_note') + '</p>') + '<div class="bar"><span class="bar-l">' + t('fit_int') + '</span><span class="bar-t"><i style="width:' + fit.i + '%"></i></span><b>' + fit.i + '%</b></div></div>' : '<div class="card"><h3>' + t('your_fit') + '</h3><p>' + t('fit_none') + '</p><a class="btn sm" href="#/assess">' + t('hm_cta1') + '</a></div>') +
-      '<div class="card"><h3>' + t('holland') + '</h3><div class="codes lg">' + code(c.ri) + '</div><p class="hint">' + c.ri.split('').map(function (x) { return L(RIASEC[x].name).split(' — ')[0]; }).join(' · ') + '</p></div>' +
-      '<div class="card"><h3>' + t('official') + '</h3><ul class="linklist">' + c.links.map(function (l) { return '<li>' + ext(l[1], l[0]) + '</li>'; }).join('') + '</ul></div>' +
-      (has(c.near) ? '<div class="card"><h3>' + t('c_near') + '</h3><ul class="ticks">' + L(c.near).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<aside class="side-col">' + fitCard('fit-d') +
+      '<div class="card"><h3>' + t('holland') + '</h3><ul class="ri-words">' + c.ri.split('').map(function (x) { return '<li>' + code(x) + esc(L(RIASEC[x].name)) + '</li>'; }).join('') + '</ul><p class="hint">' + t('ri_expl') + '</p>' +
+        (App.A && App.A.step === 'done' && App.report ? (function () { try { var mc = App.report().r.code; return '<p class="hint">' + t('res_code') + ' ' + mc.split('').map(function (x) { return esc(L(RIASEC[x].name).split(' — ')[0]); }).join(' · ') + '</p>'; } catch (e) { return ''; } })() : '') + '</div>' +
+      '<div class="card" id="c-off"><h3>' + t('official') + '</h3><ul class="linklist">' + c.links.map(function (l) { return '<li>' + ext(l[1], l[0]) + '</li>'; }).join('') + '</ul></div>' +
+      (has(c.near) ? '<div class="card" id="c-near"><h3>' + t('c_near') + '</h3><ul class="ticks">' + L(c.near).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       (has(c.national) ? '<div class="card"><h3>' + t('c_nat') + '</h3><ul class="ticks">' + L(c.national).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       (has(c.tips) ? '<div class="card goldcard"><h3>' + t('c_tips') + '</h3><ul class="ticks">' + L(c.tips).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
       (App.branchesFor ? App.branchesFor(c.id) : '') + '<div class="card"><h3>' + t('explore') + '</h3><a class="btn btn-ghost block" href="#/colleges" data-act="col_for" data-v="' + collegeTypeFor(c.id) + '">' + t('nav_colleges') + '</a>' + (App.compareButton ? App.compareButton(c.id) : '') + '<a class="btn btn-ghost block" href="#/scholarships">' + t('nav_sch') + '</a><a class="btn btn-ghost block" href="#/calendar">' + t('nav_cal') + '</a></div></aside></div>' +
-      (rel.length ? '<div class="wrap section"><h3 class="sec-s">' + t('related') + '</h3><div class="pills">' + rel.map(function (r) { return '<a class="pill" href="#/career/' + r.id + '">' + L(r.name) + '</a>'; }).join('') + '</div></div>' : '');
+      (rel.length ? '<div class="wrap section"><h3 class="sec-s">' + t('related') + '</h3><div class="pills">' + rel.map(function (r) { return '<a class="pill" href="#/career/' + r.id + '">' + L(r.name) + '</a>'; }).join('') + '</div></div>' : '') +
+      /* phones: the two actions stay in reach at the bottom of the screen */
+      '<div class="abar no-print"><div class="wrap"><a class="btn" href="#/plan" data-act="cm_plan" data-v="' + c.id + '">' + t('cm_plan') + '</a><a class="btn btn-ghost" href="#/compare" data-act="cm_add" data-v="' + c.id + '">' + t('cm_add') + '</a></div></div>';
   };
+  AC.cjump = function (el, e) {                      // in-page jump: the address keeps the route
+    if (e) e.preventDefault();
+    var x = document.getElementById(el.getAttribute('data-v')); if (!x) return;
+    var h = x.querySelector('h2, h3') || x; h.setAttribute('tabindex', '-1');
+    x.scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true });
+  };
+  Object.assign(window.UI.en, { ri_match: 'Matches your interests', ri_expl: 'These letters show which kinds of interest this work suits best. The assessment gives you your own interest code.' });
+  Object.assign(window.UI.hi, { ri_match: 'आपकी रुचि से मेल', ri_expl: 'ये अक्षर बताते हैं कि यह काम किस तरह की रुचि वाले लोगों को सबसे ज़्यादा भाता है। आकलन से आपको अपना रुचि-कोड मिलता है।' });
+  Object.assign(window.UI.en, { cj_label: 'On this page', cj_ov: 'Overview', cj_courses: 'Courses', cj_road: 'Roadmap', cj_col: 'Colleges', cj_off: 'Official sites' });
+  Object.assign(window.UI.hi, { cj_label: 'इस पृष्ठ पर', cj_ov: 'परिचय', cj_courses: 'कोर्स', cj_road: 'रोडमैप', cj_col: 'कॉलेज', cj_off: 'आधिकारिक साइट' });
 
   /* COLLEGES & SCHOOLS directory → see directory.js */
 
@@ -5472,10 +5538,10 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     }).join('') + '</div>';
 
     if (careers.length > 1) {
-      html += '<div class="card tbl-card"><h3>' + t('br_compare') + '</h3><table class="tbl"><thead><tr><th>' + t('br_career') + '</th><th>' + t('f_dur') + '</th><th>' + t('f_elig') + '</th><th>' + t('f_exam') + '</th><th>' + t('f_cost') + '</th></tr></thead><tbody>' +
-        careers.map(function (c) {
-          return '<tr><td data-l="' + t('br_career') + '"><a href="#/career/' + c.id + '"><b>' + esc(L(c.name)) + '</b></a></td><td data-l="' + t('f_dur') + '">' + esc(L(c.dur)) + '</td><td data-l="' + t('f_elig') + '">' + esc(L(c.elig)) + '</td><td data-l="' + t('f_exam') + '">' + esc(L(c.exams)) + '</td><td data-l="' + t('f_cost') + '">' + costTxt(c.cost) + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
+      html += '<div class="card tbl-card"><h3>' + t('br_compare') + '</h3><table class="tbl' + (careers.length > 8 ? ' clip' : '') + '"><thead><tr><th>' + t('br_career') + '</th><th>' + t('f_dur') + '</th><th>' + t('f_elig') + '</th><th>' + t('f_exam') + '</th><th>' + t('f_cost') + '</th></tr></thead><tbody>' +
+        careers.map(function (c, i) {
+          return '<tr' + App.tblRow(i, careers.length) + '><td data-l="' + t('br_career') + '"><a href="#/career/' + c.id + '"><b>' + esc(L(c.name)) + '</b></a></td><td data-l="' + t('f_dur') + '">' + esc(L(c.dur)) + '</td><td data-l="' + t('f_elig') + '">' + esc(L(c.elig)) + '</td><td data-l="' + t('f_exam') + '">' + esc(L(c.exams)) + '</td><td data-l="' + t('f_cost') + '">' + costTxt(c.cost) + '</td></tr>';
+        }).join('') + '</tbody></table>' + App.tblMore(careers.length) + '</div>';
     }
     html += '</div><aside class="side-col">' +
       '<div class="card"><h3>' + t('br_here') + '</h3><div class="facts one"><div><small>' + t('br_n_sub') + '</small><b>' + subs.length + '</b></div><div><small>' + t('br_n_car') + '</small><b>' + careers.length + '</b></div></div>' +
@@ -5875,7 +5941,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     wb_s6: ['If you feel sad, hopeless or anxious most days for two weeks or more.', 'If you cannot sleep, eat or concentrate, or you stop enjoying things you used to like.', 'If you have thoughts of hurting yourself — talk to someone right away: a parent, a teacher, or call Tele-MANAS 14416.'],
     wb_note: 'This page gives general guidance and is not medical advice. If you are worried about yourself or someone else, talk to a trusted adult or call the helpline.',
     /* listen */
-    ls_btn: 'Listen in Hindi', ls_stop: 'Stop', ls_none: 'This browser has no Hindi voice. On Android: Settings → Google Text-to-speech → install Hindi. On Windows: Settings → Time & language → Speech → add Hindi.',
+    ls_btn: 'Listen in Hindi', ls_s: 'Listen', ls_stop: 'Stop', ls_none: 'This browser has no Hindi voice. On Android: Settings → Google Text-to-speech → install Hindi. On Windows: Settings → Time & language → Speech → add Hindi.',
     ls_no: 'Reading aloud is not supported in this browser.'
   });
   Object.assign(window.UI.hi, {
@@ -5920,7 +5986,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     wb_s5: ['पहले सुनें। बच्चे से पूछें कि उसे क्या पसंद है और किस बात की चिंता है।', 'दूसरे बच्चों से तुलना न करें।', 'आकलन-परिणाम व करियर योजना साथ बैठकर देखें।', 'केवल अंकों की नहीं, मेहनत की सराहना करें। बताएँ कि परिणाम जो भी हो, आप साथ हैं।'],
     wb_s6: ['अगर दो सप्ताह या अधिक समय तक ज़्यादातर दिन उदासी, निराशा या घबराहट रहे।', 'अगर नींद, भूख या ध्यान न लगे, या पहले पसंद की चीज़ों में मन न लगे।', 'अगर ख़ुद को नुक़सान पहुँचाने के विचार आएँ — तुरंत किसी से बात करें: माता-पिता, शिक्षक, या टेली-मानस 14416 पर कॉल करें।'],
     wb_note: 'यह पृष्ठ सामान्य मार्गदर्शन है, चिकित्सा सलाह नहीं। अगर आप अपने या किसी और के बारे में चिंतित हैं, तो किसी भरोसेमंद बड़े से बात करें या हेल्पलाइन पर कॉल करें।',
-    ls_btn: 'हिंदी में सुनें', ls_stop: 'रोकें', ls_none: 'इस ब्राउज़र में हिंदी आवाज़ नहीं है। Android पर: सेटिंग → Google Text-to-speech → हिंदी इंस्टॉल करें। Windows पर: सेटिंग → समय व भाषा → स्पीच → हिंदी जोड़ें।',
+    ls_btn: 'हिंदी में सुनें', ls_s: 'सुनें', ls_stop: 'रोकें', ls_none: 'इस ब्राउज़र में हिंदी आवाज़ नहीं है। Android पर: सेटिंग → Google Text-to-speech → हिंदी इंस्टॉल करें। Windows पर: सेटिंग → समय व भाषा → स्पीच → हिंदी जोड़ें।',
     ls_no: 'इस ब्राउज़र में पढ़कर सुनाने की सुविधा नहीं है।'
   });
   var tl = function (k) { var v = window.UI[App.lang][k]; return v != null ? v : window.UI.en[k]; };   // arrays too
@@ -6079,7 +6145,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   }
   function setBtn() {
     Array.prototype.forEach.call(document.querySelectorAll('.listen'), function (b) {
-      b.innerHTML = speaking ? icon('stop') + '<span>' + t('ls_stop') + '</span>' : icon('speaker') + '<span>' + t('ls_btn') + '</span>';
+      b.innerHTML = speaking ? icon('stop') + '<span>' + t('ls_stop') + '</span>' : icon('speaker') + '<span class="ls-l">' + t('ls_btn') + '</span><span class="ls-s">' + t('ls_s') + '</span>';
       b.setAttribute('aria-label', speaking ? t('ls_stop') : t('ls_btn'));
       b.setAttribute('aria-pressed', speaking);
     });
