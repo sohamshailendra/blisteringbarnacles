@@ -28,6 +28,24 @@ function form(over) {
   const page = await get('');
   assert.strictEqual(page.status, 200); assert.ok(/Mera Bhavishya/.test(page.body), 'index.html served');
 
+  // the page goes out compressed, with a validator; a repeat visit gets a 304
+  const raw = await fetch(base, { headers: { 'Accept-Encoding': 'identity' } });
+  const rawLen = +raw.headers.get('content-length'); await raw.arrayBuffer();
+  assert.ok(!raw.headers.get('content-encoding') && rawLen > 0, 'identity response is plain');
+  const zlib = require('zlib'), http = require('http');
+  const rawGet = (p, headers) => new Promise((ok, no) => http.get(base + p, { headers }, (r) => { const b = []; r.on('data', (d) => b.push(d)); r.on('end', () => ok({ status: r.statusCode, h: r.headers, body: Buffer.concat(b) })); }).on('error', no));
+  const br = await rawGet('', { 'Accept-Encoding': 'gzip, deflate, br' });
+  assert.strictEqual(br.h['content-encoding'], 'br'); assert.ok(/Accept-Encoding/i.test(br.h.vary));
+  assert.ok(br.body.length < rawLen / 2, 'brotli at least halves the page');
+  assert.ok(/Mera Bhavishya/.test(zlib.brotliDecompressSync(br.body).toString()), 'brotli body decodes to the page');
+  const gz = await rawGet('', { 'Accept-Encoding': 'gzip' });
+  assert.strictEqual(gz.h['content-encoding'], 'gzip'); assert.strictEqual(zlib.gunzipSync(gz.body).length, rawLen);
+  assert.ok(br.h.etag && br.h['last-modified'], 'page has ETag and Last-Modified');
+  const again = await rawGet('', { 'Accept-Encoding': 'br', 'If-None-Match': br.h.etag });
+  assert.strictEqual(again.status, 304); assert.strictEqual(again.body.length, 0);
+  assert.strictEqual((await rawGet('index.html', { 'If-Modified-Since': br.h['last-modified'] })).status, 304);
+  assert.strictEqual((await rawGet('icon-192.png', { 'Accept-Encoding': 'br' })).h['content-encoding'], undefined, 'pictures are not recompressed');
+
   const meta = await get('api/meta');
   assert.strictEqual(meta.status, 200); assert.ok(/json/.test(meta.type));
   assert.ok(meta.body.counts.colleges > 0 && meta.body.districts.includes('Karnal') && meta.body.maxPhotos === 5);
