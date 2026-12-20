@@ -7,7 +7,11 @@
        a career as "not open from your stream" instead of showing a fit percentage;
      - for Class 10, the stream advised first keeps open the best career shown that needs Classes 11–12;
      - liking an interest type more never lowers a career led by that type;
-     - a higher family income never lowers any career. */
+     - a higher family income never lowers any career;
+     - better marks in a subject never lower any career.
+   Then a fixed strong would-be doctor (PCB, high marks and aptitude, investigative + social) must get Medicine
+   first in each of several family situations, and the same student with weak marks must get a clearly lower Medicine
+   score, the "marks need strengthening" warning, and no promise of a government seat. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -88,7 +92,37 @@ const out = vm.runInContext('(' + function (N) {
         CAREERS.forEach(function (c) { if (!base[c.id] || c.ri[0] !== ty) return; [0, 1].forEach(function (j) { if (after[c.id][j] < base[c.id][j] - 1e-9) fail('liking ' + ty + ' more lowered a career led by ' + ty, s, c.id + ' ' + base[c.id][j] + ' → ' + after[c.id][j] + ' (statement ' + ii + ')'); }); }); }
       if (s.profile.income && s.profile.income !== '4') { var s3 = JSON.parse(JSON.stringify(s)); s3.profile.income = String(+s.profile.income + 1); var rich = scores(s3);
         Object.keys(base).forEach(function (id) { if (rich[id][0] < base[id][0] - 1e-9) fail('higher income lowered a career', s, id); }); }
+      var sk = SUBJECT_SETS[track][Math.floor(rnd() * 4)][0], mb = s.ans['sub:' + sk + ':m'];
+      if (mb < 3) { var s4 = JSON.parse(JSON.stringify(s)); s4.ans['sub:' + sk + ':m'] = mb + 1; var better = scores(s4);
+        Object.keys(base).forEach(function (id) { [0, 1].forEach(function (j) { if (better[id][j] < base[id][j] - 1e-9) fail('better marks lowered a career', s, id + ' (' + sk + ')'); }); }); }
     }
+  });
+
+  /* a strong would-be doctor; band 3 = above 80 %, band 0 = below 40 % */
+  var doctor = function (situation, band) {
+    var profile = { cls: '12', stream: 'pcb', gender: 'f', cat: 'gen', dis: 'n', fam: 'health', net: 'phone' }, ans = {}, seed = 3;
+    Object.keys(situation).forEach(function (k) { profile[k] = situation[k]; });
+    SUBJECT_SETS.pcb.forEach(function (x) { ans['sub:' + x[0] + ':m'] = band; ans['sub:' + x[0] + ':c'] = band === 3 ? 5 : 2; });
+    var like = { I: 5, S: 5, R: 2, A: 2, E: 2, C: 3 };
+    INT_ASK.forEach(function (i) { ans['int:' + i] = like[INTEREST_ITEMS[i][0]]; });
+    ans.valpick = ['help', 'status', 'inc']; ans['ori:risk'] = 0; ans['ori:stay'] = 0;
+    var per = { O: 4, C: 5, E: 3, A: 5, S: 4 };
+    PERSONALITY_ITEMS.forEach(function (it, i) { ans['per:' + i] = it.r ? 6 - per[it.k] : per[it.k]; });
+    WORK_CONTEXT_ITEMS.forEach(function (it) { ans['ctx:' + it.k] = it.k === 'blood' || it.k === 'shift' ? 0 : 1; });
+    APT_BANK.build(seed).forEach(function (it, i) { ans['apt:' + i] = band === 3 ? it.a : (it.a + 1) % 4; });
+    [0, 3].forEach(function (i) { ans['lrn:' + i] = 0; });
+    [0, 1, 2].forEach(function (i) { ans['rd:' + i] = READINESS_ITEMS[i].o.length - 1; });
+    return { profile: profile, ans: ans, seed: seed, track: 'pcb' };
+  };
+  [['1', 'long', 'state', 'no'], ['1', 'mid', 'state', 'maybe'], ['2', 'long', 'state', 'maybe'], ['2', 'long', 'no', 'maybe'], ['2', 'mid', 'yes', 'yes'], ['3', 'long', 'yes', 'yes'], ['4', 'long', 'yes', 'yes']].forEach(function (p) {
+    var sit = { income: p[0], earn: p[1], away: p[2], loan: p[3] }, s;
+    var med = function (R) { return R.sc.filter(function (x) { return x.c.id === 'medicine'; })[0]; };
+    s = doctor(sit, 3); load(s); var R = App.report(), strong = med(R); n++;
+    if (R.top[0].c.id !== 'medicine') fail('strong would-be doctor does not get Medicine first', s, ids(R.top));
+    if (R.top[0].prac > 98 + 1e-9) fail('the entry bonus lifted a score past 98', s, R.top[0].prac);
+    s = doctor(sit, 0); load(s); R = App.report(); var weak = med(R); n++;
+    if (weak.prac > strong.prac - 15) fail('weak marks barely lower Medicine', s, strong.prac + ' → ' + weak.prac);
+    if (weak.why.indexOf('marks') < 0 || weak.seat) fail('weak marks: Medicine lacks the marks warning or promises a government seat', s, weak.why.join(','));
   });
   return { n: n, fails: fails };
 } + ')(' + (+process.argv[2] || 400) + ')', ctx);

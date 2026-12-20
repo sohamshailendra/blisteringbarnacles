@@ -8,7 +8,7 @@
    The Google Fonts style sheet is shown from the saved copy and refreshed in the background.
    The /api/ backend is never cached. */
 'use strict';
-var VERSION = 'mbmn-v10';
+var VERSION = 'mbmn-v11';
 var PAGE = 'index.html';
 var WAIT = 3000;                                   // ms to wait for the network before showing the saved page
 var CORE = [PAGE, 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
