@@ -1,27 +1,38 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2026-12-19",
   "items": [
     {
-      "id": "clat-2027-exam",
-      "exam": { "en": "CLAT 2027 (law entrance)", "hi": "CLAT 2027 (विधि प्रवेश परीक्षा)" },
-      "text": { "en": "Exam on Sunday, 6 December 2026, from 2:00 pm to 4:00 pm.", "hi": "परीक्षा रविवार, 6 दिसंबर 2026 को दोपहर 2:00 से शाम 4:00 बजे तक।" },
+      "id": "hbse-practicals-2027",
+      "exam": { "en": "Haryana Board (BSEH) practical exams 2027", "hi": "हरियाणा बोर्ड (BSEH) प्रायोगिक परीक्षा 2027" },
+      "text": { "en": "Practical exams for regular Class 10 and 12 students run from 23 to 31 December 2026 (9:30 am to 2:30 pm) in their own schools, before the written exams.", "hi": "नियमित कक्षा 10 व 12 के विद्यार्थियों की प्रायोगिक परीक्षाएँ 23 से 31 दिसंबर 2026 (सुबह 9:30 से दोपहर 2:30) तक अपने ही विद्यालय में, लिखित परीक्षा से पहले होंगी।" },
       "kind": "exam",
-      "date": "2026-12-06",
-      "until": "2026-12-06",
-      "source": "Consortium of NLUs, press release dated 22 July 2026",
-      "url": "https://consortiumofnlus.ac.in/clat-2027/notifications/Press_Release_CLAT_2027.pdf",
-      "verified": "2026-12-01"
+      "date": "2026-12-23",
+      "until": "2026-12-31",
+      "source": "BSEH press note, Notification 322/2026 dated 11 December 2026",
+      "url": "https://bseh.org.in/uploads/files/d8e8ce8ce8d0051c1c6c59c17af3b11a.pdf",
+      "verified": "2026-12-19"
     },
     {
       "id": "nda-1-2027",
       "exam": { "en": "NDA & NA (I) 2027 and CDS (I) 2027", "hi": "NDA व NA (I) 2027 और CDS (I) 2027" },
-      "text": { "en": "UPSC notification due on 2 December 2026; applications open with it. Written exam on 11 April 2027.", "hi": "UPSC की अधिसूचना 2 दिसंबर 2026 को आनी है; उसी के साथ आवेदन शुरू होंगे। लिखित परीक्षा 11 अप्रैल 2027 को।" },
+      "text": { "en": "Apply online at upsconline.nic.in by 6:00 pm on 22 December 2026. Written exam on 11 April 2027.", "hi": "upsconline.nic.in पर 22 दिसंबर 2026 शाम 6:00 बजे तक ऑनलाइन आवेदन करें। लिखित परीक्षा 11 अप्रैल 2027 को।" },
       "kind": "apply",
-      "date": "2026-12-02",
+      "date": "2026-12-22",
       "until": "2027-04-11",
-      "source": "UPSC examination calendar",
-      "url": "https://www.upsc.gov.in/examination-calendar/",
-      "verified": "2026-12-01"
+      "source": "UPSC active examinations: Notice No. 03/2027 (NDA & NA I) and 04/2027 (CDS I)",
+      "url": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "clat-2027-counselling",
+      "exam": { "en": "CLAT 2027 (law entrance) — counselling", "hi": "CLAT 2027 (विधि प्रवेश परीक्षा) — काउंसलिंग" },
+      "text": { "en": "Results are out (18 December 2026). Register for NLU counselling and pay the fee on the CLAT portal by 10 pm on 28 December 2026.", "hi": "परिणाम घोषित (18 दिसंबर 2026)। NLU काउंसलिंग के लिए पंजीकरण करें और शुल्क CLAT पोर्टल पर 28 दिसंबर 2026 रात 10 बजे तक जमा करें।" },
+      "kind": "apply",
+      "date": "2026-12-28",
+      "until": "2026-12-28",
+      "source": "Consortium of NLUs notifications dated 18 December 2026 (results; admissions counselling)",
+      "url": "https://consortiumofnlus.ac.in/clat-2027/",
+      "verified": "2026-12-19"
     },
     {
       "id": "jee-main-2027-s1",
@@ -32,7 +43,73 @@
       "until": "2027-01-28",
       "source": "NTA public notice dated 24 October 2026",
       "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
-      "verified": "2026-12-01"
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "pm-usp-csss-2026-27",
+      "exam": { "en": "Central Sector Scholarship for college students (PM-USP CSSS) 2026-27", "hi": "कॉलेज विद्यार्थियों हेतु केंद्रीय क्षेत्र छात्रवृत्ति (PM-USP CSSS) 2026-27" },
+      "text": { "en": "For students in college after Class 12. Fresh and renewal applications close on 31 December 2026 on the National Scholarship Portal.", "hi": "12वीं के बाद कॉलेज में पढ़ रहे विद्यार्थियों के लिए। नए व नवीनीकरण आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर 31 दिसंबर 2026 को बंद होंगे।" },
+      "kind": "apply",
+      "date": "2026-12-31",
+      "until": "2026-12-31",
+      "source": "National Scholarship Portal home page, academic year 2026-27",
+      "url": "https://scholarships.gov.in/",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "hry-state-scholarships-2026-27",
+      "exam": { "en": "Haryana state scholarships 2026-27 (Har-Chhatravratti)", "hi": "हरियाणा राज्य छात्रवृत्तियाँ 2026-27 (हर-छात्रवृत्ति)" },
+      "text": { "en": "For college students: State Merit Scholarship for UG girls, Meritorious Incentives, Lower Income Group, SC stipend and free books. Apply on the Har-Chhatravratti portal by 31 December 2026. POSE science scholarship: by 12 January 2027.", "hi": "कॉलेज विद्यार्थियों हेतु: स्नातक छात्राओं की राज्य मेरिट छात्रवृत्ति, मेधावी प्रोत्साहन, निम्न आय वर्ग, SC वज़ीफ़ा व मुफ़्त पुस्तकें। हर-छात्रवृत्ति पोर्टल पर 31 दिसंबर 2026 तक आवेदन करें। POSE विज्ञान छात्रवृत्ति: 12 जनवरी 2027 तक।" },
+      "kind": "apply",
+      "date": "2026-12-31",
+      "until": "2026-12-31",
+      "source": "Har-Chhatravratti portal, Department of Higher Education Haryana: scheme list and closing dates",
+      "url": "https://harchhatravratti.highereduhry.ac.in/",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "cbse-practicals-2027",
+      "exam": { "en": "CBSE Class 10 and 12 practical exams 2027", "hi": "CBSE कक्षा 10 व 12 प्रायोगिक परीक्षा 2027" },
+      "text": { "en": "Practical exams, project work and internal assessment from 1 January to 13 February 2027 in your school. Winter-bound schools follow a separate schedule.", "hi": "प्रायोगिक परीक्षा, प्रोजेक्ट कार्य व आंतरिक मूल्यांकन 1 जनवरी से 13 फ़रवरी 2027 तक अपने विद्यालय में। शीतकालीन (विंटर-बाउंड) विद्यालयों का कार्यक्रम अलग है।" },
+      "kind": "exam",
+      "date": "2027-01-01",
+      "until": "2027-02-13",
+      "source": "CBSE circular dated 4 December 2026 (posted 7 December 2026)",
+      "url": "https://www.cbse.gov.in/cbsenew/documents/Guidelines_SOP_Conduct_Practical_Examinations_07122026.pdf",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "ca-foundation-jan-2027",
+      "exam": { "en": "CA Foundation — January 2027", "hi": "CA फ़ाउंडेशन — जनवरी 2027" },
+      "text": { "en": "Exam on 3, 5, 7 and 9 January 2027, from 2 pm. Applications have closed.", "hi": "परीक्षा 3, 5, 7 और 9 जनवरी 2027 को, दोपहर 2 बजे से। आवेदन बंद हो चुके हैं।" },
+      "kind": "exam",
+      "date": "2027-01-03",
+      "until": "2027-01-09",
+      "source": "ICAI Examination Department announcement dated 23 September 2026",
+      "url": "https://www.icai.org/post/exam-jan-2027",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "hry-post-matric-2026-27",
+      "exam": { "en": "Haryana Post-Matric Scholarship 2026-27 (SC, OBC, EBC, DNT)", "hi": "हरियाणा पोस्ट-मैट्रिक छात्रवृत्ति 2026-27 (SC, OBC, EBC, DNT)" },
+      "text": { "en": "Fresh and renewal applications are on the National Scholarship Portal, not on Saral. Last date: 31 January 2027.", "hi": "नए व नवीनीकरण आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर होंगे, सरल पोर्टल पर नहीं। अंतिम तिथि: 31 जनवरी 2027।" },
+      "kind": "apply",
+      "date": "2027-01-31",
+      "until": "2027-01-31",
+      "source": "Haryana Government press release dated 1 October 2026 (SEWA Department); Har-Chhatravratti notice dated 8 October 2026",
+      "url": "https://prms.prharyana.gov.in/press-release/8033",
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "hssc-cet-group-d-05-2026",
+      "exam": { "en": "Haryana CET — Group D (Advt. 05/2026)", "hi": "हरियाणा CET — ग्रुप D (विज्ञापन 05/2026)" },
+      "text": { "en": "Applications closed on 5 July 2026. Written exam (Phase 1) is planned for 5, 6 and 7 February 2027. HSSC calls this date tentative, so check before you travel.", "hi": "आवेदन 5 जुलाई 2026 को बंद हो गए। लिखित परीक्षा (चरण 1) 5, 6 और 7 फ़रवरी 2027 को प्रस्तावित है। HSSC ने यह तिथि अस्थायी बताई है, इसलिए जाने से पहले जाँच लें।" },
+      "kind": "exam",
+      "date": "2027-02-05",
+      "until": "2027-02-07",
+      "source": "HSSC announcement dated 1 December 2026 (tentative exam schedule)",
+      "url": "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
+      "verified": "2026-12-19"
     },
     {
       "id": "cbse-board-2027",
@@ -43,7 +120,18 @@
       "until": "2027-02-16",
       "source": "CBSE date sheet dated 6 November 2026",
       "url": "https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf",
-      "verified": "2026-12-01"
+      "verified": "2026-12-19"
+    },
+    {
+      "id": "hbse-board-2027",
+      "exam": { "en": "Haryana Board (BSEH) Class 10 and 12 exams 2027", "hi": "हरियाणा बोर्ड (BSEH) कक्षा 10 व 12 परीक्षा 2027" },
+      "text": { "en": "Class 12 exams from 3 March to 8 April 2027. Class 10 exams from 4 March to 26 March 2027. The date sheet for each subject will come later.", "hi": "कक्षा 12 की परीक्षाएँ 3 मार्च से 8 अप्रैल 2027 तक। कक्षा 10 की परीक्षाएँ 4 मार्च से 26 मार्च 2027 तक। विषय-वार तिथि-पत्र बाद में जारी होगा।" },
+      "kind": "exam",
+      "date": "2027-03-03",
+      "until": "2027-04-08",
+      "source": "BSEH public notice, Notification 26/2026 dated 25 November 2026",
+      "url": "https://bseh.org.in/uploads/files/fa4b2a50d5d309141dc1d55c0c0dfc9c.pdf",
+      "verified": "2026-12-19"
     },
     {
       "id": "jee-advanced-2027",
@@ -54,29 +142,18 @@
       "until": "2027-05-23",
       "source": "JEE (Advanced) 2027 website, posted 13 November 2026",
       "url": "https://jeeadv.ac.in/",
-      "verified": "2026-12-01"
-    },
-    {
-      "id": "hssc-cet-group-d-05-2026",
-      "exam": { "en": "Haryana CET — Group D (Advt. 05/2026)", "hi": "हरियाणा CET — ग्रुप D (विज्ञापन 05/2026)" },
-      "text": { "en": "HSSC is taking applications. Check the last date on the official site before applying.", "hi": "HSSC आवेदन ले रहा है। आवेदन से पहले अंतिम तिथि आधिकारिक साइट पर देख लें।" },
-      "kind": "apply",
-      "date": null,
-      "until": "2026-12-31",
-      "source": "HSSC website",
-      "url": "https://hssc.gov.in/",
-      "verified": "2026-12-01"
+      "verified": "2026-12-19"
     },
     {
       "id": "neet-ug-2027-awaited",
       "exam": { "en": "NEET (UG) 2027 and CUET (UG) 2027", "hi": "NEET (UG) 2027 और CUET (UG) 2027" },
-      "text": { "en": "Not announced yet. The official sites show no 2027 notice, so dates on other websites are guesses.", "hi": "अभी घोषणा नहीं हुई है। आधिकारिक साइटों पर 2027 की कोई सूचना नहीं है, इसलिए दूसरी वेबसाइटों पर दी गई तिथियाँ केवल अनुमान हैं।" },
+      "text": { "en": "Not announced yet. The official sites show no 2027 notice, so dates on other websites are guesses. The NEET exam mode (pen-paper or computer-based) is also not decided yet.", "hi": "अभी घोषणा नहीं हुई है। आधिकारिक साइटों पर 2027 की कोई सूचना नहीं है, इसलिए दूसरी वेबसाइटों पर दी गई तिथियाँ केवल अनुमान हैं। NEET की परीक्षा-पद्धति (पेन-पेपर या कंप्यूटर-आधारित) भी अभी तय नहीं है।" },
       "kind": "awaited",
       "date": null,
       "until": "2027-01-15",
       "source": "NTA NEET and CUET websites",
       "url": "https://neet.nta.nic.in/",
-      "verified": "2026-12-01"
+      "verified": "2026-12-19"
     }
   ]
 }

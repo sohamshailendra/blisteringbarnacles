@@ -10,6 +10,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
+const { promisify } = require('util');
 
 const ROOT = path.join(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -41,8 +43,9 @@ function load() {
   const collegeItems = colleges.items || [];
   schoolItems.forEach((s) => { s._q = norm([s.name, s.udise, s.village, s.block, s.district, s.pincode].join(' ')); });
   collegeItems.forEach((c) => { c._q = norm([c.name_en, c.name_hi, c.city_en, c.city_hi, c.district, c.state, c.university, c.exam, c.aishe_code].join(' ')); });
-  // featured institutions first, then alphabetical
-  collegeItems.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(a.name_en).localeCompare(String(b.name_en)));
+  // Haryana first (this is a Haryana portal), then featured institutions, then alphabetical
+  const hry = (c) => (c.state === 'Haryana' ? 1 : 0);
+  collegeItems.sort((a, b) => hry(b) - hry(a) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(a.name_en).localeCompare(String(b.name_en)));
   DB = {
     schools: schoolItems,
     byUdise: new Map(schoolItems.map((s) => [String(s.udise), s])),
@@ -96,6 +99,32 @@ const json = (res, code, obj, extra) => send(res, code, JSON.stringify(obj), nul
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp',
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json' };
+/* Text files (the 1.3 MB page above all) go out compressed: brotli or gzip from Node's own zlib, made once per file
+   version and kept in memory. Every file carries an ETag and Last-Modified, so a repeat visit gets a tiny 304. */
+const COMPRESS = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '.txt']);
+const packed = new Map();                                 // file → { key, ready: Promise<{ br, gz }> }
+const brotli = promisify(zlib.brotliCompress), gzip = promisify(zlib.gzip);
+function pack(file, st) {                                 // compressed off the main thread, once per file version
+  const key = st.size + '-' + st.mtimeMs;
+  const hit = packed.get(file);
+  if (hit && hit.key === key) return hit.ready;
+  const ready = fs.promises.readFile(file).then((buf) => Promise.all([
+    brotli(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: buf.length } }),
+    gzip(buf, { level: 9 }),
+  ])).then(([br, gz]) => ({ br, gz }));
+  packed.set(file, { key, ready });
+  ready.catch(() => packed.delete(file));
+  return ready;
+}
+function pickEncoding(header) {                           // 'br' or 'gzip' if the browser accepts it (q=0 means no)
+  const ok = {};
+  String(header || '').toLowerCase().split(',').forEach((part) => {
+    const [name, ...params] = part.trim().split(';');
+    const q = params.map((s) => s.trim()).find((s) => s.startsWith('q='));
+    ok[name.trim()] = !q || +q.slice(2) > 0;
+  });
+  return ok.br ? 'br' : ok.gzip ? 'gzip' : '';
+}
 function serveStatic(req, res, pathname) {
   let rel;
   try { rel = decodeURIComponent(pathname); } catch (e) { return send(res, 400, 'Bad request', 'text/plain'); }
@@ -105,10 +134,25 @@ function serveStatic(req, res, pathname) {
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found', 'text/plain; charset=utf-8');
     const ext = path.extname(file).toLowerCase();
-    res.writeHead(200, Object.assign({ 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': st.size,
-      'Cache-Control': ext === '.html' || /sw\.js$/.test(file) ? 'no-cache' : 'public, max-age=86400' }, SEC_HEADERS));
-    if (req.method === 'HEAD') return res.end();
-    fs.createReadStream(file).pipe(res);
+    const zip = COMPRESS.has(ext);
+    const etag = 'W/"' + st.size.toString(16) + '-' + Math.floor(st.mtimeMs).toString(16) + '"';
+    const head = Object.assign({ 'Content-Type': MIME[ext] || 'application/octet-stream', ETag: etag, 'Last-Modified': st.mtime.toUTCString(),
+      'Cache-Control': ext === '.html' || /sw\.js$/.test(file) ? 'no-cache' : 'public, max-age=86400' }, zip ? { Vary: 'Accept-Encoding' } : {}, SEC_HEADERS);
+    const inm = req.headers['if-none-match'], ims = Date.parse(req.headers['if-modified-since'] || '');
+    const fresh = inm ? inm.split(',').some((t) => t.trim().replace(/^W\//, '') === etag.slice(2) || t.trim() === '*')
+      : ims && Math.floor(st.mtimeMs / 1000) <= Math.floor(ims / 1000);
+    if (fresh) { res.writeHead(304, head); return res.end(); }
+    const enc = zip ? pickEncoding(req.headers['accept-encoding']) : '';
+    if (!enc) {
+      res.writeHead(200, Object.assign(head, { 'Content-Length': st.size }));
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(file).pipe(res);
+    }
+    pack(file, st).then((p) => {
+      const body = enc === 'br' ? p.br : p.gz;
+      res.writeHead(200, Object.assign(head, { 'Content-Encoding': enc, 'Content-Length': body.length }));
+      res.end(req.method === 'HEAD' ? undefined : body);
+    }, () => send(res, 500, 'Server error', 'text/plain'));
   });
 }
 
@@ -244,4 +288,5 @@ const server = http.createServer((req, res) => {
 });
 server.requestTimeout = 5 * 60e3;
 server.listen(PORT, HOST, () => console.log(`Portal online at http://localhost:${PORT}  (uploads → ${STORAGE})`));
+fs.stat(path.join(PUBLIC, 'index.html'), (e, st) => { if (!e) pack(path.join(PUBLIC, 'index.html'), st).catch(() => {}); });   // compress the page before the first visitor asks
 process.on('SIGHUP', load);                               // `kill -HUP <pid>` reloads the data files
