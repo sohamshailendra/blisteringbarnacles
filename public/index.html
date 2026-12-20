@@ -2819,6 +2819,14 @@ window.CAREER_RISK = {
  govjobs:'sec', 'banking-insurance':'sec', teaching:'sec', nda:'sec', police:'sec', 'civil-services':'sec', 'commerce-fin':'sec', 'ca-cs':'sec',
  entrepreneur:'risk', sports:'risk', 'music-performing':'risk', 'design-arts':'risk', avgc:'risk', media:'risk', 'fashion-textile':'risk', 'sales-marketing':'risk', 'beauty-wellness':'risk'
 };
+/* careers whose low-fee government seats go by entrance-exam rank: [the exam that decides them, 1 if Haryana's own
+   government colleges fill most of their seats by state-quota counselling (DMER for medicine, LUVAS for veterinary,
+   HSTES for engineering)]. For these, strong marks and aptitude matter twice: a good rank makes a government college
+   (and so a small fee) realistic, and the high entry bar means ability is a bigger part of the fit. */
+window.MERIT_ROUTES = {
+ medicine:['NEET-UG', 1], veterinary:['NEET-UG', 1], engineering:['JEE Main', 1], 'cs-ai':['JEE Main', 1], cyber:['JEE Main', 0],
+ space:['JEE Advanced', 0], architecture:['JEE Main / NATA', 0], law:['CLAT', 0], 'science-research':['IISER IAT', 0]
+};
 /* fields a family may hope for → the careers that belong to them (used only to show how that hope fits the student) */
 window.FAM_FIELDS = {
  health:{ n:{en:'Doctor / health',hi:'डॉक्टर / स्वास्थ्य'}, ids:['medicine','nursing','pharma','paramedical','veterinary','physio-allied','nutrition-food'] },
@@ -3477,6 +3485,10 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   var TOP = [['assess', 'nav_assess'], ['tree', 'nav_tree'], ['careers', 'nav_careers'], ['colleges', 'nav_colleges'], ['scholarships', 'nav_sch']];
   Object.assign(window.UI.en, { cg_tap: 'tap a group to open it', cg_top: 'Your top 3 matches' });
   Object.assign(window.UI.hi, { cg_tap: 'खोलने के लिए किसी समूह पर टैप करें', cg_top: 'आपके शीर्ष 3 करियर' });
+  Object.assign(window.UI.en, { why_seat: 'your marks and aptitude are strong — a good {e} rank can win a low-fee government seat',
+    rs_12: 'Entrance-exam careers (medicine, veterinary, engineering, law, research): low-fee government seats go by rank in NEET, JEE, CLAT or IAT. When your marks and aptitude are both strong, such a seat is realistic, so the course’s cost (and, for Haryana’s state-quota seats, studying within Haryana) counts less, and clearing a high entry bar adds a little to the fit. Weak marks get no such credit.' });
+  Object.assign(window.UI.hi, { why_seat: 'आपके अंक व अभिरुचि मज़बूत हैं — {e} में अच्छी रैंक से कम फ़ीस वाली सरकारी सीट मिल सकती है',
+    rs_12: 'प्रवेश-परीक्षा वाले करियर (चिकित्सा, पशु-चिकित्सा, इंजीनियरिंग, विधि, अनुसंधान): कम फ़ीस वाली सरकारी सीटें NEET, JEE, CLAT या IAT की रैंक से मिलती हैं। जब आपके अंक व अभिरुचि दोनों मज़बूत हों, तो ऐसी सीट संभव है — इसलिए कोर्स का ख़र्च (और हरियाणा की राज्य-कोटा सीटों के लिए हरियाणा में ही पढ़ना) कम भारी पड़ता है, और ऊँची प्रवेश-बाधा पार करने से मेल थोड़ा बढ़ता है। कमज़ोर अंकों पर यह लाभ नहीं मिलता।' });
   Object.assign(window.UI.en, { g_start: 'Start here', g_explore: 'Explore', g_find: 'Find', g_more: 'Help and schools', menu: 'Menu', close: 'Close', gov: 'Government of Haryana' });
   Object.assign(window.UI.hi, { g_start: 'यहाँ से शुरू करें', g_explore: 'खोजें', g_find: 'ढूँढें', g_more: 'सहायता व विद्यालय', menu: 'मेनू', close: 'बंद करें', gov: 'हरियाणा सरकार' });
 
@@ -3835,7 +3847,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         return '<div class="step"><span class="step-n">' + (i + 1) + '</span><div class="ico-tile">' + s[0] + '</div><h3>' + t(s[1]) + '</h3><p>' + t(s[2]) + '</p></div>';
       }).join('') + '</div>' + restoreCard() +
       '<div class="card research"><h3>' + t('rs_t') + '</h3><p>' + t('rs_p') + '</p><ul>' +
-      ['rs_1', 'rs_2', 'rs_3', 'rs_6', 'rs_4', 'rs_5', 'rs_7', 'rs_8', 'rs_9', 'rs_10', 'rs_11'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
+      ['rs_1', 'rs_2', 'rs_3', 'rs_6', 'rs_4', 'rs_5', 'rs_7', 'rs_8', 'rs_9', 'rs_10', 'rs_11', 'rs_12'].map(function (k) { return '<li>' + t(k) + '</li>'; }).join('') + '</ul>' +
       '<p class="note">' + t('rs_note') + '</p></div></div>';
   }
 
@@ -4163,27 +4175,41 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     ks.forEach(function (k) { var v = r.ctx ? r.ctx[k] : null; if (v == null) { s += 75; } else { s += [100, 65, 15][v]; if (v === 2) no.push(k); } n++; });
     return { v: n ? s / n : 100, no: no };
   }
-  function feasibility(c) {
-    var f = 100, why = [];
+  /* readiness for a merit-route career's entrance exam: the weaker of the marks behind it and the aptitude it needs.
+     0 when the career has no merit route or the student gave no marks — nothing is assumed. */
+  function merit(c, a, rd) { return MERIT_ROUTES[c.id] && rd.known ? Math.min(a, rd.v) : 0; }
+  /* m: merit. A strong student is likely to win a government seat, which takes up to 1.5 steps off the cost
+     (merit 60 → none, 90 or more → the full 1.5); 'seat' records that the rank, not the family's money, makes it affordable.
+     Where Haryana's own government colleges fill most seats by state quota, the same rank also takes away (in the
+     same proportion) the penalty for studying only within Haryana. */
+  function feasibility(c, m) {
+    var f = 100, why = [], seat = false;
     var a = { '1': 0, '2': 1, '3': 2, '4': 3 }[P('income')] + (P('loan') === 'yes' ? 1 : P('loan') === 'maybe' ? 0.5 : 0);
-    var pen = Math.max(0, (c.cost - 1 - a)) * 25; f -= pen; if (pen) why.push('cost');
+    var relief = Math.max(0, Math.min(1.5, ((m || 0) - 60) / 20));
+    var pen0 = Math.max(0, (c.cost - 1 - a)) * 25, pen = Math.max(0, (c.cost - 1 - a - relief)) * 25;
+    f -= pen; if (pen) why.push('cost'); if (pen < pen0) seat = true;
     var allowed = { soon: 2.5, mid: 4.5, long: 99 }[P('earn')];
     if (c.earn > allowed) { f -= Math.min(40, (c.earn - allowed) * 15); why.push('time'); }
-    if (c.reloc && P('away') === 'no') { f -= 30; why.push('away'); } else if (c.reloc && P('away') === 'state') f -= 10;
+    var inHR = MERIT_ROUTES[c.id] && MERIT_ROUTES[c.id][1] ? relief / 1.5 : 0;
+    if (c.reloc && P('away') === 'no') { f -= 30; why.push('away'); } else if (c.reloc && P('away') === 'state') { f -= 10 * (1 - inHR); if (inHR) seat = true; }
     if (P('net') === 'none' && c.tag && c.tag.indexOf('emerging') > -1) { f -= 10; why.push('net'); }
-    return { v: Math.max(0, f), why: why };
+    return { v: Math.max(0, f), why: why, seat: seat };
   }
+  function entry(core, bar) { return Math.max(core, Math.min(98, core + bar)); }
   function scoreAll(list, r) {
     return list.map(function (c) {
-      var i = interestFit(c, r), a = aptFit(c, r), rd = readiness(c, r), vf = valuesFit(c, r), fe = feasibility(c), p = persFit(c, r), cx = ctxFit(c, r);
+      var i = interestFit(c, r), a = aptFit(c, r), rd = readiness(c, r), m = merit(c, a, rd), vf = valuesFit(c, r), fe = feasibility(c, m), p = persFit(c, r), cx = ctxFit(c, r);
       var why = fe.why.slice(), weakK = rd.known && rd.v < 40; if (weakK) why.push('marks'); if (cx.no.length) why.push('ctx');
       var feas = 0.65 * fe.v + 0.35 * cx.v, ctxD = Math.pow(0.8, cx.no.length);   // each clear “no” to a condition the career involves also lowers the dream score
       var longRoad = c.earn >= 5 || c.id === 'ca-cs', st = r.ori ? r.ori.stay : null;   // long preparation × the student’s own staying power
       var stayD = longRoad && st != null ? [1, 0.96, 0.88][st] : 1; if (longRoad && st === 2) why.push('long');
+      /* a high entry bar the student clears: 0.2 points per point of merit above 65, at most 6 (merit 80 → 3, 95 or more → 6);
+         entry() adds it without lifting a score past 98, so no one is told a career is a "100%" fit because of it */
+      var bar = Math.min(6, 0.2 * Math.max(0, m - 65));
       /* weak marks in the subjects behind a career cap how "great" the fit can look, on top of the readiness term */
-      return { c: c, i: i, a: a, rd: rd.v, weak: rd.weak, v: vf.v, hits: vf.hits, f: feas, p: p, no: cx.no, why: why,
+      return { c: c, i: i, a: a, rd: rd.v, weak: rd.weak, v: vf.v, hits: vf.hits, f: feas, p: p, no: cx.no, why: why, seat: fe.seat,
         dream: (0.45 * i + 0.13 * a + 0.12 * rd.v + 0.12 * vf.v + 0.18 * p) * (weakK ? 0.9 : 1) * ctxD * stayD,
-        prac: (0.32 * i + 0.08 * a + 0.08 * rd.v + 0.08 * vf.v + 0.14 * p + 0.30 * feas) * (weakK ? 0.85 : 1) * stayD };
+        prac: entry((0.32 * i + 0.08 * a + 0.08 * rd.v + 0.08 * vf.v + 0.14 * p + 0.30 * feas) * (weakK ? 0.85 : 1), bar) * stayD };
     });
   }
   function pool() {
@@ -4325,6 +4351,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var warn = s.why.filter(function (w) { return kind === 'prac' || w === 'marks' || w === 'ctx' || w === 'long'; });
     if (s.p >= 70) { var tk = ((CAREER_TRAITS[c.id] || [''])[0] || '').split('').filter(function (k) { return compute().trait[k] >= 70; }); if (tk.length) notes.push('' + t('why_sty') + ' ' + tk.map(function (k) { return L(TRAIT_NAMES[k]); }).join(', ')); }
     if (kind === 'prac') { var fw = fitsSituation(c); if (fw.length) notes.push(t('why_here') + ' ' + fw.join(', ')); }
+    if (kind === 'prac' && s.seat) notes.push(t('why_seat').replace('{e}', MERIT_ROUTES[c.id][0]));
     if (warn.length) notes.push('' + warn.map(function (w) { return w === 'ctx' ? t('why_ctx').replace('{s}', cxn()) : t(wmap[w]).replace('{s}', s.weak.join(', ')); }).join(' · '));
     return notes;
   }
