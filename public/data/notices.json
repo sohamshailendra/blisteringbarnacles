@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19",
+  "checked": "2026-12-28",
   "items": [
     {
       "id": "hbse-practicals-2027",
@@ -13,26 +13,15 @@
       "verified": "2026-12-19"
     },
     {
-      "id": "nda-1-2027",
-      "exam": { "en": "NDA & NA (I) 2027 and CDS (I) 2027", "hi": "NDA व NA (I) 2027 और CDS (I) 2027" },
-      "text": { "en": "Apply online at upsconline.nic.in by 6:00 pm on 22 December 2026. Written exam on 11 April 2027.", "hi": "upsconline.nic.in पर 22 दिसंबर 2026 शाम 6:00 बजे तक ऑनलाइन आवेदन करें। लिखित परीक्षा 11 अप्रैल 2027 को।" },
-      "kind": "apply",
-      "date": "2026-12-22",
-      "until": "2027-04-11",
-      "source": "UPSC active examinations: Notice No. 03/2027 (NDA & NA I) and 04/2027 (CDS I)",
-      "url": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
-      "verified": "2026-12-19"
-    },
-    {
-      "id": "clat-2027-counselling",
-      "exam": { "en": "CLAT 2027 (law entrance) — counselling", "hi": "CLAT 2027 (विधि प्रवेश परीक्षा) — काउंसलिंग" },
-      "text": { "en": "Results are out (18 December 2026). Register for NLU counselling and pay the fee on the CLAT portal by 10 pm on 28 December 2026.", "hi": "परिणाम घोषित (18 दिसंबर 2026)। NLU काउंसलिंग के लिए पंजीकरण करें और शुल्क CLAT पोर्टल पर 28 दिसंबर 2026 रात 10 बजे तक जमा करें।" },
+      "id": "jee-main-2027-s1-withdrawal",
+      "exam": { "en": "JEE (Main) 2027 — Session 1: withdraw with refund", "hi": "JEE (Main) 2027 — सत्र 1: रिफ़ंड के साथ नाम वापसी" },
+      "text": { "en": "Not going to sit Session 1? Withdraw on the JEE (Main) site by 11:50 pm on 28 December 2026 to get 80% of the application fee back. A withdrawal cannot be undone, and you will get no admit card for Session 1.", "hi": "सत्र 1 में नहीं बैठेंगे? 28 दिसंबर 2026 रात 11:50 बजे तक JEE (Main) साइट पर नाम वापस लें और आवेदन शुल्क का 80% वापस पाएँ। नाम वापसी पलटी नहीं जा सकती, और सत्र 1 का प्रवेश-पत्र नहीं मिलेगा।" },
       "kind": "apply",
       "date": "2026-12-28",
       "until": "2026-12-28",
-      "source": "Consortium of NLUs notifications dated 18 December 2026 (results; admissions counselling)",
-      "url": "https://consortiumofnlus.ac.in/clat-2027/",
-      "verified": "2026-12-19"
+      "source": "NTA public notice dated 24 December 2026",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/12/20261224838335182.pdf",
+      "verified": "2026-12-28"
     },
     {
       "id": "jee-main-2027-s1",
@@ -90,6 +79,17 @@
       "verified": "2026-12-19"
     },
     {
+      "id": "niftee-2027",
+      "exam": { "en": "NIFT entrance exam (NIFTEE) 2027", "hi": "NIFT प्रवेश परीक्षा (NIFTEE) 2027" },
+      "text": { "en": "Exam on 10 January 2027. Download your exam city slip from the NTA NIFTEE site; the admit card comes later.", "hi": "परीक्षा 10 जनवरी 2027 को। अपनी परीक्षा-शहर पर्ची NTA की NIFTEE साइट से डाउनलोड करें; प्रवेश-पत्र बाद में आएगा।" },
+      "kind": "exam",
+      "date": "2027-01-10",
+      "until": "2027-01-10",
+      "source": "NTA public notice dated 21 December 2026 (NIFTEE-2027 exam city intimation)",
+      "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/12/202612211000987241.pdf",
+      "verified": "2026-12-28"
+    },
+    {
       "id": "hry-post-matric-2026-27",
       "exam": { "en": "Haryana Post-Matric Scholarship 2026-27 (SC, OBC, EBC, DNT)", "hi": "हरियाणा पोस्ट-मैट्रिक छात्रवृत्ति 2026-27 (SC, OBC, EBC, DNT)" },
       "text": { "en": "Fresh and renewal applications are on the National Scholarship Portal, not on Saral. Last date: 31 January 2027.", "hi": "नए व नवीनीकरण आवेदन राष्ट्रीय छात्रवृत्ति पोर्टल पर होंगे, सरल पोर्टल पर नहीं। अंतिम तिथि: 31 जनवरी 2027।" },
@@ -134,6 +134,28 @@
       "verified": "2026-12-19"
     },
     {
+      "id": "ca-foundation-may-2027",
+      "exam": { "en": "CA Foundation — May 2027", "hi": "CA फ़ाउंडेशन — मई 2027" },
+      "text": { "en": "Apply online at eservices.icai.org from 3 to 16 March 2027, or by 19 March 2027 with a late fee of Rs 600. Exams on 15, 18, 21 and 23 May 2027.", "hi": "eservices.icai.org पर 3 से 16 मार्च 2027 तक ऑनलाइन आवेदन करें, या 600 रुपये विलंब शुल्क के साथ 19 मार्च 2027 तक। परीक्षा 15, 18, 21 और 23 मई 2027 को।" },
+      "kind": "apply",
+      "date": "2027-03-03",
+      "until": "2027-05-23",
+      "source": "ICAI announcement \"Schedule of Examinations, May 2027\" dated 21 December 2026 (No. 13-CA (EXAM)/MAY/2027)",
+      "url": "https://www.icai.org/category/examination-students",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "nda-1-2027",
+      "exam": { "en": "NDA & NA (I) 2027 and CDS (I) 2027", "hi": "NDA व NA (I) 2027 और CDS (I) 2027" },
+      "text": { "en": "Applications closed at 6:00 pm on 24 December 2026. Written exam on 11 April 2027.", "hi": "आवेदन 24 दिसंबर 2026 शाम 6:00 बजे बंद हो गए। लिखित परीक्षा 11 अप्रैल 2027 को।" },
+      "kind": "exam",
+      "date": "2027-04-11",
+      "until": "2027-04-11",
+      "source": "UPSC active examinations: Notice No. 03/2027 (NDA & NA I) and 04/2027 (CDS I), last date 24 December 2026",
+      "url": "https://www.upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+      "verified": "2026-12-28"
+    },
+    {
       "id": "jee-advanced-2027",
       "exam": { "en": "JEE (Advanced) 2027", "hi": "JEE (Advanced) 2027" },
       "text": { "en": "Exam on Sunday, 23 May 2027.", "hi": "परीक्षा रविवार, 23 मई 2027 को।" },
@@ -143,6 +165,17 @@
       "source": "JEE (Advanced) 2027 website, posted 13 November 2026",
       "url": "https://jeeadv.ac.in/",
       "verified": "2026-12-19"
+    },
+    {
+      "id": "clat-2027-counselling",
+      "exam": { "en": "CLAT 2027 (law entrance) — UG counselling on hold", "hi": "CLAT 2027 (विधि प्रवेश परीक्षा) — UG काउंसलिंग रुकी हुई" },
+      "text": { "en": "Registration for undergraduate NLU counselling is on hold, as the Delhi High Court directed on 21 December 2026. New dates will be announced on the CLAT site. If you have already registered and paid, you do not need to register again.", "hi": "दिल्ली हाई कोर्ट के 21 दिसंबर 2026 के निर्देश पर स्नातक (UG) NLU काउंसलिंग का पंजीकरण रोक दिया गया है। नई तिथियाँ CLAT साइट पर घोषित होंगी। यदि आप पंजीकरण कर शुल्क दे चुके हैं, तो दोबारा पंजीकरण की ज़रूरत नहीं है।" },
+      "kind": "notice",
+      "date": null,
+      "until": "2027-01-31",
+      "source": "Consortium of NLUs notice \"Update: UG CLAT 2027\" dated 22 December 2026",
+      "url": "https://consortiumofnlus.ac.in/clat-2027/",
+      "verified": "2026-12-28"
     },
     {
       "id": "neet-ug-2027-awaited",
