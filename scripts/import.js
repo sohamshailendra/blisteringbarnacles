@@ -37,23 +37,23 @@ function parseCSV(text) {
 }
 
 const ALIASES = {
-  udise: ['udise', 'udise_code', 'udise_sch_code', 'school_code', 'pseudocode'],
+  udise: ['udise', 'udise_code', 'udise_sch_code', 'udise_school_code', 'school_code', 'pseudocode'],
   name: ['name', 'school_name', 'sch_name', 'college_name', 'name_en', 'institution_name'],
   name_hi: ['name_hi', 'hindi_name'],
   district: ['district', 'district_name', 'dist_name'],
-  block: ['block', 'block_name'],
+  block: ['block', 'block_name', 'subdistrict_name'],
   village: ['village', 'village_name', 'cluster', 'cluster_name', 'locality'],
   pincode: ['pincode', 'pin_code', 'pin'],
   mgmt: ['mgmt', 'management', 'management_name', 'sch_mgmt', 'school_management'],
-  board: ['board', 'board_sec', 'board_hsec', 'affiliation_board', 'affiliated_board'],
-  location: ['location', 'rural_urban', 'area', 'sch_location'],
+  board: ['board', 'board_sec', 'board_hsec', 'aff_board_sec', 'aff_board_h_sec', 'affiliation_board', 'affiliated_board'],
+  location: ['location', 'rural_urban', 'area', 'sch_location', 'location_type'],
   class_from: ['class_from', 'lowest_class', 'low_class', 'from_class'],
   class_to: ['class_to', 'highest_class', 'high_class', 'to_class'],
-  school_type: ['school_type', 'school_category', 'sch_category', 'category'],
+  school_type: ['school_category', 'sch_category', 'school_type', 'category'],
   est: ['est', 'year_of_establishment', 'estd_year', 'established'],
   teachers: ['teachers', 'total_teachers', 'tch_total'],
-  students_x: ['students_x', 'class_10_students', 'enrolment_x', 'students_class_10'],
-  students_xii: ['students_xii', 'class_12_students', 'enrolment_xii', 'students_class_12'],
+  students_x: ['students_x', 'class_10_students', 'enrolment_x', 'students_class_10', 'x_students'],
+  students_xii: ['students_xii', 'class_12_students', 'enrolment_xii', 'students_class_12', 'xii_students'],
   lat: ['lat', 'latitude'], lon: ['lon', 'lng', 'longitude'],
   city: ['city', 'town', 'city_name'],
   state: ['state', 'state_name'],
@@ -69,7 +69,7 @@ const ALIASES = {
 function pick(r, key) { for (const a of ALIASES[key]) if (r[a] != null && r[a] !== '') return r[a]; return ''; }
 const num = (v) => (v === '' || isNaN(+v) ? '' : +v);
 const title = (s) => String(s).toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
-const fixDistrict = (d) => { const t = title(d).trim(); return HARYANA_DISTRICTS.find((h) => h.toLowerCase() === t.toLowerCase()) || (t === 'Gurgaon' ? 'Gurugram' : t === 'Mewat' ? 'Nuh' : t); };
+const fixDistrict = (d) => { const t = title(d).trim(); return HARYANA_DISTRICTS.find((h) => h.toLowerCase() === t.toLowerCase()) || (t === 'Gurgaon' ? 'Gurugram' : t === 'Mewat' ? 'Nuh' : t === 'Charki Dadri' ? 'Charkhi Dadri' : t); };
 const fixLocation = (v) => (/^r/i.test(v) || v === '1' ? 'Rural' : /^u/i.test(v) || v === '2' ? 'Urban' : '');
 
 function write(file, obj) {
@@ -95,8 +95,12 @@ function featuredColleges() {
 function schoolsFrom(rows, asOf) {
   const seen = new Set(), items = [];
   rows.forEach((r) => {
-    const udise = pick(r, 'udise').replace(/\D/g, '');
-    if (udise.length !== 11 || seen.has(udise)) return;
+    let udise = pick(r, 'udise').replace(/\D/g, '');
+    if (udise.length === 10) udise = '0' + udise; /* exports that store the code as a number drop the leading zero */
+    if (udise.length !== 11 || udise.slice(0, 2) !== '06' || seen.has(udise)) return; /* 06 = Haryana */
+    /* the directory lists secondary and senior-secondary schools only */
+    const top = num(pick(r, 'class_to'));
+    if (top !== '' && top < 9) return;
     seen.add(udise);
     items.push({ udise, name: pick(r, 'name'), district: fixDistrict(pick(r, 'district')), block: title(pick(r, 'block')), village: title(pick(r, 'village')),
       pincode: pick(r, 'pincode'), mgmt: pick(r, 'mgmt'), board: pick(r, 'board'), location: fixLocation(pick(r, 'location')),

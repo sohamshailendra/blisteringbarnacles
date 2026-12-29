@@ -49,9 +49,12 @@ Column names are matched loosely (`udise_code`, `school_name`, `district_name`, 
 `rural_urban`, `lowest_class`, `highest_class`, `latitude` …; see `ALIASES` in `scripts/import.js`).
 Restart the server, or send it `kill -HUP <pid>`, to load new data.
 
-The repository ships with the 39 featured colleges and **an empty school list**. Import the UDISE+
-CSV (India Data Portal → UDISE+ school directory, Haryana) to fill the schools directory and the UDISE
-lookup. Until then School Corner still works with manually typed school details.
+The repository ships with the 39 featured colleges and 8,365 Haryana schools that teach class 9 or above.
+The schools come from the India Data Portal's [UDISE "Basic Details of Schools"](https://ckandev.indiadataportal.com/dataset/udise/resource/457fddf1-982f-4c85-855d-5095578accc1)
+file (Ministry of Education data, Open Data Commons Attribution License). The portal retrieved it on
+12 January 2022, so newer schools and later changes are missing. To refresh the list, import a newer CSV:
+the importer keeps Haryana schools (code 06) that teach class 9 or above and restores a dropped leading zero
+in the UDISE code. School Corner still accepts manually typed school details.
 
 `server/data/scholarships.json` and `links.json` may hold flat rows that replace the bundled lists
 (`[]` = keep the bundled ones):
