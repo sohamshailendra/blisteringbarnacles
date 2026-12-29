@@ -469,7 +469,7 @@ html[lang=hi] .hm-sec h2{font-weight:700}
 .trails{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.9375rem}.trails a{font-weight:500}.cls-tag{background:var(--pri);color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.75rem}
 .sel-row{display:flex;gap:.6rem;flex-wrap:wrap}.sel-row select{width:auto}
 .dir-count{margin:.2rem 0 .8rem;font-weight:600}
-.near{margin:1rem 0}.near h2{margin:0 0 .3rem;font-size:1.125rem}.near p{margin:.5rem 0 0}.near .cta-row{margin:.8rem 0 0}.near .form-msg:empty{min-height:0;margin:0}.sch-km .i{color:var(--pri);vertical-align:-.2em}
+.near{margin:1rem 0}.near h2{margin:0 0 .3rem;font-size:1.125rem}.near p{margin:.5rem 0 0}.near .cta-row{margin:.8rem 0 0}.near .form-msg:empty{min-height:0;margin:0}.near ol{margin:.3rem 0 0;padding-left:1.3rem;display:grid;gap:.3rem}.near .near-place{margin:1rem 0 0}.near-place label{display:block;font-weight:600;margin:0 0 .35rem}.near-place div{display:flex;flex-wrap:wrap;gap:.6rem}.near-place .rinput{font-family:inherit;letter-spacing:normal;flex:1 1 14rem;width:auto;min-width:0}.near .chips{margin:.6rem 0 0}.sch-km .i{color:var(--pri);vertical-align:-.2em}
 .pager{display:flex;gap:1rem;align-items:center;justify-content:center;margin:1.4rem 0}.pager button[disabled]{opacity:.4;cursor:not-allowed}
 .src{margin:.6rem 0 0;font-size:.8125rem}
 .steps{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
@@ -1270,8 +1270,8 @@ hi: {
     near_on: 'Nearest schools first', near_line: 'Distances are approximate and in a straight line, so the road will be longer.', near_acc: 'Your device knows your location to within about {d}, so the order is approximate. A phone with GPS gives a better result.',
     near_out: 'The nearest school in this list is {d} away. This list covers only Haryana.', near_miss: 'For {n} schools we know only the village or area, so their distance says “about”. {m} schools have no location; find them by name.', near_about: 'About {d}', near_vil: 'Measured to its village. The exact spot is not known.', near_area: 'Measured to its area. The school may be a few km away.', near_open: 'Open in Google Maps', near_find: 'Find on Google Maps',
     near_again: 'Update my location', near_off: 'Show all schools', near_dist: 'Distance', km: 'km', m: 'm', near_ready: 'Schools are now listed nearest first.',
-    near_deny: 'Location permission is off. Allow location for this site in your browser settings, or type your village or PIN code in the search box below.',
-    near_fail: 'Your location could not be found. Turn on location on your device and try again, or type your village or PIN code in the search box below.', dir_retry: 'Try again',
+    near_deny: 'Your browser did not allow location. You can enter your village or PIN code below instead.', near_slow: 'Your browser has not answered yet. If it asks for your location, choose Allow. Or enter your village or PIN code below.',
+    near_fail: 'Your location could not be found. Turn on location on your device and try again, or enter your village or PIN code below.', near_steps: 'To allow location:', near_place: 'Or enter your village, town or PIN code', near_ph: 'For example Baldi or 132001', near_find_b: 'Show nearest', near_from: 'Schools nearest to {p}', near_which: 'Which place do you mean?', near_none: 'No place with that name or PIN code is in the school list. Check the spelling, or try the PIN code or a nearby town.', dir_retry: 'Try again',
     dir_q_sch: 'School, village, PIN or UDISE code…', all_districts: 'All districts', all_mgmt: 'Any management', all_boards: 'Any board', sch_loc: 'Rural / Urban', rural: 'Rural', urban: 'Urban',
     dir_cls: 'Classes', dir_cls12: 'Up to Class 12', results: 'results', prev: 'Previous', next: 'Next', page: 'Page',
     featured: 'Featured', university: 'University', kind: 'Type of college', phone: 'Phone', address: 'Address', no_site: 'Website not listed yet.', source: 'Source', aishe: 'AISHE code',
@@ -1317,8 +1317,8 @@ hi: {
     near_on: 'सबसे पास के स्कूल पहले', near_line: 'दूरी अनुमानित है और सीधी रेखा में है, इसलिए सड़क से दूरी अधिक होगी।', near_acc: 'आपका उपकरण आपका स्थान लगभग {d} के दायरे में ही बता पा रहा है, इसलिए क्रम अनुमानित है। GPS वाले फ़ोन पर परिणाम बेहतर होगा।',
     near_out: 'इस सूची का सबसे पास का स्कूल {d} दूर है। इस सूची में केवल हरियाणा के स्कूल हैं।', near_miss: '{n} स्कूलों का केवल गाँव या इलाका पता है, इसलिए उनकी दूरी के साथ “लगभग” लिखा है। {m} स्कूलों का स्थान पता नहीं है; उन्हें नाम से खोजें।', near_about: 'लगभग {d}', near_vil: 'यह दूरी स्कूल के गाँव तक है। स्कूल की सही जगह पता नहीं है।', near_area: 'यह दूरी स्कूल के इलाके तक है। स्कूल कुछ किमी दूर हो सकता है।', near_open: 'Google Maps में देखें', near_find: 'Google Maps पर खोजें',
     near_again: 'मेरा स्थान फिर से लें', near_off: 'सभी स्कूल दिखाएँ', near_dist: 'दूरी', km: 'किमी', m: 'मीटर', near_ready: 'स्कूल अब सबसे पास वाले से शुरू होकर दिख रहे हैं।',
-    near_deny: 'स्थान की अनुमति बंद है। ब्राउज़र की सेटिंग में इस साइट को स्थान की अनुमति दें, या नीचे खोज बॉक्स में अपना गाँव या पिन कोड लिखें।',
-    near_fail: 'आपका स्थान नहीं मिल सका। अपने उपकरण में लोकेशन चालू करके फिर कोशिश करें, या नीचे खोज बॉक्स में अपना गाँव या पिन कोड लिखें।', dir_retry: 'फिर कोशिश करें',
+    near_deny: 'आपके ब्राउज़र ने स्थान की अनुमति नहीं दी। इसके बजाय नीचे अपना गाँव या पिन कोड लिख सकते हैं।', near_slow: 'आपके ब्राउज़र से अभी जवाब नहीं मिला। यदि वह स्थान की अनुमति माँगे तो Allow चुनें, या नीचे अपना गाँव या पिन कोड लिखें।',
+    near_fail: 'आपका स्थान नहीं मिल सका। अपने उपकरण में लोकेशन चालू करके फिर कोशिश करें, या नीचे अपना गाँव या पिन कोड लिखें।', near_steps: 'स्थान की अनुमति देने के लिए:', near_place: 'या अपना गाँव, शहर या पिन कोड लिखें (अंग्रेज़ी में)', near_ph: 'जैसे Baldi या 132001', near_find_b: 'पास के स्कूल दिखाएँ', near_from: '{p} के सबसे पास के स्कूल', near_which: 'आप किस जगह की बात कर रहे हैं?', near_none: 'इस नाम या पिन कोड की कोई जगह स्कूलों की सूची में नहीं है। वर्तनी जाँचें, या पिन कोड या पास के शहर का नाम लिखें।', dir_retry: 'फिर कोशिश करें',
     dir_q_sch: 'स्कूल, गाँव, पिन या UDISE कोड…', all_districts: 'सभी ज़िले', all_mgmt: 'कोई भी प्रबंधन', all_boards: 'कोई भी बोर्ड', sch_loc: 'ग्रामीण / शहरी', rural: 'ग्रामीण', urban: 'शहरी',
     dir_cls: 'कक्षाएँ', dir_cls12: '12वीं तक', results: 'परिणाम', prev: 'पिछला', next: 'अगला', page: 'पृष्ठ',
     featured: 'चयनित', university: 'विश्वविद्यालय', kind: 'कॉलेज का प्रकार', phone: 'फ़ोन', address: 'पता', no_site: 'वेबसाइट अभी सूचीबद्ध नहीं।', source: 'स्रोत', aishe: 'AISHE कोड',
@@ -5200,7 +5200,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         ['your assessment answers, your results and your career plan', 'your language and text-size choices', 'the list of students in a class session run by a teacher', 'a copy of the portal’s pages, so that it also works without internet'],
         'The name and school you type for a certificate are used only to draw the certificate on your screen. You can delete everything at any time with “Delete my answers” on the results page, or by clearing the browser’s site data.'],
       ['What is sent to the portal', 'Only school coordinators send information, through the School Corner: school details and class group photographs, after ticking the consent box. No student names, answers or results are uploaded. The school search runs on your device. Where the college search runs on the portal’s server, the words typed in the search box are sent to fetch the results; they are not linked to any person.'],
-      ['Your location', '“Schools near me” asks for your location only when you press its button, and only if you allow it in your browser. The distances are worked out on your device. The location is not saved and is not sent to the portal. To find it, your browser or phone may use its own location service.'],
+      ['Your location', '“Schools near me” asks for your location only when you press its button, and only if you allow it in your browser. The distances are worked out on your device. The location is not saved and is not sent to the portal. A village or PIN code typed there instead is also used only on your device. To find your location, your browser or phone may use its own location service.'],
       ['Counting visits', 'To know how many students the portal reaches, visits are counted with a privacy-friendly counting service (GoatCounter): which page was opened, a few steps such as “assessment finished” or “certificate printed”, which official websites were opened, and the width of the screen. The count uses no cookies and never includes your name, answers, results or any personal detail. If your browser is set to “Do Not Track”, nothing is counted.'],
       ['Other websites and services', 'The portal’s letters (fonts) are loaded from Google Fonts, so your browser contacts Google’s servers to fetch them, as it does for any web page. Links to official websites open in a new tab; once you are there, that website’s own privacy policy applies.'],
       ['Students under 18', 'Most users of this portal are school students. It is built so that a student never has to give personal details to use it. Teachers running a class session are asked to delete the class list from the device when the session is over.'],
@@ -5212,7 +5212,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
         ['आपके आकलन के उत्तर, आपके परिणाम और आपकी करियर योजना', 'भाषा और अक्षर-आकार की आपकी पसंद', 'शिक्षक द्वारा चलाए गए कक्षा सत्र में विद्यार्थियों की सूची', 'पोर्टल के पृष्ठों की एक प्रति, ताकि यह बिना इंटरनेट के भी चले'],
         'प्रमाण-पत्र के लिए आप जो नाम और विद्यालय लिखते हैं, उनका उपयोग केवल आपकी स्क्रीन पर प्रमाण-पत्र बनाने के लिए होता है। परिणाम पृष्ठ पर “मेरे उत्तर मिटाएँ” से, या ब्राउज़र का साइट डेटा मिटाकर, आप कभी भी सब कुछ हटा सकते हैं।'],
       ['जो पोर्टल को भेजा जाता है', 'केवल विद्यालय समन्वयक स्कूल कॉर्नर के माध्यम से जानकारी भेजते हैं: विद्यालय का विवरण और कक्षा के समूह चित्र, सहमति के बॉक्स पर निशान लगाने के बाद। किसी विद्यार्थी का नाम, उत्तर या परिणाम अपलोड नहीं होता। स्कूलों की खोज आपके उपकरण पर ही चलती है। जहाँ कॉलेजों की खोज पोर्टल के सर्वर पर चलती है, वहाँ खोज बॉक्स में लिखे शब्द परिणाम लाने के लिए भेजे जाते हैं; वे किसी व्यक्ति से नहीं जोड़े जाते।'],
-      ['आपका स्थान', '“मेरे पास के स्कूल” आपका स्थान तभी माँगता है जब आप उसका बटन दबाते हैं, और तभी मिलता है जब आप ब्राउज़र में अनुमति देते हैं। दूरी आपके उपकरण पर ही निकाली जाती है। स्थान न सहेजा जाता है, न पोर्टल को भेजा जाता है। इसे खोजने के लिए आपका ब्राउज़र या फ़ोन अपनी लोकेशन सेवा का उपयोग कर सकता है।'],
+      ['आपका स्थान', '“मेरे पास के स्कूल” आपका स्थान तभी माँगता है जब आप उसका बटन दबाते हैं, और तभी मिलता है जब आप ब्राउज़र में अनुमति देते हैं। दूरी आपके उपकरण पर ही निकाली जाती है। स्थान न सहेजा जाता है, न पोर्टल को भेजा जाता है। वहाँ लिखा गया गाँव या पिन कोड भी केवल आपके उपकरण पर उपयोग होता है। स्थान खोजने के लिए आपका ब्राउज़र या फ़ोन अपनी लोकेशन सेवा का उपयोग कर सकता है।'],
       ['विज़िट की गिनती', 'पोर्टल कितने विद्यार्थियों तक पहुँचता है, यह जानने के लिए विज़िट एक निजता-अनुकूल गणना सेवा (GoatCounter) से गिनी जाती हैं: कौन-सा पृष्ठ खुला, कुछ क़दम जैसे “आकलन पूरा हुआ” या “प्रमाण-पत्र प्रिंट हुआ”, कौन-सी आधिकारिक वेबसाइट खोली गई, और स्क्रीन की चौड़ाई। इस गिनती में कोई कुकी नहीं है और आपका नाम, उत्तर, परिणाम या कोई व्यक्तिगत जानकारी कभी शामिल नहीं होती। यदि आपके ब्राउज़र में “Do Not Track” चालू है, तो कुछ भी नहीं गिना जाता।'],
       ['अन्य वेबसाइटें व सेवाएँ', 'पोर्टल के अक्षर (फ़ॉन्ट) Google Fonts से आते हैं, इसलिए आपका ब्राउज़र उन्हें लाने के लिए Google के सर्वर से जुड़ता है, जैसा किसी भी वेब पृष्ठ के लिए होता है। आधिकारिक वेबसाइटों के लिंक नए टैब में खुलते हैं; वहाँ पहुँचने पर उस वेबसाइट की अपनी गोपनीयता नीति लागू होती है।'],
       ['18 वर्ष से कम के विद्यार्थी', 'इस पोर्टल के अधिकतर उपयोगकर्ता स्कूली विद्यार्थी हैं। इसे ऐसे बनाया गया है कि उपयोग के लिए विद्यार्थी को कभी व्यक्तिगत जानकारी न देनी पड़े। कक्षा सत्र चलाने वाले शिक्षकों से अनुरोध है कि सत्र पूरा होने पर उपकरण से कक्षा की सूची हटा दें।'],
@@ -5474,6 +5474,27 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     else list = list.map(function (s) { return { s: s }; });
     return list;
   };
+  /* places a student can type instead of sharing a location: a PIN code, or a village, block or district of the listed schools */
+  SD.places = function (q) {
+    var n = norm(q), g = {}, pin = /^\d{6}$/.test(n.replace(/ /g, '')) && n.replace(/ /g, '');
+    if (!n) return [];
+    function add(rank, label, s) { var k = label.toLowerCase(); if (!g[k]) g[k] = { rank: rank, label: label, l: [] }; g[k].rank = Math.min(g[k].rank, rank); g[k].l.push(s); }
+    SD.data.items.forEach(function (s) {
+      if (s.lat === '') return;
+      if (pin) { if (String(s.pincode) === pin) add(0, 'PIN ' + pin, s); return; }
+      var v = String(s.village).replace(/\(.*?\)/g, '').trim(), vn = norm(v), d = hiDist(s.district), place = [v !== s.district && v, s.block !== v && s.block !== s.district && s.block, d].filter(Boolean).join(', ');
+      if (vn === n) add(0, place, s);
+      else if (norm(s.block) === n) add(1, s.block + ', ' + d, s);
+      else if (norm(s.district) === n || norm(DIST_HI[s.district]) === n) add(1, d, s);
+      else if (n.length > 2 && vn.indexOf(n) === 0) add(2, place, s);
+    });
+    var out = Object.keys(g).map(function (k) { return g[k]; }), best = Math.min.apply(null, out.map(function (x) { return x.rank; }));
+    function mid(l, k) { var v = l.map(function (s) { return s[k]; }).sort(function (a, b) { return a - b; }); return v[v.length >> 1]; }
+    return out.filter(function (x) { return x.rank === best; }).sort(function (a, b) { return b.l.length - a.l.length; }).slice(0, 8).map(function (x) {
+      var sure = x.l.filter(function (s) { return !s.approx; }), l = sure.length ? sure : x.l;
+      return { label: x.label, lat: mid(l, 'lat'), lon: mid(l, 'lon'), acc: 0 };
+    });
+  };
   function kmTo(a, b) {
     var r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2), y = Math.sin((b.lon - a.lon) * r / 2);
     return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a.lat * r) * Math.cos(b.lat * r) * y * y));
@@ -5556,41 +5577,74 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   /* ---------------- schools near me ----------------
      The location is asked for only when the button is pressed, kept in memory only (gone when the page is closed)
      and never sent anywhere: the distances are worked out here. */
-  var near = { at: null, busy: false, msg: '' };
+  var near = { at: null, busy: false, msg: '', q: '', pick: [], run: 0 };
+  /* Apple devices refuse without asking when location is off for the browser, so say where the switch is */
+  function nearSteps() {
+    var ua = navigator.userAgent, hi = App.lang === 'hi', mac = /Macintosh/.test(ua), ios = /iPhone|iPad|iPod/.test(ua) || (mac && navigator.maxTouchPoints > 1), l;
+    if (ios) {
+      l = [hi ? 'Settings → Privacy & Security → Location Services खोलें और इसे चालू करें।' : 'Open Settings → Privacy & Security → Location Services and turn it on.'];
+      if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) || !/Safari\//.test(ua)) l.push(hi ? 'उसी सूची में वह ऐप चुनें जिसमें यह पेज खुला है (जैसे Chrome), और “While Using the App” चुनें।' : 'In the same list, tap the app you opened this page in (for example Chrome) and choose “While Using the App”.');
+      else l.push(hi ? 'उसी सूची में “Safari Websites” चुनें, फिर “While Using the App” चुनें।' : 'In the same list, tap “Safari Websites” and choose “While Using the App”.',
+        hi ? 'Settings → Apps → Safari → Location खोलें (पुराने iPhone में Settings → Safari → Location) और “Ask” चुनें।' : 'Open Settings → Apps → Safari → Location (on older iPhones, Settings → Safari → Location) and choose “Ask”.');
+    } else if (mac && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|OPR/.test(ua)) {
+      l = [hi ? 'System Settings → Privacy & Security → Location Services खोलें, इसे चालू करें और सूची में Safari को भी चालू करें।' : 'Open System Settings → Privacy & Security → Location Services. Turn it on, and turn on Safari in the list.',
+        hi ? 'Safari में Settings → Websites → Location खोलें और इस वेबसाइट के लिए “Ask” या “Allow” चुनें।' : 'In Safari, open Settings → Websites → Location and choose “Ask” or “Allow” for this website.'];
+    } else return '';
+    l.push(hi ? 'यह पेज फिर से लोड करें और बटन दोबारा दबाएँ।' : 'Reload this page and press the button again.');
+    return '<p><b>' + t('near_steps') + '</b></p><ol>' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+  }
+  function nearPlace() {      // works without any permission
+    return '<form class="near-place" onsubmit="return false" autocomplete="off"><label for="nearq">' + t('near_place') + '</label><div><input class="rinput" id="nearq" type="text" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="search" data-input="near_q" value="' + esc(near.q) + '" placeholder="' + t('near_ph') + '">' +
+      '<button type="submit" class="btn btn-ghost" data-act="near_find">' + t('near_find_b') + '</button></div></form>' +
+      '<div role="status">' + (near.pick.length ? '<p><b>' + t('near_which') + '</b></p>' : near.none ? '<p>' + t('near_none') + '</p>' : '') + '</div>' +
+      (near.pick.length ? '<div class="chips">' + near.pick.map(function (x, i) { return '<button type="button" class="chip" data-act="near_pick" data-v="' + i + '">' + esc(x.label) + '</button>'; }).join('') + '</div>' : '');
+  }
   function nearBox() {
+    var go = function (label, cls) { return '<button type="button" class="btn' + cls + '" data-act="near_go"' + (near.busy ? ' aria-disabled="true"' : '') + '>' + icon('pin') + t(near.busy ? 'near_busy' : label) + '</button>'; };
     if (near.at) {
-      var first = SD.search({ q: '', cls: 'all' }, near.at)[0];
-      return '<h2>' + t('near_on') + '</h2><p>' + t('near_line') + '</p>' +
+      var first = SD.search({ q: '', cls: 'all' }, near.at)[0], n = function (x) { return x.toLocaleString('en-IN'); };
+      return '<h2 tabindex="-1">' + (near.at.label ? esc(t('near_from').replace('{p}', near.at.label)) : t('near_on')) + '</h2><p>' + t('near_line') + '</p>' +
         (first && first.km > 50 ? '<p><b>' + t('near_out').replace('{d}', dist(first.km)) + '</b></p>' : '') +
         (near.at.acc > 2000 ? '<p><b>' + t('near_acc').replace('{d}', dist(near.at.acc / 1000)) + '</b></p>' : '') +
-        '<p class="hint">' + t('near_miss').replace('{n}', SD.data.approx.toLocaleString('en-IN')).replace('{m}', SD.data.unplaced.toLocaleString('en-IN')) + '</p>' + nearMsg() +
-        '<p class="cta-row"><button type="button" class="btn btn-ghost" data-act="near_go"' + (near.busy ? ' aria-disabled="true"' : '') + '>' + icon('pin') + t(near.busy ? 'near_busy' : 'near_again') + '</button><button type="button" class="btn btn-ghost" data-act="near_off">' + t('near_off') + '</button></p>';
+        '<p class="hint">' + t('near_miss').replace('{n}', n(SD.data.approx)).replace('{m}', n(SD.data.unplaced)) + '</p>' + nearMsg() +
+        '<p class="cta-row">' + go(near.at.label ? 'near_go' : 'near_again', ' btn-ghost') + '<button type="button" class="btn btn-ghost" data-act="near_off">' + t('near_off') + '</button></p>';
     }
-    return '<button type="button" class="btn" data-act="near_go"' + (near.busy ? ' aria-disabled="true"' : '') + '>' + icon('pin') + t(near.busy ? 'near_busy' : 'near_go') + '</button>' + nearMsg() + '<p class="hint">' + t('near_priv') + '</p>';
+    return go('near_go', '') + nearMsg() + (near.msg ? '' : '<p class="hint">' + t('near_priv') + '</p>') + nearPlace();
   }
-  function nearMsg() { return '<p class="form-msg" role="alert">' + (near.msg ? t(near.msg) : '') + '</p>'; }
-  function nearDraw(list) {
-    var b = document.getElementById('nearbox'), had = b && b.contains(document.activeElement);
+  function nearMsg() { return '<p class="form-msg" role="alert">' + (near.msg ? t(near.msg) : '') + '</p>' + (near.msg ? nearSteps() : ''); }
+  function nearDraw(list, focus) {
+    var b = document.getElementById('nearbox'), was = b && b.contains(document.activeElement) && document.activeElement, typing = was && was.id === 'nearq';
     if (!b) return;
     b.innerHTML = nearBox();
-    if (had) { var n = b.querySelector('[data-act="near_go"]'); if (n) n.focus({ preventScroll: true }); }
+    if (was) { var n = b.querySelector(focus || (typing ? '#nearq' : '[data-act="near_go"]')) || b.querySelector('[data-act="near_go"]'); if (n) n.focus({ preventScroll: true }); }
     if (list) loadList();
   }
   AC.near_go = function () {
     if (near.busy) return;
     if (!navigator.geolocation) { near.msg = 'near_fail'; nearDraw(); return; }
-    near.busy = true; near.msg = ''; nearDraw();
+    var run = ++near.run, wait = setTimeout(function () { if (run === near.run && near.busy) { near.busy = false; near.msg = 'near_slow'; nearDraw(); } }, 9000);   // Safari may never answer: do not leave the button stuck
+    near.busy = true; near.msg = ''; near.pick = []; near.none = false; nearDraw();
     var got = function (p) {
-      near.busy = false; near.at = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy || 0 }; F.schools.page = 1;
+      if (run !== near.run) return;
+      clearTimeout(wait); near.run++; near.busy = false; near.msg = ''; near.at = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy || 0 }; F.schools.page = 1;
       nearDraw(true); App.announce(t('near_ready'));
     };
-    var fail = function (e) { near.busy = false; near.msg = e && e.code === 1 ? 'near_deny' : 'near_fail'; nearDraw(); };
+    var fail = function (e) { if (run !== near.run) return; clearTimeout(wait); near.busy = false; near.msg = e && e.code === 1 ? 'near_deny' : 'near_fail'; nearDraw(); };
     navigator.geolocation.getCurrentPosition(got, function (e) {           // no GPS fix (indoors, desktop): ask once more for a rough one
       if (e.code === 1) return fail(e);
       navigator.geolocation.getCurrentPosition(got, fail, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   };
-  AC.near_off = function () { near.at = null; near.msg = ''; F.schools.page = 1; nearDraw(true); };
+  function nearSet(p) { near.run++; near.at = p; near.busy = false; near.msg = ''; near.pick = []; near.none = false; F.schools.page = 1; nearDraw(true, 'h2'); App.announce(t('near_ready')); }
+  AC.near_q = function (el) { near.q = el.value; };
+  AC.near_find = function () {
+    if (!SD.data || !near.q.trim()) { var q = document.getElementById('nearq'); if (q) q.focus(); return; }
+    var l = SD.places(near.q);
+    if (l.length === 1) return nearSet(l[0]);
+    near.pick = l; near.none = !l.length; nearDraw(false, l.length ? '[data-act="near_pick"]' : '#nearq');
+  };
+  AC.near_pick = function (el) { var p = near.pick[+el.getAttribute('data-v')]; if (p) nearSet(p); };
+  AC.near_off = function () { near.run++; near.at = null; near.busy = false; near.msg = ''; F.schools.page = 1; nearDraw(true); };
 
   /* ---------------- fetch + draw the list ---------------- */
   function loadList() {
