@@ -1275,8 +1275,8 @@ hi: {
     dir_q_sch: 'School, village, PIN or UDISE code…', all_districts: 'All districts', all_mgmt: 'Any management', all_boards: 'Any board', sch_loc: 'Rural / Urban', rural: 'Rural', urban: 'Urban',
     dir_cls: 'Classes', dir_cls12: 'Up to Class 12', results: 'results', prev: 'Previous', next: 'Next', page: 'Page',
     featured: 'Featured', university: 'University', kind: 'Type of college', phone: 'Phone', address: 'Address', no_site: 'Website not listed yet.', source: 'Source', aishe: 'AISHE code',
-    udise: 'UDISE code', classes: 'Classes', sch_cat: 'School type', est: 'Since', teachers: 'Teachers', stud10: 'Class 10 students', stud12: 'Class 12 students', use_sch: 'Use in School Corner',
-    src_sch: 'Source: UDISE+ (Ministry of Education) published on the India Data Portal; secondary and senior-secondary schools of Haryana. Some village locations: GeoNames (CC BY 4.0).', src_col: 'Source: AISHE list of colleges (Ministry of Education) plus the portal’s featured institutions.',
+    udise: 'UDISE code', classes: 'Classes', cls_upto: 'Up to {n}', sch_cat: 'School type', est: 'Since', teachers: 'Teachers', stud10: 'Class 10 students', stud12: 'Class 12 students', use_sch: 'Use in School Corner',
+    src_sch: 'Source: UDISE+ (Ministry of Education) published on the India Data Portal; secondary and senior-secondary schools of Haryana. 29 government schools missing there come from the Haryana School Education Department’s 2018 list. Some village locations: GeoNames (CC BY 4.0).', src_col: 'Source: AISHE list of colleges (Ministry of Education) plus the portal’s featured institutions.',
     asof: 'Data as of', verify_note: 'Details can change — please confirm with the school / institute and the official site:',
     /* tree + branches */
     tr_details: 'Details', tr_full: 'Full details', tr_careers: 'careers', explore_branch: 'Explore branches & careers', st_schools: 'Schools listed',
@@ -1322,8 +1322,8 @@ hi: {
     dir_q_sch: 'स्कूल, गाँव, पिन या UDISE कोड…', all_districts: 'सभी ज़िले', all_mgmt: 'कोई भी प्रबंधन', all_boards: 'कोई भी बोर्ड', sch_loc: 'ग्रामीण / शहरी', rural: 'ग्रामीण', urban: 'शहरी',
     dir_cls: 'कक्षाएँ', dir_cls12: '12वीं तक', results: 'परिणाम', prev: 'पिछला', next: 'अगला', page: 'पृष्ठ',
     featured: 'चयनित', university: 'विश्वविद्यालय', kind: 'कॉलेज का प्रकार', phone: 'फ़ोन', address: 'पता', no_site: 'वेबसाइट अभी सूचीबद्ध नहीं।', source: 'स्रोत', aishe: 'AISHE कोड',
-    udise: 'UDISE कोड', classes: 'कक्षाएँ', sch_cat: 'स्कूल का प्रकार', est: 'स्थापना', teachers: 'शिक्षक', stud10: '10वीं के विद्यार्थी', stud12: '12वीं के विद्यार्थी', use_sch: 'स्कूल कॉर्नर में उपयोग करें',
-    src_sch: 'स्रोत: UDISE+ (शिक्षा मंत्रालय), India Data Portal पर प्रकाशित; हरियाणा के माध्यमिक व वरिष्ठ माध्यमिक स्कूल। कुछ गाँवों के स्थान: GeoNames (CC BY 4.0)।', src_col: 'स्रोत: कॉलेजों की AISHE सूची (शिक्षा मंत्रालय) तथा पोर्टल के चयनित संस्थान।',
+    udise: 'UDISE कोड', classes: 'कक्षाएँ', cls_upto: '{n} तक', sch_cat: 'स्कूल का प्रकार', est: 'स्थापना', teachers: 'शिक्षक', stud10: '10वीं के विद्यार्थी', stud12: '12वीं के विद्यार्थी', use_sch: 'स्कूल कॉर्नर में उपयोग करें',
+    src_sch: 'स्रोत: UDISE+ (शिक्षा मंत्रालय), India Data Portal पर प्रकाशित; हरियाणा के माध्यमिक व वरिष्ठ माध्यमिक स्कूल। वहाँ न मिले 29 सरकारी स्कूल हरियाणा स्कूल शिक्षा विभाग की 2018 की सूची से हैं। कुछ गाँवों के स्थान: GeoNames (CC BY 4.0)।', src_col: 'स्रोत: कॉलेजों की AISHE सूची (शिक्षा मंत्रालय) तथा पोर्टल के चयनित संस्थान।',
     asof: 'डेटा की तिथि', verify_note: 'विवरण बदल सकते हैं — कृपया स्कूल / संस्थान व आधिकारिक साइट से पुष्टि करें:',
     tr_details: 'विवरण', tr_full: 'पूरा विवरण', tr_careers: 'करियर', explore_branch: 'शाखाएँ व करियर देखें', st_schools: 'सूचीबद्ध स्कूल',
     br_where: 'यह करियर करियर-ट्री में कहाँ है', br_crumb: 'आप यहाँ हैं', br_about: 'इस शाखा के बारे में', br_study: 'क्या पढ़ेंगे', br_elig: 'कौन प्रवेश ले सकता है', br_exams: 'परीक्षा व प्रवेश', br_tip: 'सलाह',
@@ -5455,8 +5455,8 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
       SD.failed = false;
       SD.wait = API.get('data/schools.json').then(function (d) {
         var items = d.rows.map(function (r) {
-          var s = {}; d.fields.forEach(function (k, i) { s[k] = d.lists[k] ? d.lists[k][r[i]] : r[i]; });
-          s._q = norm([s.name, s.udise, s.village, s.block, s.district, DIST_HI[s.district], s.pincode].join(' ')); s.source = d.source; s.updated = d.asOf;
+          var s = {}; d.fields.forEach(function (k, i) { s[k] = d.lists[k] ? d.lists[k][r[i]] || '' : r[i]; });
+          s._q = norm([s.name, s.udise, s.village, s.block, s.district, DIST_HI[s.district], s.pincode].join(' ')); var from = (d.sources || [])[s.src] || [d.source, d.asOf]; s.source = from[0]; s.updated = from[1];   // an older saved copy has one source
           return s;
         });
         return (SD.data = { asOf: d.asOf, items: items, lists: d.lists, unplaced: items.filter(function (s) { return s.lat === ''; }).length, approx: items.filter(function (s) { return s.approx; }).length });
@@ -5504,7 +5504,7 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
   var SCH_EN = { 'Pri. Upper Pri. and Secondary Only': 'Primary to Secondary', 'Pri. with Upper Pri. Sec. and H.Sec.': 'Primary to Higher Secondary', 'Upper Pri. Secondary and Higher Sec': 'Upper Primary to Higher Secondary',
     'Upper Pri. and Secondary': 'Upper Primary and Secondary', 'Other Govt. managed schools': 'Other government school', 'Others Central Government School': 'Other central government school', 'Private Unaided (Recognized)': 'Private (recognised)', Unrecognized: 'Unrecognised' };
   function schW(x) { return (App.lang === 'hi' ? SCH_HI[x] : SCH_EN[x]) || x; }
-  var SRC_HI = { 'Portal featured list': 'पोर्टल की चुनी हुई सूची' };
+  var SRC_HI = { 'Haryana School Education Department': 'हरियाणा स्कूल शिक्षा विभाग', 'Portal featured list': 'पोर्टल की चुनी हुई सूची' };
   var EXAM_HI = [[/\(online portal\)/gi, '(ऑनलाइन पोर्टल)'], [/\(online\)/gi, '(ऑनलाइन)'], [/\(institute\)/gi, '(संस्थान)'], [/\(UG programmes\)/gi, '(UG कार्यक्रम)'],
     [/\(5-yr IPM\)/gi, '(5-वर्षीय IPM)'], [/university test/gi, 'विश्वविद्यालय परीक्षा'], [/admission test/gi, 'प्रवेश परीक्षा'], [/aptitude test/gi, 'अभिरुचि परीक्षा'],
     [/allied-health/gi, 'एलाइड-हेल्थ'], [/counselling/gi, 'काउंसलिंग'], [/entrance/gi, 'प्रवेश परीक्षा'], [/\btest\b/gi, 'परीक्षा'], [/\bmerit\b/gi, 'मेरिट']];
@@ -5652,11 +5652,11 @@ search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>', info: '<c
     var map = ext('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(exact ? s.lat + ',' + s.lon : [s.name, s.village, s.district, 'Haryana', s.pincode].filter(Boolean).join(', ')), t(exact ? 'near_open' : 'near_find'));
     return '<article class="card col sch-card"><div class="minis"><span class="mini ' + (govt ? 'ok' : '') + '">' + esc(schW(s.mgmt)) + '</span>' + (s.board ? '<span class="mini">' + esc(schW(s.board)) + '</span>' : '') + (s.location ? '<span class="mini">' + esc(schW(s.location)) + '</span>' : '') + '</div>' +
       '<h3>' + Lx(s.name) + '</h3><p class="loc">' + esc(place) + '</p>' + (x.km != null ? '<p class="sch-km">' + icon('pin') + ' <small>' + t('near_dist') + '</small> <b>' + (s.approx ? about(x.km) : dist(x.km)) + '</b></p>' + (s.approx ? '<p class="hint">' + t(s.approx === 1 ? 'near_vil' : 'near_area') + '</p>' : '') : '') +
-      row(t('udise'), '<b>' + esc(s.udise) + '</b>') + row(t('classes'), s.class_from ? esc(s.class_from + ' – ' + s.class_to) : '') + row(t('sch_cat'), esc(schW(s.school_type))) +
+      row(t('udise'), s.udise ? '<b>' + esc(s.udise) + '</b>' : '') + row(t('classes'), esc(s.class_from ? s.class_from + ' – ' + s.class_to : t('cls_upto').replace('{n}', s.class_to))) + row(t('sch_cat'), esc(schW(s.school_type))) +
       row(t('est'), esc(s.est)) + row(t('teachers'), s.teachers === '' ? '' : esc(s.teachers)) +
       row(t('stud10'), s.students_x === '' ? '' : esc(s.students_x)) + (s.class_to >= 12 ? row(t('stud12'), s.students_xii === '' ? '' : esc(s.students_xii)) : '') +
-      '<div class="card-actions">' + map + (API.online ? '<button type="button" class="btn btn-ghost sm" data-act="dir_pick" data-u="' + esc(s.udise) + '">' + t('use_sch') + '</button>' : '') + '</div>' +
-      '<p class="hint src">' + t('source') + ': ' + Lx(s.source) + ' · ' + App.fmtDate(s.updated) + '</p></article>';
+      '<div class="card-actions">' + map + (API.online && s.udise ? '<button type="button" class="btn btn-ghost sm" data-act="dir_pick" data-u="' + esc(s.udise) + '">' + t('use_sch') + '</button>' : '') + '</div>' +
+      '<p class="hint src">' + t('source') + ': ' + Lx(hiSrc(s.source)) + ' · ' + App.fmtDate(s.updated) + '</p></article>';
   }
 
   /* ---------------- actions ---------------- */

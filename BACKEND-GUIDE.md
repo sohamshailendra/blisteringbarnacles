@@ -63,6 +63,9 @@ importer replaces those in the public copy with an approximate point: the school
 from the GeoNames list in `scripts/places-haryana.tsv`, CC BY 4.0), else its school cluster or town. The page writes
 "about" beside those distances. The rules and the reviewed village spellings are in `scripts/import.js`;
 `node scripts/import.js check <file.csv>` hides the good points and measures how far off the approximate ones are.
+The public copy also carries the 29 government schools of `scripts/schools-extra.tsv`, which the UDISE file lacks. They come from the
+department's August 2018 lists, have no UDISE code (so School Corner cannot look them up) and stand at their village. The importer
+leaves one out once a newer UDISE file has a school of the same name in that district; delete the line if the name differs.
 "Schools near me" needs HTTPS, because browsers give a location only to secure pages.
 
 `server/data/scholarships.json` and `links.json` may hold flat rows that replace the bundled lists

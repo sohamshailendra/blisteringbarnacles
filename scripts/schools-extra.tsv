@@ -1,0 +1,33 @@
+# Government schools with class 9 or above that the UDISE file lacks. From the Haryana School Education Department's district lists
+# (https://schooleducationharyana.gov.in/list-of-schools/, PDFs made 14 August 2018), compared by name and place with the UDISE file on 29 December 2026.
+# The location is the village (GeoNames, or other schools of the village). GSSS Outha was a high school in 2018; the 2022 UDISE file calls it GSSS Otha.
+# department code, name, district, block, village, PIN, area, highest class, lat, lon
+352	GSSS JAMALPUR	Bhiwani	Bawani Khera	Jamalpur		Rural	12	28.96255	75.95723
+599	GGHS JAMALPUR	Bhiwani	Bawani Khera	Jamalpur		Rural	10	28.96255	75.95723
+367	GSSS BAWANI KHERA	Bhiwani	Bawani Khera	Bawani Khera	127032	Urban	12	28.94919	76.03108
+322	GGSSS BAWANI KHERA	Bhiwani	Bawani Khera	Bawani Khera	127032	Urban	12	28.94919	76.03108
+449	GHS THILOD	Bhiwani	Tosham	Thilor	127040	Rural	10	28.81559	75.84935
+1237	GHS KIRORI	Hisar	Agroha	Kirori		Rural	10	29.34519	75.77656
+2192	GSSS AGONDH	Kaithal	Guhla	Agondh		Rural	12	30.016	76.25837
+2304	GSSS DABA	Kaithal	Guhla	Daba		Rural	12	30.09913	76.28064
+825	GHS MAHUN	Nuh	Ferozepur Jhirka	Mahun	122108	Rural	10	27.83295	77.04071
+880	GSSS BICHHOR	Nuh	Punahana	Bichhor		Rural	12	27.84555	77.30751
+823	GSSS HATHANGAON	Nuh	Punahana	Hathangaon		Rural	12	27.80945	77.25241
+726	GSSS JAMALGARH	Nuh	Punahana	Jamalgarh		Rural	12	27.80748	77.14456
+725	GSSS JEHTANA	Nuh	Punahana	Jehtana		Rural	12	27.94561	77.16463
+886	GSSS PINANGWAN	Nuh	Punahana	Pinangwan		Rural	12	27.8959	77.1022
+874	GGSSS PINANGWAN	Nuh	Punahana	Pinangwan		Rural	12	27.8959	77.1022
+872	GMSSSS SAROLI	Nuh	Punahana	Saroli		Rural	12	27.93581	77.18788
+870	GSSS SINGAR	Nuh	Punahana	Singar		Rural	12	27.86846	77.25162
+4653	GSSS OUTHA	Nuh	Punahana	Otha		Rural	12	27.90047	77.15415
+893	GHS SINGALHERI	Nuh	Punahana	Singalheri		Rural	10	27.82503	77.17703
+3712	GSSS TODA	Panchkula	Raipur Rani	Toda		Rural	12	30.50085	76.94975
+3009	GSSS JOGIWALA	Sirsa	Nathusari Chopta	Jogiwala	125110	Rural	12	29.24633	75.2217
+2931	GSSS SHAHPURIA	Sirsa	Nathusari Chopta	Shahpuria	125110	Rural	12	29.33169	75.18887
+2920	GHS LUDESAR	Sirsa	Nathusari Chopta	Ludesar	125110	Rural	10	29.36828	75.09882
+2975	GSSS DHOTTAR	Sirsa	Rania	Dhottar	125076	Rural	12	29.573	74.8915
+3550	GHS KHERI TAGA	Sonipat	Ganaur	Kheri Taga	131101	Rural	10	29.13631	77.08609
+3557	GHS SIRSHAD	Sonipat	Mundlana	Sarsadh		Rural	10	29.1949	76.73211
+3579	GHS SIWANKA	Sonipat	Mundlana	Siwanka		Rural	10	29.21244	76.70812
+5740	GSSS GARHI BRAHMNAN	Sonipat	Sonipat	Garhi Brahmanan	131001	Urban	12	28.99611	76.99488
+3683	GSSS MALIKPUR	Sonipat	Sonipat	Malikpur		Rural	12	29.07921	77.10817
