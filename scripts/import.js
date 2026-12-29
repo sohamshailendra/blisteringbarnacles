@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /* =====================================================================
    Data import for the portal backend. Writes server/data/*.json.
-     node scripts/import.js seed-colleges                 featured colleges bundled in public/index.html
+     node scripts/import.js seed-colleges                 featured colleges bundled in public/index.html, plus the Haryana
+                                                          institutes of scripts/institutes.tsv; also writes public/data/colleges.json
      node scripts/import.js schools  <file.csv> [as-of]   UDISE+ school list (CSV); also writes public/data/schools.json,
                                                           the compact copy the page itself searches (no server needed)
-     node scripts/import.js colleges <file.csv> [as-of]   AISHE college list (CSV), merged with the featured ones
+     node scripts/import.js colleges <file.csv> [as-of]   AISHE college list (CSV), merged with those two
    Column names are matched loosely (see ALIASES) so exports from the India Data Portal,
    UDISE+ or AISHE can be used without editing headers. Restart the server (or `kill -HUP`) afterwards.
    ===================================================================== */
@@ -79,6 +80,8 @@ function write(file, obj) {
   console.log(`wrote ${path.relative(ROOT, path.join(DATA, file))} (${obj.items.length} rows)`);
 }
 
+function readData(file) { try { return JSON.parse(fs.readFileSync(path.join(DATA, file), 'utf8')); } catch (e) { return { items: [] }; } }
+
 /* ---------------- featured colleges from the page itself ---------------- */
 function featuredColleges() {
   const html = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
@@ -89,8 +92,51 @@ function featuredColleges() {
   return win.COLLEGES.map((c) => {
     const hry = c.region === 'hry', d = HARYANA_DISTRICTS.includes(c.city.en) ? c.city.en : '';
     return { name_en: c.n.en, name_hi: c.n.hi, city_en: c.city.en, city_hi: c.city.hi, district: hry ? d : '', state: hry ? 'Haryana' : '',
-      type: c.type, exam: c.exam, url: c.url, featured: true, source: 'Portal featured list', updated: today() };
+      type: c.type, exam: c.exam, url: c.url, featured: true, source: FEATURED, updated: today() };
   });
+}
+
+/* ---------------- colleges and institutes of Haryana (scripts/institutes.tsv) ---------------- */
+const FEATURED = 'Portal featured list';
+const INST_SOURCES = [['Directorate of Higher Education, Haryana', '2026-12-29'], ['Haryana State Board of Technical Education', '2026-12-29'], ['Skill Development and Industrial Training Department, Haryana', '2019']];
+const INST_KIND = { govt: 'Government', state: 'Government', central: 'Central government', aided: 'Government-aided', private: 'Private', deemed: 'Deemed university' };
+function readInstitutes() {
+  return fs.readFileSync(path.join(__dirname, 'institutes.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => {
+    const f = l.split('\t'), src = INST_SOURCES[+f[14]] || [FEATURED, ''];
+    if (f.length !== 15 || !INST_KIND[f[2]] || !HARYANA_DISTRICTS.includes(f[3])) throw new Error('institutes.tsv: ' + l);
+    return { name_en: f[1], name_hi: '', city_en: f[4], city_hi: '', district: f[3], state: 'Haryana', type: f[0], kind: INST_KIND[f[2]], university: f[9], exam: '', address: f[6], pincode: f[5], url: f[10],
+      women: f[7] ? 1 : 0, est: f[8], lat: f[11] ? +f[11] : '', lon: f[12] ? +f[12] : '', approx: f[13] ? +f[13] : 0, featured: false, source: src[0], updated: src[1] };
+  });
+}
+/* the whole college list: featured ones first (with the location the department lists or the TSV give them), then the institutes, then other rows (AISHE) */
+function allColleges(others) {
+  const inst = readInstitutes(), byName = new Map(inst.map((c) => [c.name_en, c])), used = new Set();
+  const old = new Map(readData('colleges.json').items.filter((c) => c.featured).map((c) => [c.name_en, c]));
+  const feat = featuredColleges().map((c) => {
+    const i = c.state === 'Haryana' && byName.get(c.name_en), o = old.get(c.name_en);
+    if (o && ['name_hi', 'city_en', 'type', 'exam', 'url'].every((k) => o[k] === c[k])) c.updated = o.updated;      // unchanged: keep its date
+    if (i) { used.add(i); ['kind', 'pincode', 'est', 'lat', 'lon', 'approx'].forEach((k) => { c[k] = i[k]; }); c.district = i.district; }
+    return c;
+  });
+  const rest = inst.filter((c) => !used.has(c)), lost = rest.filter((c) => c.source === FEATURED);
+  if (lost.length) throw new Error('institutes.tsv names a featured college that is not on the page: ' + lost.map((c) => c.name_en).join(', '));
+  const have = new Set(feat.concat(rest).map((c) => c.district + spell(c.name_en)));
+  return feat.concat(rest, others.filter((c) => !have.has(c.district + spell(c.name_en))));
+}
+function saveColleges(asOf, others) {
+  const items = allColleges(others);
+  write('colleges.json', { asOf, items });
+  /* the compact copy the page searches in the browser */
+  const lists = {}, sources = [], keep = ['name_en', 'name_hi', 'city_en', 'city_hi', 'district', 'state', 'type', 'kind', 'university', 'exam', 'address', 'pincode', 'url', 'women', 'est', 'aishe_code', 'phone', 'lat', 'lon', 'approx', 'featured'];
+  ['district', 'state', 'type', 'kind', 'university'].forEach((k) => { lists[k] = Array.from(new Set(items.map((c) => c[k]).filter(Boolean))).sort(); });
+  const rows = items.map((c) => {
+    let n = sources.findIndex((s) => s[0] === c.source && s[1] === c.updated); if (n < 0) n = sources.push([c.source, c.updated]) - 1;
+    return keep.map((k) => (lists[k] ? lists[k].indexOf(c[k] || '') : k === 'women' || k === 'featured' || k === 'approx' ? +c[k] || 0 : c[k] == null ? '' : c[k])).concat(n);
+  });
+  const head = JSON.stringify({ asOf, sources, lists, fields: keep.concat('src') });
+  fs.writeFileSync(path.join(ROOT, 'public', 'data', 'colleges.json'), head.slice(0, -1) + ',"rows":[\n' + rows.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
+  const inst = items.filter((c) => c.state === 'Haryana' && c.district);
+  console.log(`wrote public/data/colleges.json (${rows.length} rows; in Haryana ${inst.length}: placed at their village ${inst.filter((c) => c.approx === 1).length}, at their town ${inst.filter((c) => c.approx === 2).length}, not placed ${inst.filter((c) => c.lat === '' || c.lat == null).length})`);
 }
 
 function schoolsFrom(rows, asOf) {
@@ -251,8 +297,7 @@ function collegesFrom(rows, asOf) {
 const [cmd, file, asOfArg] = process.argv.slice(2);
 const asOf = asOfArg || today();
 if (cmd === 'seed-colleges') {
-  const old = (() => { try { return JSON.parse(fs.readFileSync(path.join(DATA, 'colleges.json'), 'utf8')); } catch (e) { return { items: [] }; } })();
-  write('colleges.json', { asOf: old.asOf || asOf, items: featuredColleges().concat(old.items.filter((c) => !c.featured)) });
+  saveColleges(asOf, readData('colleges.json').items.filter((c) => !c.featured && c.source === 'AISHE'));
 } else if (cmd === 'schools' && file) {
   const rows = parseCSV(fs.readFileSync(file, 'utf8')), items = schoolsFrom(rows, asOf);
   write('schools.json', { asOf, items });
@@ -264,8 +309,7 @@ if (cmd === 'seed-colleges') {
     if (d.length) console.log(`${name}: ${d.length} known schools hidden and placed again; half within ${at(0.5)} km, 90% within ${at(0.9)} km, 95% within ${at(0.95)} km`);
   });
 } else if (cmd === 'colleges' && file) {
-  const featured = featuredColleges(), names = new Set(featured.map((c) => c.name_en.toLowerCase()));
-  write('colleges.json', { asOf, items: featured.concat(collegesFrom(parseCSV(fs.readFileSync(file, 'utf8')), asOf).filter((c) => !names.has(c.name_en.toLowerCase()))) });
+  saveColleges(asOf, collegesFrom(parseCSV(fs.readFileSync(file, 'utf8')), asOf));
 } else {
   console.log('usage:\n  node scripts/import.js seed-colleges\n  node scripts/import.js schools <file.csv> [as-of YYYY-MM-DD]\n  node scripts/import.js check <file.csv>\n  node scripts/import.js colleges <file.csv> [as-of YYYY-MM-DD]');
   process.exit(1);
