@@ -58,8 +58,11 @@ in the UDISE code. School Corner still accepts manually typed school details.
 
 The import writes two copies: `server/data/schools.json` for the API (School Corner lookup) and the compact
 `public/data/schools.json` that the page downloads (about 260 KB compressed) when someone opens the school list.
-Commit both. The public copy leaves out map points that cannot be believed (1,236 of 8,365 now; the rule is in
-`scripts/import.js`), so those schools can be found by name but not through "Schools near me".
+Commit both. About one map point in seven in the source cannot be believed (a town centre, another village). The
+importer replaces those in the public copy with an approximate point: the school's village (from its other schools, or
+from the GeoNames list in `scripts/places-haryana.tsv`, CC BY 4.0), else its school cluster or town. The page writes
+"about" beside those distances. The rules and the reviewed village spellings are in `scripts/import.js`;
+`node scripts/import.js check <file.csv>` hides the good points and measures how far off the approximate ones are.
 "Schools near me" needs HTTPS, because browsers give a location only to secure pages.
 
 `server/data/scholarships.json` and `links.json` may hold flat rows that replace the bundled lists

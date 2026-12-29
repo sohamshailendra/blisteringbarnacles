@@ -43,7 +43,7 @@ const ALIASES = {
   name_hi: ['name_hi', 'hindi_name'],
   district: ['district', 'district_name', 'dist_name'],
   block: ['block', 'block_name', 'subdistrict_name'],
-  village: ['village', 'village_name', 'cluster', 'cluster_name', 'locality'],
+  village: ['village', 'village_name', 'cluster', 'cluster_name', 'locality'], cluster: ['cluster_name', 'cluster'],
   pincode: ['pincode', 'pin_code', 'pin'],
   mgmt: ['mgmt', 'management', 'management_name', 'sch_mgmt', 'school_management'],
   board: ['board', 'board_sec', 'board_hsec', 'aff_board_sec', 'aff_board_h_sec', 'affiliation_board', 'affiliated_board'],
@@ -120,46 +120,110 @@ function schoolsFrom(rows, asOf) {
      - a school of another village is within 20 m (town-centre points differ in the last digits only), or
      - the village has other schools and none of them is within 3 km, or
      - it is more than 25 km from the middle of its block and not within 15 km of the middle of its PIN code.
-   The school itself stays in the list, without a map link and without a distance. */
+   A school without a good point of its own gets an approximate one, and the page says so (`approx` in the file):
+     1 = its village: the middle of the village's other schools when they lie together, else the village of that name
+         in the GeoNames list (scripts/places-haryana.tsv) near its block;
+     2 = its area: the middle of its school cluster (the group of neighbouring schools UDISE puts it in), else its town.
+   With neither, the school stays in the list without a map point. `node scripts/import.js check <csv>` hides the
+   good points one by one and prints how far off the approximate ones would be. */
 function km(a, b) {
   const r = Math.PI / 180, h = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(h));
 }
 const median = (v) => { v = v.slice().sort((x, y) => x - y); const m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
 const code = (v) => { v = String(v).replace(/\D/g, ''); return v.length === 10 ? '0' + v : v; };   // exports that store the code as a number drop the leading zero
-function pointCheck(rows) {
-  const all = rows.map((r) => ({ udise: code(pick(r, 'udise')), lat: num(pick(r, 'lat')), lon: num(pick(r, 'lon')), pin: pick(r, 'pincode') })).filter((s) => s.udise.length === 11 && s.lat && s.lon);
-  const village = new Map(), block = new Map(), pin = new Map(), cell = new Map(), dec = (v) => (String(v).split('.')[1] || '').length;
-  const put = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
-  all.forEach((s) => { put(village, s.udise.slice(0, 9), s); put(block, s.udise.slice(0, 6), s); if (s.pin) put(pin, s.pin, s); put(cell, Math.floor(s.lat * 1000) + ',' + Math.floor(s.lon * 1000), s); });
-  const middle = (l) => [median(l.map((s) => s.lat)), median(l.map((s) => s.lon))];
-  block.forEach((l, k) => block.set(k, middle(l))); pin.forEach((l, k) => pin.set(k, l.length >= 4 ? middle(l) : null));
-  return (s) => {
-    if (!s.lat || !s.lon || dec(s.lat) <= 2 || dec(s.lon) <= 2) return false;
-    const v = s.udise.slice(0, 9), here = [s.lat, s.lon], others = (village.get(v) || []).filter((o) => o.udise !== s.udise);
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-      const near = cell.get((Math.floor(s.lat * 1000) + i) + ',' + (Math.floor(s.lon * 1000) + j)) || [];
-      if (near.some((o) => o.udise.slice(0, 9) !== v && km([o.lat, o.lon], here) <= 0.02)) return false;
-    }
-    if (others.length && !others.some((o) => km([o.lat, o.lon], here) <= 3)) return false;
-    const p = pin.get(s.pincode);
-    return km(block.get(s.udise.slice(0, 6)), here) <= 25 || !!p && km(p, here) <= 15;
-  };
+const middle = (l) => [median(l.map((s) => s.at[0])), median(l.map((s) => s.at[1]))];
+const spread = (l, m) => { const d = l.map((s) => km(m, s.at)).sort((a, b) => a - b); return d.length > 1 ? d[Math.floor(d.length * 0.75)] : 0; };
+function group(list, key) { const m = new Map(); list.forEach((s) => { const k = key(s); if (k) { if (!m.has(k)) m.set(k, []); m.get(k).push(s); } }); return m; }
+/* one spelling for a village name: Sikri, Seekri and "SEEKRI (12)" are the same */
+function spell(n) {
+  n = String(n).toLowerCase().replace(/\(.*?\)|[^a-z ]/g, ' ').replace(/\b(village|vill|city|urban|rural|ward|no|town|mc|part)\b/g, ' ').replace(/ /g, '');
+  [['aa', 'a'], ['ee', 'i'], ['oo', 'u'], ['ou', 'u'], ['w', 'v'], ['ph', 'f'], ['kh', 'k'], ['gh', 'g'], ['dh', 'd'], ['th', 't'], ['bh', 'b'], ['chh', 'ch'], ['sh', 's'], ['z', 'j'], ['y', 'i']]
+    .forEach(([a, b]) => { n = n.split(a).join(b); });
+  return n.replace(/(.)\1+/g, '$1').replace(/[ah]+$/, '') || n;
 }
-function publicSchools(items, asOf, good) {
+/* villages whose UDISE spelling is too far from the GeoNames one to match by rule; each was checked by eye against its block
+   and cluster (first 9 digits of the UDISE code: GeoNames name) */
+const SAME = {
+  '060301096': 'Katgorh', '060302012': 'Jhaguri', '060303025': 'Bhatauli', '060306002': 'Galauri', '060401036': 'Jandheri', '060405050': 'Pahladpur',
+  '060503029': 'Bad Sikri', '060505003': 'Bir Bangaran', '060605022': 'Rai Tikhana', '060606003': 'Urdanah', '060801050': 'Malakpur', '060805012': 'Gewana',
+  '060805003': 'Bali', '060805020': 'Kasendhi', '060901048': 'Sundarpur', '060904001': 'Amrali Khera', '060904078': 'Muhammad Khera', '061001075': 'Bhoda Hoshnak', '061004076': 'Lodhuwas',
+  '061041002': 'Nahla', '061104002': 'Arniwali', '061104046': 'Rindhawa', '061201028': 'Muhabbatpur ki Dhani', '061206041': 'Dhani Raepur', '061305007': 'Kayala',
+  '061401007': 'Gharnaoti', '061404017': 'Ghilaur Kalan', '061405018': 'Nayabas', '061501005': 'Bamnaula', '061501056': 'Shaikhupur Jat', '061502005': 'Barsa',
+  '061502007': 'Balaur', '061502030': 'Khirman', '061502052': 'Pamala', '061504032': 'Saraula', '061505018': 'Gangtian', '061505031': 'Paltra',
+  '061603069': 'Mahendragarh', '061701028': 'Dulehra Khurd', '061701090': 'Sanjarpur', '061701097': 'Sothani', '061704024': 'Kanharwas', '061705019': 'Bathwana',
+  '061705076': 'Kaunsiwas', '061705117': 'Tarkiawas', '061801017': 'Dhanwanpur', '061801105': 'Garhi Harsaru', '061802004': 'Husainka', '061802033': 'Langra',
+  '061802048': 'Mahaniyawas', '061802059': 'Panchgaon', '061916005': 'Aminpur', '062001006': 'Dudauli', '062004044': 'Kherli Nuh', '062006076': 'Chundhika',
+  '062102003': 'Wali Muhammadpur', '062110026': 'Fraserabad Misa', '062201062': 'Mahi Khurd',
+  '06120700122': 'Chaudhriwas'   // one school, filed under another village
+};
+function readPlaces() {
+  const m = new Map();
+  fs.readFileSync(path.join(__dirname, 'places-haryana.tsv'), 'utf8').split('\n').forEach((l) => {
+    const f = l.split('\t'); if (f.length < 4) return;
+    new Set([f[0], ...f[1].split(',')].filter(Boolean).map(spell)).forEach((k) => { if (!m.has(k)) m.set(k, []); m.get(k).push([+f[2], +f[3], f[4] === 'town']); });
+  });
+  return m;
+}
+function placer(rows) {
+  const all = rows.map((r) => ({ udise: code(pick(r, 'udise')), at: [num(pick(r, 'lat')), num(pick(r, 'lon'))], pin: pick(r, 'pincode'), village: pick(r, 'village'), cluster: pick(r, 'cluster').toLowerCase() }))
+    .filter((s) => s.udise.length === 11);
+  all.forEach((s) => { s.v = s.udise.slice(0, 9); s.b = s.udise.slice(0, 6); s.c = s.cluster && s.udise.slice(0, 4) + s.cluster; });
+  const has = all.filter((s) => s.at[0] && s.at[1]), dec = (v) => (String(v).split('.')[1] || '').length, cellOf = (s, i, j) => (Math.floor(s.at[0] * 1000) + i) + ',' + (Math.floor(s.at[1] * 1000) + j);
+  const village = group(has, (s) => s.v), block = group(has, (s) => s.b), pin = group(has, (s) => s.pin), cell = group(has, (s) => cellOf(s, 0, 0));
+  block.forEach((l, k) => block.set(k, middle(l))); pin.forEach((l, k) => pin.set(k, l.length >= 4 ? middle(l) : null));
+  has.forEach((s) => {
+    if (dec(s.at[0]) <= 2 || dec(s.at[1]) <= 2) return;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if ((cell.get(cellOf(s, i, j)) || []).some((o) => o.v !== s.v && km(o.at, s.at) <= 0.02)) return;
+    const others = village.get(s.v).filter((o) => o !== s);
+    if (others.length && !others.some((o) => km(o.at, s.at) <= 3)) return;
+    const p = pin.get(s.pin);
+    s.good = km(block.get(s.b), s.at) <= 25 || !!p && km(p, s.at) <= 15;
+  });
+  const good = has.filter((s) => s.good), places = readPlaces();
+  const gv = group(good, (s) => s.v), gn = group(good, (s) => s.b + spell(s.village)), gc = group(good, (s) => s.c), gb = group(good, (s) => s.b);
+  gb.forEach((l, k) => gb.set(k, l.length >= 3 ? middle(l) : null));
+  const gd = group(good, (s) => s.udise.slice(0, 4)); gd.forEach((l, k) => gd.set(k, middle(l)));
+  const but = (m, k, s, n) => { const l = (m.get(k) || []).filter((o) => o !== s); return l.length >= n ? l : null; };
+  function guess(s) {
+    const same = SAME[s.udise] || SAME[s.v]; let town = null;
+    const near = but(gc, s.c, s, 2), nearAt = near && middle(near), together = near && spread(near, nearAt) <= 5;
+    const mates = but(gv, s.v, s, 1) || but(gn, s.b + spell(s.village), s, 1);
+    if (mates && !SAME[s.udise]) {
+      const m = middle(mates);
+      if (mates.length > 1 ? spread(mates, m) <= 2.5 : !near || km(nearAt, m) <= 10) return [m, 1];
+    }
+    const from = gb.get(s.b) || (together ? nearAt : null) || gd.get(s.udise.slice(0, 4));
+    if (from) {
+      let l = (places.get(spell(same || s.village)) || []).filter((p) => km(from, p) <= (same ? 25 : 22));
+      if (l.length > 1 && l.some((p) => km(l[0], p) > 1.5)) {      // two villages of this name near the block: only the cluster can tell which
+        l = near ? l.sort((a, b) => km(nearAt, a) - km(nearAt, b)) : [];
+        if (l.length && km(nearAt, l[1]) < 2 * km(nearAt, l[0]) + 3) l = [];
+      }
+      if (l.length && !l[0][2]) return [l[0], 1];
+      town = l[0];      // a large town is too wide to call it the school's village
+    }
+    return together && (!gb.get(s.b) || km(gb.get(s.b), nearAt) <= 25) ? [nearAt, 2] : town ? [town, 2] : null;
+  }
+  const by = new Map(all.map((s) => [s.udise, s]));
+  const place = (udise) => { const s = by.get(udise); if (!s) return null; if (s.good) return [s.at, 0]; return guess(s); };
+  place.check = () => { const e = { 1: [], 2: [] }; good.forEach((s) => { const g = guess(s); if (g) e[g[1]].push(km(g[0], s.at)); }); return e; };
+  return place;
+}
+function publicSchools(items, asOf, place) {
   const lists = { district: [], mgmt: [], board: [], school_type: [] };
   Object.keys(lists).forEach((k) => { lists[k] = Array.from(new Set(items.map((s) => s[k]))).sort(); });
   const rows = items.map((s) => {
-    const ok = good(s);
+    const p = place(s.udise);
     return [s.udise, s.name, lists.district.indexOf(s.district), s.block, s.village, s.pincode, lists.mgmt.indexOf(s.mgmt), lists.board.indexOf(s.board), s.location,
-      s.class_from, s.class_to, lists.school_type.indexOf(s.school_type), s.est, s.teachers, s.students_x, s.students_xii, ok ? +s.lat.toFixed(5) : '', ok ? +s.lon.toFixed(5) : ''];
+      s.class_from, s.class_to, lists.school_type.indexOf(s.school_type), s.est, s.teachers, s.students_x, s.students_xii, p ? +p[0][0].toFixed(5) : '', p ? +p[0][1].toFixed(5) : '', p ? p[1] : 0];
   });
-  return { asOf, source: 'UDISE+', lists, fields: ['udise', 'name', 'district', 'block', 'village', 'pincode', 'mgmt', 'board', 'location', 'class_from', 'class_to', 'school_type', 'est', 'teachers', 'students_x', 'students_xii', 'lat', 'lon'], rows };
+  return { asOf, source: 'UDISE+', lists, fields: ['udise', 'name', 'district', 'block', 'village', 'pincode', 'mgmt', 'board', 'location', 'class_from', 'class_to', 'school_type', 'est', 'teachers', 'students_x', 'students_xii', 'lat', 'lon', 'approx'], rows };
 }
-function writePublicSchools(items, asOf, good) {
-  const out = publicSchools(items, asOf, good), head = JSON.stringify({ asOf: out.asOf, source: out.source, lists: out.lists, fields: out.fields });
+function writePublicSchools(items, asOf, place) {
+  const out = publicSchools(items, asOf, place), head = JSON.stringify({ asOf: out.asOf, source: out.source, lists: out.lists, fields: out.fields });
   fs.writeFileSync(path.join(ROOT, 'public', 'data', 'schools.json'), head.slice(0, -1) + ',"rows":[\n' + out.rows.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
-  console.log(`wrote public/data/schools.json (${out.rows.length} rows, ${out.rows.filter((r) => r[16] === '').length} without a reliable map point)`);
+  console.log(`wrote public/data/schools.json (${out.rows.length} rows; placed at their village ${out.rows.filter((r) => r[18] === 1).length}, at their area ${out.rows.filter((r) => r[18] === 2).length}, not placed ${out.rows.filter((r) => r[16] === '').length})`);
 }
 
 function collegesFrom(rows, asOf) {
@@ -181,11 +245,17 @@ if (cmd === 'seed-colleges') {
 } else if (cmd === 'schools' && file) {
   const rows = parseCSV(fs.readFileSync(file, 'utf8')), items = schoolsFrom(rows, asOf);
   write('schools.json', { asOf, items });
-  writePublicSchools(items, asOf, pointCheck(rows));
+  writePublicSchools(items, asOf, placer(rows));
+} else if (cmd === 'check' && file) {
+  const e = placer(parseCSV(fs.readFileSync(file, 'utf8'))).check();
+  [[1, 'village'], [2, 'area']].forEach(([k, name]) => {
+    const d = e[k].sort((a, b) => a - b), at = (q) => d[Math.floor(d.length * q)].toFixed(1);
+    if (d.length) console.log(`${name}: ${d.length} known schools hidden and placed again; half within ${at(0.5)} km, 90% within ${at(0.9)} km, 95% within ${at(0.95)} km`);
+  });
 } else if (cmd === 'colleges' && file) {
   const featured = featuredColleges(), names = new Set(featured.map((c) => c.name_en.toLowerCase()));
   write('colleges.json', { asOf, items: featured.concat(collegesFrom(parseCSV(fs.readFileSync(file, 'utf8')), asOf).filter((c) => !names.has(c.name_en.toLowerCase()))) });
 } else {
-  console.log('usage:\n  node scripts/import.js seed-colleges\n  node scripts/import.js schools <file.csv> [as-of YYYY-MM-DD]\n  node scripts/import.js colleges <file.csv> [as-of YYYY-MM-DD]');
+  console.log('usage:\n  node scripts/import.js seed-colleges\n  node scripts/import.js schools <file.csv> [as-of YYYY-MM-DD]\n  node scripts/import.js check <file.csv>\n  node scripts/import.js colleges <file.csv> [as-of YYYY-MM-DD]');
   process.exit(1);
 }
