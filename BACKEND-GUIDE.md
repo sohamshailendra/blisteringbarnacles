@@ -1,17 +1,17 @@
 # Backend guide — running the portal in online mode
 
 `public/index.html` is the whole site. Opened on its own (file://, plain static hosting) it runs in
-**offline mode**: the assessment, career tree, courses, scholarships, links and certificate all work, but
-the school directory and School Corner show "needs the portal server".
+**offline mode**: the assessment, career tree, courses, scholarships, links, certificate and (on any web hosting)
+the school directory all work, but School Corner shows "needs the portal server".
 
 `server/server.js` is that server. When the page finds `GET api/meta` it switches to **online mode**:
 
 | Feature | Offline | Online |
 |---|---|---|
 | Colleges | 39 bundled colleges | Bundled + any imported AISHE list, district filter, paging |
-| Schools directory | — | Search / filter the imported UDISE+ list |
+| Schools directory, Schools near me | Search / filter the UDISE+ list in the browser | Same, plus "Use in School Corner" |
 | School Corner (photo upload) | — | Coordinators submit school details + up to 5 photos, get a reference ID |
-| Certificate | Manual school name | School name suggestions |
+| Certificate | School name suggestions | School name suggestions |
 | Scholarships / links | Bundled | Bundled, or overridden from `server/data/*.json` |
 
 No dependencies — needs only Node 18 or newer.
@@ -49,9 +49,18 @@ Column names are matched loosely (`udise_code`, `school_name`, `district_name`, 
 `rural_urban`, `lowest_class`, `highest_class`, `latitude` …; see `ALIASES` in `scripts/import.js`).
 Restart the server, or send it `kill -HUP <pid>`, to load new data.
 
-The repository ships with the 39 featured colleges and **an empty school list**. Import the UDISE+
-CSV (India Data Portal → UDISE+ school directory, Haryana) to fill the schools directory and the UDISE
-lookup. Until then School Corner still works with manually typed school details.
+The repository ships with the 39 featured colleges and 8,365 Haryana schools that teach class 9 or above.
+The schools come from the India Data Portal's [UDISE "Basic Details of Schools"](https://ckandev.indiadataportal.com/dataset/udise/resource/457fddf1-982f-4c85-855d-5095578accc1)
+file (Ministry of Education data, Open Data Commons Attribution License). The portal retrieved it on
+12 January 2022, so newer schools and later changes are missing. To refresh the list, import a newer CSV:
+the importer keeps Haryana schools (code 06) that teach class 9 or above and restores a dropped leading zero
+in the UDISE code. School Corner still accepts manually typed school details.
+
+The import writes two copies: `server/data/schools.json` for the API (School Corner lookup) and the compact
+`public/data/schools.json` that the page downloads (about 260 KB compressed) when someone opens the school list.
+Commit both. The public copy leaves out map points that cannot be believed (1,236 of 8,365 now; the rule is in
+`scripts/import.js`), so those schools can be found by name but not through "Schools near me".
+"Schools near me" needs HTTPS, because browsers give a location only to secure pages.
 
 `server/data/scholarships.json` and `links.json` may hold flat rows that replace the bundled lists
 (`[]` = keep the bundled ones):

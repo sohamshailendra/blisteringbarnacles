@@ -48,8 +48,9 @@ server.
 
 - Whole site is one file, `public/index.html` (hash-routed views rendered from JS strings, inline CSS,
   bundled data). Must keep working opened straight from disk and on plain static hosting.
-- Optional zero-dependency Node server (`server/server.js`) switches on online mode: school directory
-  (UDISE+), larger college list (AISHE), School Corner photo uploads, school-name suggestions.
+- Optional zero-dependency Node server (`server/server.js`) switches on online mode: larger college list
+  (AISHE) and School Corner photo uploads. The school directory (UDISE+), "Schools near me" and school-name suggestions
+  work without it, from `public/data/schools.json`.
 - Features: 54-question assessment (interests/RIASEC, aptitude, work style, values, subjects, situation),
   results with dream and practical career lists, career tree after Class 10/12, ~careers library,
   colleges, scholarships, exam calendar, stream guide, compare, plan, wellbeing, links, School Corner,
