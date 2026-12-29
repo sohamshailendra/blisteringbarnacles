@@ -210,20 +210,31 @@ function placer(rows) {
   place.check = () => { const e = { 1: [], 2: [] }; good.forEach((s) => { const g = guess(s); if (g) e[g[1]].push(km(g[0], s.at)); }); return e; };
   return place;
 }
+/* government schools the UDISE file lacks (scripts/schools-extra.tsv); one that a newer UDISE file has is left out here */
+const EXTRA_ASOF = '2018-08-14';
+function extraSchools(items) {
+  const have = new Set(items.map((s) => s.district + spell(s.name)));
+  return fs.readFileSync(path.join(__dirname, 'schools-extra.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').map((l) => {
+    const f = l.split('\t');
+    return { name: f[1], district: f[2], block: f[3], village: f[4], pincode: f[5], location: f[6], class_to: +f[7], at: [+f[8], +f[9]] };
+  }).filter((s) => !have.has(s.district + spell(s.name)));
+}
 function publicSchools(items, asOf, place) {
   const lists = { district: [], mgmt: [], board: [], school_type: [] };
   Object.keys(lists).forEach((k) => { lists[k] = Array.from(new Set(items.map((s) => s[k]))).sort(); });
   const rows = items.map((s) => {
     const p = place(s.udise);
     return [s.udise, s.name, lists.district.indexOf(s.district), s.block, s.village, s.pincode, lists.mgmt.indexOf(s.mgmt), lists.board.indexOf(s.board), s.location,
-      s.class_from, s.class_to, lists.school_type.indexOf(s.school_type), s.est, s.teachers, s.students_x, s.students_xii, p ? +p[0][0].toFixed(5) : '', p ? +p[0][1].toFixed(5) : '', p ? p[1] : 0];
+      s.class_from, s.class_to, lists.school_type.indexOf(s.school_type), s.est, s.teachers, s.students_x, s.students_xii, p ? +p[0][0].toFixed(5) : '', p ? +p[0][1].toFixed(5) : '', p ? p[1] : 0, 0];
   });
-  return { asOf, source: 'UDISE+', lists, fields: ['udise', 'name', 'district', 'block', 'village', 'pincode', 'mgmt', 'board', 'location', 'class_from', 'class_to', 'school_type', 'est', 'teachers', 'students_x', 'students_xii', 'lat', 'lon', 'approx'], rows };
+  extraSchools(items).forEach((s) => rows.push(['', s.name, lists.district.indexOf(s.district), s.block, s.village, s.pincode, lists.mgmt.indexOf('Department of Education'), -1, s.location,
+    '', s.class_to, -1, '', '', '', '', s.at[0], s.at[1], 1, 1]));      // -1 = not known
+  return { asOf, source: 'UDISE+', sources: [['UDISE+', asOf], ['Haryana School Education Department', EXTRA_ASOF]], lists, fields: ['udise', 'name', 'district', 'block', 'village', 'pincode', 'mgmt', 'board', 'location', 'class_from', 'class_to', 'school_type', 'est', 'teachers', 'students_x', 'students_xii', 'lat', 'lon', 'approx', 'src'], rows };
 }
 function writePublicSchools(items, asOf, place) {
-  const out = publicSchools(items, asOf, place), head = JSON.stringify({ asOf: out.asOf, source: out.source, lists: out.lists, fields: out.fields });
+  const out = publicSchools(items, asOf, place), head = JSON.stringify({ asOf: out.asOf, source: out.source, sources: out.sources, lists: out.lists, fields: out.fields });
   fs.writeFileSync(path.join(ROOT, 'public', 'data', 'schools.json'), head.slice(0, -1) + ',"rows":[\n' + out.rows.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
-  console.log(`wrote public/data/schools.json (${out.rows.length} rows; placed at their village ${out.rows.filter((r) => r[18] === 1).length}, at their area ${out.rows.filter((r) => r[18] === 2).length}, not placed ${out.rows.filter((r) => r[16] === '').length})`);
+  console.log(`wrote public/data/schools.json (${out.rows.length} rows, ${out.rows.filter((r) => r[19]).length} of them from the department's list; placed at their village ${out.rows.filter((r) => r[18] === 1).length}, at their area ${out.rows.filter((r) => r[18] === 2).length}, not placed ${out.rows.filter((r) => r[16] === '').length})`);
 }
 
 function collegesFrom(rows, asOf) {
