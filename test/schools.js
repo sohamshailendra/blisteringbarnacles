@@ -34,6 +34,14 @@ assert.ok(blank < items.length * 0.01, 'too many schools without a map point: ' 
 assert.ok(extra.length === items.length - udise.length && pub.sources.length === 2 && extra.length < 100, 'sources');
 assert.strictEqual(new Set(extra.map((s) => s.district + s.name)).size, extra.length, 'no department school twice');
 extra.forEach((s) => assert.ok(s.lat !== '' && s.approx === 1 && s.district && s.mgmt === 'Department of Education', s.name + ': district and village location'));
+/* UDISE has whole blocks typed as degrees and minutes (29 deg 43.949 min as 29.43949), up to 40 km off; the importer repairs them */
+const places = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'places-haryana.tsv'), 'utf8').split('\n').map((l) => l.split('\t'));
+const away = (s, p) => Math.hypot((s.lat - p[2]) * 111, (s.lon - p[3]) * 97);
+[['Nissing', 'Bastli', 'Bastali'], ['Pataudi', 'Pataudi', 'Pataudi'], ['Gohana', 'Anwali', 'Anwali'], ['Narnaul', 'Balaha Kalan', 'Balaha Kalan']].forEach(([block, village, name]) => {
+  const l = items.filter((s) => s.block === block && s.village === village && s.lat !== ''), at = places.filter((p) => p[0] === name);
+  assert.ok(l.length && at.length, village + ': schools and a GeoNames point');
+  l.forEach((s) => assert.ok(at.some((p) => away(s, p) < 5), s.name + ': not at ' + village));
+});
 const page = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
 assert.ok(page.includes(extra.length + ' government schools missing there') && page.includes('वहाँ न मिले ' + extra.length + ' सरकारी'), 'the source note gives the right number');
 console.log(`schools ok — ${items.length} schools (${extra.length} from the department's list), ${approx} placed by village or area, ${blank} without a location, data of ${pub.asOf}`);

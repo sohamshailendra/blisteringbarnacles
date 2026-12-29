@@ -55,6 +55,11 @@ that file; edit it by hand and run `npm run seed`. It writes `server/data/colleg
 `public/data/colleges.json` that the page downloads; commit both. The ITIs come from a 2019 list, and most engineering, medical,
 nursing and B.Ed. colleges are in none of the sources. Do not add the principals' names or phone numbers the sources print.
 
+Map points: some UDISE+ points are degrees and minutes typed as decimals (all of Nissing block, much of Pataudi), up to 40 km off. The
+importer repairs them; `node scripts/import.js check <file.csv>` prints how many, and how accurate the approximate points are. The
+Haryana Space Applications Centre (hsac.org.in) has official village boundaries, but its terms forbid copying them without written
+permission, so nothing in this repository comes from there.
+
 The repository ships with 8,365 Haryana schools that teach class 9 or above.
 The schools come from the India Data Portal's [UDISE "Basic Details of Schools"](https://ckandev.indiadataportal.com/dataset/udise/resource/457fddf1-982f-4c85-855d-5095578accc1)
 file (Ministry of Education data, Open Data Commons Attribution License). The portal retrieved it on

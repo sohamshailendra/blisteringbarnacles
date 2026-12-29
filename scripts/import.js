@@ -160,12 +160,15 @@ function schoolsFrom(rows, asOf) {
 /* ---------------- the browser's copy of the school list ----------------
    About one map point in ten in the source is wrong: a town-centre point given to a village school, one point given to
    schools of several villages, or a point in another block. "Schools near me" would then send a student to the wrong
-   place, so a point is kept only if it can be believed. The schools of ALL levels in the file are the evidence
+   place, so a point is kept only if it can be believed. First, reread() repairs the points that were typed as degrees and
+   minutes (29 deg 43.949 min as 29.43949), which moves a school by up to 40 km; whole blocks, such as Nissing, have this error.
+   Then the schools of ALL levels in the file are the evidence
    (digits 1-9 of the UDISE code are the village or ward). A point is dropped when
      - it has 2 decimals or fewer (about 1 km), or
      - a school of another village is within 20 m (town-centre points differ in the last digits only), or
      - the village has other schools and none of them is within 3 km, or
-     - it is more than 25 km from the middle of its block and not within 15 km of the middle of its PIN code.
+     - it is more than 25 km from the middle of its block and not within 15 km of the middle of its PIN code, or
+     - GeoNames has its village more than 5 km away, nearer to the other schools of its cluster.
    A school without a good point of its own gets an approximate one, and the page says so (`approx` in the file):
      1 = its village: the middle of the village's other schools when they lie together, else the village of that name
          in the GeoNames list (scripts/places-haryana.tsv) near its block;
@@ -211,22 +214,59 @@ function readPlaces() {
   });
   return m;
 }
+/* Repairs points typed as degrees and minutes, or degrees, minutes and seconds, in a field meant for decimal degrees.
+   A school's point is re-read only when the plain reading is more than 4 km from every village of its name (or, where the name is not
+   in GeoNames, from the points of its own village, cluster or PIN code that did match), and the other reading is within 3 km and at
+   least 3 times nearer (8 km and 4 times for those neighbours). Minutes with decimals and minutes with seconds can look alike; when the two readings are more than 300 m
+   apart the school keeps the middle of them as an approximate point (`s.loose`). */
+function reread(has, places) {
+  const min = (v) => { const m = (v % 1) * 100; return m < 60 ? Math.floor(v) + m / 60 : null; };
+  const sec = (v) => { const m = (v % 1) * 100, x = (m % 1) * 100; return m < 60 && x < 60 ? Math.floor(v) + Math.floor(m) / 60 + x / 3600 : null; };
+  const nearest = (at, l) => l.reduce((d, p) => Math.min(d, km(at, p)), Infinity);
+  let n = 0;
+  function read(s, refs, reach, times) {
+    const raw = nearest(s.at, refs); if (raw <= 4) return true;
+    const a = s.at.map(min), b = s.at.map(sec); if (a.includes(null)) return false;
+    const two = !b.includes(null), at = two ? [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] : a, d = nearest(at, refs);
+    if (d > reach || d * times > raw) return false;
+    s.at = at; s.loose = two && km(a, b) > 0.3; s.reread = true; n++;
+    return true;
+  }
+  const rest = has.filter((s) => { const l = places.get(spell(SAME[s.udise] || SAME[s.v] || s.village)); return !(s.sure = !!l && read(s, l, 3, 3)); });
+  const sure = has.filter((s) => s.sure), by = [group(sure, (s) => s.v), group(sure, (s) => s.c), group(sure, (s) => s.b + s.pin)];
+  rest.forEach((s) => {
+    const l = [s.v, s.c, s.b + s.pin].map((k, i) => by[i].get(k)).find((x) => x && x.length > 1);
+    if (l) read(s, l.map((o) => o.at), 8, 4);
+  });
+  return n;
+}
 function placer(rows) {
-  const all = rows.map((r) => ({ udise: code(pick(r, 'udise')), at: [num(pick(r, 'lat')), num(pick(r, 'lon'))], pin: pick(r, 'pincode'), village: pick(r, 'village'), cluster: pick(r, 'cluster').toLowerCase() }))
+  const all = rows.map((r) => ({ udise: code(pick(r, 'udise')), at: [num(pick(r, 'lat')), num(pick(r, 'lon'))], pin: pick(r, 'pincode'), village: pick(r, 'village'), rural: /^rural/i.test(pick(r, 'location')), cluster: pick(r, 'cluster').toLowerCase() }))
     .filter((s) => s.udise.length === 11);
   all.forEach((s) => { s.v = s.udise.slice(0, 9); s.b = s.udise.slice(0, 6); s.c = s.cluster && s.udise.slice(0, 4) + s.cluster; });
-  const has = all.filter((s) => s.at[0] && s.at[1]), dec = (v) => (String(v).split('.')[1] || '').length, cellOf = (s, i, j) => (Math.floor(s.at[0] * 1000) + i) + ',' + (Math.floor(s.at[1] * 1000) + j);
+  const has = all.filter((s) => s.at[0] && s.at[1]); has.forEach((s) => { s.typed = s.at; });
+  const dec = (v) => (String(v).split('.')[1] || '').length, cellOf = (s, i, j) => (Math.floor(s.at[0] * 1000) + i) + ',' + (Math.floor(s.at[1] * 1000) + j);
+  const places = readPlaces(), fixed = reread(has, places);
   const village = group(has, (s) => s.v), block = group(has, (s) => s.b), pin = group(has, (s) => s.pin), cell = group(has, (s) => cellOf(s, 0, 0));
   block.forEach((l, k) => block.set(k, middle(l))); pin.forEach((l, k) => pin.set(k, l.length >= 4 ? middle(l) : null));
   has.forEach((s) => {
-    if (dec(s.at[0]) <= 2 || dec(s.at[1]) <= 2) return;
+    if (dec(s.typed[0]) <= 2 || dec(s.typed[1]) <= 2) return;
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if ((cell.get(cellOf(s, i, j)) || []).some((o) => o.v !== s.v && km(o.at, s.at) <= 0.02)) return;
     const others = village.get(s.v).filter((o) => o !== s);
     if (others.length && !others.some((o) => km(o.at, s.at) <= 3)) return;
     const p = pin.get(s.pin);
     s.good = km(block.get(s.b), s.at) <= 25 || !!p && km(p, s.at) <= 15;
   });
-  const good = has.filter((s) => s.good), places = readPlaces();
+  /* a village school whose point is in another place, often the nearest town: GeoNames has its village elsewhere, and the schools of its cluster are nearer to that */
+  const near = group(has.filter((s) => s.good), (s) => s.c);
+  const away = has.filter((s) => {
+    if (!s.good || !s.rural) return false;
+    const c = (near.get(s.c) || []).filter((o) => o.v !== s.v); if (c.length < 2) return false;
+    const m = middle(c), l = (places.get(spell(SAME[s.udise] || SAME[s.v] || s.village)) || []).filter((p) => km(p, m) <= 10);
+    return spread(c, m) <= 6 && l.length > 0 && l.every((p) => km(p, s.at) > 5 && km(p, m) * 1.5 < km(s.at, m));
+  });
+  away.forEach((s) => { s.good = false; });
+  const good = has.filter((s) => s.good);
   const gv = group(good, (s) => s.v), gn = group(good, (s) => s.b + spell(s.village)), gc = group(good, (s) => s.c), gb = group(good, (s) => s.b);
   gb.forEach((l, k) => gb.set(k, l.length >= 3 ? middle(l) : null));
   const gd = group(good, (s) => s.udise.slice(0, 4)); gd.forEach((l, k) => gd.set(k, middle(l)));
@@ -252,8 +292,9 @@ function placer(rows) {
     return together && (!gb.get(s.b) || km(gb.get(s.b), nearAt) <= 25) ? [nearAt, 2] : town ? [town, 2] : null;
   }
   const by = new Map(all.map((s) => [s.udise, s]));
-  const place = (udise) => { const s = by.get(udise); if (!s) return null; if (s.good) return [s.at, 0]; return guess(s); };
-  place.check = () => { const e = { 1: [], 2: [] }; good.forEach((s) => { const g = guess(s); if (g) e[g[1]].push(km(g[0], s.at)); }); return e; };
+  const place = (udise) => { const s = by.get(udise); if (!s) return null; if (s.good) return [s.at, s.loose ? 1 : 0]; return guess(s); };
+  place.fixed = fixed; place.away = away; place.good = good;
+  place.check = () => { const e = { 1: [], 2: [] }; good.filter((s) => !s.loose).forEach((s) => { const g = guess(s); if (g) e[g[1]].push(km(g[0], s.at)); }); return e; };
   return place;
 }
 /* government schools the UDISE file lacks (scripts/schools-extra.tsv); one that a newer UDISE file has is left out here */
@@ -303,7 +344,8 @@ if (cmd === 'seed-colleges') {
   write('schools.json', { asOf, items });
   writePublicSchools(items, asOf, placer(rows));
 } else if (cmd === 'check' && file) {
-  const e = placer(parseCSV(fs.readFileSync(file, 'utf8'))).check();
+  const place = placer(parseCSV(fs.readFileSync(file, 'utf8'))), e = place.check();
+  console.log(`${place.fixed} points typed as degrees and minutes repaired; ${place.away.length} village schools with a point somewhere else dropped`);
   [[1, 'village'], [2, 'area']].forEach(([k, name]) => {
     const d = e[k].sort((a, b) => a - b), at = (q) => d[Math.floor(d.length * q)].toFixed(1);
     if (d.length) console.log(`${name}: ${d.length} known schools hidden and placed again; half within ${at(0.5)} km, 90% within ${at(0.9)} km, 95% within ${at(0.95)} km`);
