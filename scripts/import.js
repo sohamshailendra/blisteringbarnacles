@@ -5,6 +5,8 @@
                                                           institutes of scripts/institutes.tsv; also writes public/data/colleges.json
      node scripts/import.js schools  <file.csv> [as-of]   UDISE+ school list (CSV); also writes public/data/schools.json,
                                                           the compact copy the page itself searches (no server needed)
+     node scripts/import.js gis                           puts scripts/gis-schools.tsv and map-schools.tsv into public/data/schools.json
+                                                          ("schools" does this too; this needs no CSV)
      node scripts/import.js colleges <file.csv> [as-of]   AISHE college list (CSV), merged with those two
    Column names are matched loosely (see ALIASES) so exports from the India Data Portal,
    UDISE+ or AISHE can be used without editing headers. Restart the server (or `kill -HUP`) afterwards.
@@ -136,7 +138,7 @@ function saveColleges(asOf, others) {
   const head = JSON.stringify({ asOf, sources, lists, fields: keep.concat('src') });
   fs.writeFileSync(path.join(ROOT, 'public', 'data', 'colleges.json'), head.slice(0, -1) + ',"rows":[\n' + rows.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
   const inst = items.filter((c) => c.state === 'Haryana' && c.district);
-  console.log(`wrote public/data/colleges.json (${rows.length} rows; in Haryana ${inst.length}: placed at their village ${inst.filter((c) => c.approx === 1).length}, at their town ${inst.filter((c) => c.approx === 2).length}, not placed ${inst.filter((c) => c.lat === '' || c.lat == null).length})`);
+  console.log(`wrote public/data/colleges.json (${rows.length} rows; in Haryana ${inst.length}: placed at their village ${inst.filter((c) => c.approx === 1).length}, at their town ${inst.filter((c) => c.approx === 2).length}, at one map listing ${inst.filter((c) => c.approx === 3).length}, not placed ${inst.filter((c) => c.lat === '' || c.lat == null).length})`);
 }
 
 function schoolsFrom(rows, asOf) {
@@ -172,6 +174,7 @@ function schoolsFrom(rows, asOf) {
    A school without a good point of its own gets an approximate one, and the page says so (`approx` in the file):
      1 = its village: the middle of the village's other schools when they lie together, else the village of that name
          in the GeoNames list (scripts/places-haryana.tsv) near its block;
+     3 = one listing on an open map (scripts/map-schools.tsv);
      2 = its area: the middle of its school cluster (the group of neighbouring schools UDISE puts it in), else its town.
    With neither, the school stays in the list without a map point. `node scripts/import.js check <csv>` hides the
    good points one by one and prints how far off the approximate ones would be. */
@@ -318,10 +321,44 @@ function publicSchools(items, asOf, place) {
     '', s.class_to, -1, '', '', '', '', s.at[0], s.at[1], 1, 1]));      // -1 = not known
   return { asOf, source: 'UDISE+', sources: [['UDISE+', asOf], ['Haryana School Education Department', EXTRA_ASOF]], lists, fields: ['udise', 'name', 'district', 'block', 'village', 'pincode', 'mgmt', 'board', 'location', 'class_from', 'class_to', 'school_type', 'est', 'teachers', 'students_x', 'students_xii', 'lat', 'lon', 'approx', 'src'], rows };
 }
-function writePublicSchools(items, asOf, place) {
-  const out = publicSchools(items, asOf, place), head = JSON.stringify({ asOf: out.asOf, source: out.source, sources: out.sources, lists: out.lists, fields: out.fields });
+/* locations and missing government schools from the Haryana GIS portal (scripts/gis-schools.tsv explains which are taken).
+   Only an approximate location is replaced, so a better point in a newer UDISE file wins. Safe to run twice. */
+const GIS = ['Haryana GIS portal', '2026-12-30'];
+function applyGis(out) {
+  const at = Object.fromEntries(out.fields.map((k, i) => [k, i])), L = out.lists;
+  out.sources = out.sources.slice(0, 2).concat([GIS]);
+  out.rows = out.rows.filter((r) => r[at.src] !== 2);
+  const by = new Map(out.rows.map((r) => [r[at.udise] || L.district[r[at.district]] + '/' + r[at.name], r]));
+  let moved = 0, added = 0;
+  fs.readFileSync(path.join(__dirname, 'gis-schools.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').forEach((l) => {
+    const f = l.split('\t'), r = by.get(f[1]);
+    if (f[0] === 'point') {
+      if (r && r[at.approx]) { r[at.lat] = +f[2]; r[at.lon] = +f[3]; r[at.approx] = 0; moved++; }
+    } else if (f[0] === 'new') {
+      if (r) return;
+      const d = L.district.indexOf(f[5]); if (d < 0 || f.length !== 10) throw new Error('gis-schools.tsv: ' + l);
+      const row = out.fields.map(() => '');
+      Object.entries({ udise: f[1], name: f[4], district: d, block: f[6], mgmt: L.mgmt.indexOf('Department of Education'), board: -1, location: f[7], class_from: +f[8], class_to: +f[9], school_type: -1, lat: +f[2], lon: +f[3], approx: 0, src: 2 }).forEach(([k, v]) => { row[at[k]] = v; });
+      out.rows.push(row); added++;
+    } else throw new Error('gis-schools.tsv: ' + l);
+  });
+  /* then the open maps (scripts/map-schools.tsv), again only where the location is not exact */
+  let exact = 0, about = 0;
+  fs.readFileSync(path.join(__dirname, 'map-schools.tsv'), 'utf8').split('\n').filter((l) => l && l[0] !== '#').forEach((l) => {
+    const f = l.split('\t'), r = by.get(f[0]);
+    if (f.length !== 6 || !['0', '3'].includes(f[3])) throw new Error('map-schools.tsv: ' + l);
+    if (!r || (r[at.lat] !== '' && !r[at.approx])) return;
+    r[at.lat] = +f[1]; r[at.lon] = +f[2]; r[at.approx] = +f[3]; if (+f[3]) about++; else exact++;
+  });
+  console.log(`open maps: ${exact} schools placed exactly, ${about} near their spot`);
+  console.log(`Haryana GIS portal: ${moved} approximate locations made exact, ${added} schools added`);
+  return out;
+}
+function writePublicSchools(items, asOf, place) { savePublicSchools(applyGis(publicSchools(items, asOf, place))); }
+function savePublicSchools(out) {
+  const head = JSON.stringify({ asOf: out.asOf, source: out.source, sources: out.sources, lists: out.lists, fields: out.fields });
   fs.writeFileSync(path.join(ROOT, 'public', 'data', 'schools.json'), head.slice(0, -1) + ',"rows":[\n' + out.rows.map((r) => JSON.stringify(r)).join(',\n') + '\n]}\n');
-  console.log(`wrote public/data/schools.json (${out.rows.length} rows, ${out.rows.filter((r) => r[19]).length} of them from the department's list; placed at their village ${out.rows.filter((r) => r[18] === 1).length}, at their area ${out.rows.filter((r) => r[18] === 2).length}, not placed ${out.rows.filter((r) => r[16] === '').length})`);
+  console.log(`wrote public/data/schools.json (${out.rows.length} rows, ${out.rows.filter((r) => r[19] === 1).length} of them from the department's list; placed at their village ${out.rows.filter((r) => r[18] === 1).length}, at their area ${out.rows.filter((r) => r[18] === 2).length}, at one map listing ${out.rows.filter((r) => r[18] === 3).length}, not placed ${out.rows.filter((r) => r[16] === '').length})`);
 }
 
 function collegesFrom(rows, asOf) {
@@ -343,6 +380,8 @@ if (cmd === 'seed-colleges') {
   const rows = parseCSV(fs.readFileSync(file, 'utf8')), items = schoolsFrom(rows, asOf);
   write('schools.json', { asOf, items });
   writePublicSchools(items, asOf, placer(rows));
+} else if (cmd === 'gis') {
+  savePublicSchools(applyGis(JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'schools.json'), 'utf8'))));
 } else if (cmd === 'check' && file) {
   const place = placer(parseCSV(fs.readFileSync(file, 'utf8'))), e = place.check();
   console.log(`${place.fixed} points typed as degrees and minutes repaired; ${place.away.length} village schools with a point somewhere else dropped`);
@@ -353,6 +392,6 @@ if (cmd === 'seed-colleges') {
 } else if (cmd === 'colleges' && file) {
   saveColleges(asOf, collegesFrom(parseCSV(fs.readFileSync(file, 'utf8')), asOf));
 } else {
-  console.log('usage:\n  node scripts/import.js seed-colleges\n  node scripts/import.js schools <file.csv> [as-of YYYY-MM-DD]\n  node scripts/import.js check <file.csv>\n  node scripts/import.js colleges <file.csv> [as-of YYYY-MM-DD]');
+  console.log('usage:\n  node scripts/import.js seed-colleges\n  node scripts/import.js schools <file.csv> [as-of YYYY-MM-DD]\n  node scripts/import.js gis\n  node scripts/import.js check <file.csv>\n  node scripts/import.js colleges <file.csv> [as-of YYYY-MM-DD]');
   process.exit(1);
 }

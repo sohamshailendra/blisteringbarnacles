@@ -32,7 +32,7 @@ items.forEach((c) => {
   assert.ok(!c.url || /^https?:\/\/[\w.-]+\.\w{2,}/.test(c.url), c.name_en + ': website ' + c.url);
   assert.ok(!/@|\b[6-9]\d{9}\b/.test(c.name_en + ' ' + c.address), c.name_en + ': an email or mobile number does not belong here');
   assert.strictEqual(c.lat === '', c.lon === '', c.name_en + ': half a map point');
-  assert.strictEqual(c.lat === '', !c.approx, c.name_en + ': approx is 1 (village) or 2 (town) for every location, else 0');
+  assert.ok([0, 1, 2, 3].includes(c.approx) && !(c.lat === '' && c.approx), c.name_en + ': approx is 0 (campus), 1 (village), 2 (town) or 3 (one map listing), and 0 without a location');
   if (c.lat !== '') assert.ok(c.lat > 27.6 && c.lat < 31 && c.lon > 74.4 && c.lon < 77.7, c.name_en + ': map point outside Haryana');
 });
 hry.forEach((c) => {
@@ -48,4 +48,6 @@ hry.filter((c) => c.lat !== '').forEach((c) => {
   const near = by[c.district].some((p) => Math.hypot((p[0] - c.lat) * 111, (p[1] - c.lon) * 97) < 8);
   assert.ok(near, c.name_en + ': location is not in ' + c.district);
 });
-console.log(`colleges ok — ${items.length} colleges (${hry.length} in Haryana), ${hry.filter((c) => c.approx === 1).length} placed by village, ${hry.filter((c) => c.approx === 2).length} by town, ${blank} without a location`);
+const exact = hry.filter((c) => c.lat !== '' && !c.approx).length;
+assert.ok(exact > 400, 'campus locations from the GIS portal: ' + exact);
+console.log(`colleges ok — ${items.length} colleges (${hry.length} in Haryana), ${exact} at their campus, ${hry.filter((c) => c.approx === 1).length} placed by village, ${hry.filter((c) => c.approx === 2).length} by town, ${hry.filter((c) => c.approx === 3).length} by one map listing, ${blank} without a location`);

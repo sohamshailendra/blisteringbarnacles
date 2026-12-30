@@ -7,554 +7,557 @@
 # A name equal to a featured college's English name adds the location to that college. The sources give an address, not a point, so the location is that of the
 # village (approx 1) or town (approx 2) in the address, from GeoNames (CC BY 4.0) and the UDISE+ schools there. Blank: the place could not be found with certainty.
 # The names and phone numbers of principals in the source lists are left out on purpose.
+# approx 0: the campus itself, from the Haryana GIS portal, https://www.gis.haryana.gov.in/gis (National Informatics Centre), read 30 December 2026. Matched by name and district; taken only
+# when within 4 km of the village, or 8 km of the town, in the address. The portal has no ITIs.
+# Open maps, read 30 December 2026 (sources and rules: scripts/map-schools.tsv): approx 0 where OpenStreetMap has the campus or a map listing agrees with the GIS point; approx 3 for one listing only.
 # type, name, management, district, place, PIN, address, for women, since, university, website, lat, lon, approx, src
-agri	CCS Haryana Agricultural University	state	Hisar	Hisar	125004						29.15394	75.72294	2	3
+agri	CCS Haryana Agricultural University	state	Hisar	Hisar	125004						29.13885	75.71560	3	3
 eng	Guru Jambheshwar University (GJUST)	state	Hisar	Hisar	125001						29.15394	75.72294	2	3
 agri	NDRI — National Dairy Research Institute	deemed	Karnal	Karnal	132001						29.69197	76.98448	2	3
 eng	NIT Kurukshetra	central	Kurukshetra	Thanesar	136119						29.96	76.8166	2	3
-mgmt	IIM Rohtak	central	Rohtak	Sunaria	124010						28.8592	76.5683	1	3
+mgmt	IIM Rohtak	central	Rohtak	Sunaria	124010						28.85294	76.54272	3	3
 med	University of Health Sciences / PGIMS	state	Rohtak	Rohtak	124001						28.89447	76.58917	2	3
 eng	DCRUST Murthal	state	Sonipat	Murthal	131039						29.0346	77.0842	1	3
-eng	IIIT Sonepat	central	Sonipat	Rai							28.9385	77.0947	2	3
+eng	IIIT Sonepat	central	Sonipat	Rai							28.98951	77.15115	0	3
 uni	Maharishi Markandeshwar (Deemed to be University)	deemed	Ambala	Mullana		Mullana, Ambala				http://www.mmambala.org	30.27459	77.04796	1	0
-uni	Maharishi Markandeshwar University	private	Ambala	Sadhopur		Sadopur		2010		http://mmambala.org	30.42	76.77661	1	0
-uni	Ch. Bansi Lal University	state	Bhiwani	Bhiwani						http://cblu.ac.in	28.79304	76.13968	2	0
+uni	Maharishi Markandeshwar University	private	Ambala	Sadhopur		Sadopur		2010		http://mmambala.org	30.42346	76.77269	0	0
+uni	Ch. Bansi Lal University	state	Bhiwani	Bhiwani						http://cblu.ac.in	28.8133	76.12738	0	0
 uni	Al-Falah University	private	Faridabad	Dhauj				2014		http://alfalahuniversity.edu.in	28.3408	77.1941	1	0
 uni	Lingaya’s University	deemed	Faridabad	Nachauli		Faridabad, Haryana				http://www.lingayasuniversity.edu.in/	28.4137	77.3983	1	0
-uni	Manav Rachna International Institute of Research and Studies	deemed	Faridabad	Faridabad						https://manavrachna.edu.in/	28.41124	77.31316	2	0
-uni	Manav Rachna University	private	Faridabad	Faridabad				2014		http://mru.edu.in/	28.41124	77.31316	2	0
-uni	Amity University	private	Gurugram	Panchgaon		Manesar		2010		http://amity.edu/gurgaon	28.3165	76.9019	1	0
-uni	Apeejay Stya University	private	Gurugram	Sohna				2010		http://university.apeejay.edu/	28.24737	77.06544	2	0
-uni	BML Munjal University	private	Gurugram	Kapriwas				2014		http://bmu.edu.in/	28.2433	76.8097	1	0
-uni	G.D. Goenka University	private	Gurugram	Sohna				2013		http://gdgoenkauniversity.com	28.24737	77.06544	2	0
-uni	Gurugram University	state	Gurugram	Gurugram						http://gurugramuniversity.ac.in	28.4601	77.02635	2	0
-uni	IILM University	private	Gurugram	Gurugram				2018		http://iilm.edu.in	28.4601	77.02635	2	0
-uni	K.R. Mangalam University	private	Gurugram	Sohna				2013		http://krmangalam.edu.in/	28.24737	77.06544	2	0
-uni	Shree Guru Gobind Singh Tricentenary University	private	Gurugram	Budhera				2013		http://sgtuniversity.ac.in	28.4803	76.9132	1	0
-uni	Starex University	private	Gurugram	Binola				2016		http://starexuniversity.com	28.301	76.8722	1	0
-uni	Sushant University	private	Gurugram	Gurugram				2012		http://sushantuniversity.edu.in/	28.4601	77.02635	2	0
-uni	The NorthCap University	private	Gurugram	Gurugram				1996		http://ncuindia.edu	28.4601	77.02635	2	0
+uni	Manav Rachna International Institute of Research and Studies	deemed	Faridabad	Faridabad						https://manavrachna.edu.in/	28.45036	77.28577	3	0
+uni	Manav Rachna University	private	Faridabad	Faridabad				2014		http://mru.edu.in/	28.45055	77.28365	0	0
+uni	Amity University	private	Gurugram	Panchgaon		Manesar		2010		http://amity.edu/gurgaon	28.31845	76.91372	0	0
+uni	Apeejay Stya University	private	Gurugram	Sohna				2010		http://university.apeejay.edu/	28.24156	77.07435	3	0
+uni	BML Munjal University	private	Gurugram	Kapriwas				2014		http://bmu.edu.in/	28.24725	76.81455	0	0
+uni	G.D. Goenka University	private	Gurugram	Sohna				2013		http://gdgoenkauniversity.com	28.26482	77.06454	0	0
+uni	Gurugram University	state	Gurugram	Gurugram						http://gurugramuniversity.ac.in	28.42378	77.06575	0	0
+uni	IILM University	private	Gurugram	Gurugram				2018		http://iilm.edu.in	28.43340	77.10340	0	0
+uni	K.R. Mangalam University	private	Gurugram	Sohna				2013		http://krmangalam.edu.in/	28.27124	77.06789	0	0
+uni	Shree Guru Gobind Singh Tricentenary University	private	Gurugram	Budhera				2013		http://sgtuniversity.ac.in	28.47834	76.90386	3	0
+uni	Starex University	private	Gurugram	Binola				2016		http://starexuniversity.com	28.29827	76.86833	0	0
+uni	Sushant University	private	Gurugram	Gurugram				2012		http://sushantuniversity.edu.in/	28.42980	77.10950	0	0
+uni	The NorthCap University	private	Gurugram	Gurugram				1996		http://ncuindia.edu	28.50385	77.05011	0	0
 uni	University of Design Innovation and Technology	private	Gurugram	Gurugram				2026		http://udit.edu.in	28.4601	77.02635	2	0
-uni	Om Sterling Global University	private	Hisar	Juglan				2019			29.2651	75.7675	1	0
-uni	Jagan Nath University	private	Jhajjar	Bahadurgarh				2013		http://jagannathuniversityncr.ac.in/	28.69287	76.93555	2	0
-uni	PDM University	private	Jhajjar	Bahadurgarh						http://pdm.ac.in	28.69287	76.93555	2	0
+uni	Om Sterling Global University	private	Hisar	Juglan				2019			29.24504	75.78149	3	0
+uni	Jagan Nath University	private	Jhajjar	Bahadurgarh				2013		http://jagannathuniversityncr.ac.in/	28.69162	76.93008	3	0
+uni	PDM University	private	Jhajjar	Bahadurgarh						http://pdm.ac.in	28.68736	76.88978	0	0
 uni	Sanskaram University	private	Jhajjar	Patauda				2023		http://sanskaramuniversity.ac.in/	28.4035	76.6767	1	0
 uni	Ch. Ranbir Singh University	state	Jind	Jind				2014		http://www.crsu.ac.in	29.31577	76.31502	2	0
-uni	Maharishi Valmiki Sanskrit University	state	Kaithal	Mundri		Mundri, kaithal				http://mvsu.ac.in	29.77742	76.50563	1	0
-uni	NIILM University	private	Kaithal	Kaithal				2011		http://niilmuniversity.in	29.80153	76.39959	2	0
-uni	Kurukshetra University	state	Kurukshetra	Kurukshetra						http://new.kuk.ac.in	29.9622	76.81661	1	0
-uni	Central University of Haryana	central	Mahendragarh	Jant Pali		Jant Pali, Mahendergarh				http://www.cuh.ac.in	28.3564	76.1625	1	0
-uni	MVN University	private	Palwal	Aurangabad						http://mvn.edu.in	28.0255	77.3351	1	0
-uni	Geeta University	private	Panipat	Naultha				2022		http://geetauniversity.edu.in	29.3062	76.8994	1	0
-uni	Indira Gandhi University	state	Rewari	Meerpur				2013		http://www.igu.ac.in	28.24282	76.69023	1	0
-uni	Baba Mast Nath University	private	Rohtak	Asthal Bohar						http://bmu.ac.in	28.8773	76.6443	1	0
+uni	Maharishi Valmiki Sanskrit University	state	Kaithal	Mundri		Mundri, kaithal				http://mvsu.ac.in	29.77824	76.4953	0	0
+uni	NIILM University	private	Kaithal	Kaithal				2011		http://niilmuniversity.in	29.86170	76.46090	0	0
+uni	Kurukshetra University	state	Kurukshetra	Kurukshetra						http://new.kuk.ac.in	29.95717	76.80752	0	0
+uni	Central University of Haryana	central	Mahendragarh	Jant Pali		Jant Pali, Mahendergarh				http://www.cuh.ac.in	28.35115	76.1337	0	0
+uni	MVN University	private	Palwal	Aurangabad						http://mvn.edu.in	28.01591	77.33274	0	0
+uni	Geeta University	private	Panipat	Naultha				2022		http://geetauniversity.edu.in	29.30417	76.89473	0	0
+uni	Indira Gandhi University	state	Rewari	Meerpur				2013		http://www.igu.ac.in	28.24174	76.69585	0	0
+uni	Baba Mast Nath University	private	Rohtak	Asthal Bohar						http://bmu.ac.in	28.87429	76.64415	0	0
 uni	Maharshi Dayanand University (MDU)	state	Rohtak	Rohtak						http://mdu.ac.in	28.89447	76.58917	2	0
-uni	Chaudhary Devi Lal University	state	Sirsa	Sirsa						http://cdlu.ac.in	29.53489	75.02898	2	0
-uni	Ashoka University	private	Sonipat	Rai				2014		http://ashoka.edu.in	28.9418	77.1054	2	0
-uni	Bhagat Phool Singh Mahila Vishwavidyalaya	state	Sonipat	Khanpur Kalan		Khanpur Kalan, Sonepat				http://bpsmv.ac.in	29.1577	76.79075	1	0
-law	Dr. B.R. Ambedkar National Law University	state	Sonipat	Rai						http://dbranlu.ac.in	28.9385	77.0947	2	0
-uni	O.P. Jindal Global University	deemed	Sonipat	Jagdishpur						https://jgu.edu.in/	28.9362	77.048	1	0
-uni	Rishihood University	private	Sonipat	Bahalgarh				2020		http://rishihood.edu.in/	28.9601	77.0941	2	0
-uni	SRM University	private	Sonipat	Rai				2013		http://srmuniversity.ac.in	28.9385	77.0947	2	0
-uni	World University of Design	private	Sonipat	Rai				2018		http://worlduniversityofdesign.ac.in	28.9385	77.0947	2	0
-uni	Arya Girls College, Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 6, Ambala Cantt	1	1959	Kurukshetra University, Kurukshetra	http://aryagirlscollegeamb.org	30.33492	76.8733	2	0
-uni	DAV College Ambala City	aided	Ambala	Ambala		Ward 6, Ambala City		1886	Kurukshetra University, Kurukshetra	http://davcambala.ac.in	30.36099	76.79782	2	0
+uni	Chaudhary Devi Lal University	state	Sirsa	Sirsa						http://cdlu.ac.in	29.54649	75.04383	0	0
+uni	Ashoka University	private	Sonipat	Rai				2014		http://ashoka.edu.in	28.94553	77.10237	0	0
+uni	Bhagat Phool Singh Mahila Vishwavidyalaya	state	Sonipat	Khanpur Kalan		Khanpur Kalan, Sonepat				http://bpsmv.ac.in	29.15159	76.80237	0	0
+law	Dr. B.R. Ambedkar National Law University	state	Sonipat	Rai						http://dbranlu.ac.in	28.94535	77.10305	0	0
+uni	O.P. Jindal Global University	deemed	Sonipat	Jagdishpur						https://jgu.edu.in/	28.92642	77.05658	0	0
+uni	Rishihood University	private	Sonipat	Bahalgarh				2020		http://rishihood.edu.in/	28.98228	77.08687	0	0
+uni	SRM University	private	Sonipat	Rai				2013		http://srmuniversity.ac.in	28.91867	77.13105	0	0
+uni	World University of Design	private	Sonipat	Rai				2018		http://worlduniversityofdesign.ac.in	28.94937	77.10198	0	0
+uni	Arya Girls College, Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 6, Ambala Cantt	1	1959	Kurukshetra University, Kurukshetra	http://aryagirlscollegeamb.org	30.35001	76.83939	0	0
+uni	DAV College Ambala City	aided	Ambala	Ambala		Ward 6, Ambala City		1886	Kurukshetra University, Kurukshetra	http://davcambala.ac.in	30.38348	76.77782	0	0
 uni	DAV College Naneola, Ambala City	aided	Ambala	Nanyola		Nanyola, Ambala I		1974	Kurukshetra University, Kurukshetra	http://davcnaneola.org	30.25339	76.57046	1	0
-uni	Dev Samaj College For Girls, Ambala City	private	Ambala	Ambala		Ward 4, Ambala City	1	1948	Kurukshetra University, Kurukshetra	http://dscg.edu.in	30.36099	76.79782	2	0
-uni	GMN College Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 4, Ambala Cantt		1948	Kurukshetra University, Kurukshetra	http://gmncollegeambala.com	30.33492	76.8733	2	0
+uni	Dev Samaj College For Girls, Ambala City	private	Ambala	Ambala		Ward 4, Ambala City	1	1948	Kurukshetra University, Kurukshetra	http://dscg.edu.in	30.37814	76.7654	0	0
+uni	GMN College Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 4, Ambala Cantt		1948	Kurukshetra University, Kurukshetra	http://gmncollegeambala.com	30.3477	76.8346	0	0
 uni	Government College for Women, Ambala City	govt	Ambala	Ambala		Ward 6, Ambala City	1	2012	Kurukshetra University, Kurukshetra	http://gcwambalacity.ac.in	30.36099	76.79782	2	0
 uni	Government College for Women, Shahzadpur	govt	Ambala	Bara Garh		Baragarh, Shahzadpur	1	2018	Kurukshetra University, Kurukshetra	http://gcws.ac.in	30.46303	77.0646	1	0
 uni	Government College, Ambala Cantt	govt	Ambala	Ambala Cantt.		Ward 20, Ambala Cantt		1997	Kurukshetra University, Kurukshetra	http://gcambalacantthry.edu.in	30.33492	76.8733	2	0
-uni	Government College, Naraingarh	govt	Ambala	Naraingarh		Ward 3, Naraingarh		1981	Kurukshetra University, Kurukshetra	http://gcnaraingarh.edu.in	30.47798	77.12804	2	0
-uni	Government College, Saha	govt	Ambala	Saha				2006	Kurukshetra University, Kurukshetra	http://gcsaha.ac.in	30.3134	76.9752	1	0
+uni	Government College, Naraingarh	govt	Ambala	Naraingarh		Ward 3, Naraingarh		1981	Kurukshetra University, Kurukshetra	http://gcnaraingarh.edu.in	30.4897	77.1368	0	0
+uni	Government College, Saha	govt	Ambala	Saha				2006	Kurukshetra University, Kurukshetra	http://gcsaha.ac.in	30.30372	76.97939	0	0
 uni	MDSD College	aided	Ambala	Ambala		Ward 1, Ambala City		1980	Kurukshetra University, Kurukshetra	http://mdsdcollege.ac.in	30.36099	76.79782	2	0
-uni	MPN College, Mullana (Ambala)	aided	Ambala	Mullana		Mullana, Barara		1981	Kurukshetra University, Kurukshetra	http://mpncmullana.ac.in	30.27459	77.04796	1	0
+uni	MPN College, Mullana (Ambala)	aided	Ambala	Mullana		Mullana, Barara		1981	Kurukshetra University, Kurukshetra	http://mpncmullana.ac.in	30.26677	77.0647	0	0
 uni	S.A. Jain PG College, Ambala	aided	Ambala	Ambala		Ward 4, Ambala City		1938	Kurukshetra University, Kurukshetra	http://sajaincollege.ac.in	30.36099	76.79782	2	0
-uni	Sanatan Dharma College, Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 19, Ambala Cantt		1916	Kurukshetra University, Kurukshetra	http://sdcollegeambala.org	30.33492	76.8733	2	0
-uni	Sant Mohan Singh Khalsa Labana Girls College, Ambala	aided	Ambala	Adhoya		Adhoi, Barara	1	1981	Kurukshetra University, Kurukshetra	http://smskhalsalabanacollege.com	30.18398	77.03038	1	0
-uni	Sri Guru Harkrishan Sahib Khalsa College	private	Ambala	Ambala Cantt.		Ward 1, Ambala Cantt		1993	Kurukshetra University, Kurukshetra	http://sghskhalsacollege.com	30.33492	76.8733	2	0
-uni	Adarsh Mahila Mahavidyalya, Bhiwani	aided	Bhiwani	Bhiwani		Bhiwani Jonpal, Bhiwani	1	1970	Ch. Bansi Lal University, Bhiwani	http://ammb.ac.in	28.79304	76.13968	2	0
-uni	Banwari Lal Jindal Suiwala College, Tosham	aided	Bhiwani	Tosham				1996	Ch. Bansi Lal University, Bhiwani	http://bljscollege.com	28.86999	75.9101	1	0
+uni	Sanatan Dharma College, Ambala Cantt	aided	Ambala	Ambala Cantt.		Ward 19, Ambala Cantt		1916	Kurukshetra University, Kurukshetra	http://sdcollegeambala.org	30.36103	76.84855	0	0
+uni	Sant Mohan Singh Khalsa Labana Girls College, Ambala	aided	Ambala	Adhoya		Adhoi, Barara	1	1981	Kurukshetra University, Kurukshetra	http://smskhalsalabanacollege.com	30.2174	77.04173	0	0
+uni	Sri Guru Harkrishan Sahib Khalsa College	private	Ambala	Ambala Cantt.		Ward 1, Ambala Cantt		1993	Kurukshetra University, Kurukshetra	http://sghskhalsacollege.com	30.40740	76.84880	0	0
+uni	Adarsh Mahila Mahavidyalya, Bhiwani	aided	Bhiwani	Bhiwani		Bhiwani Jonpal, Bhiwani	1	1970	Ch. Bansi Lal University, Bhiwani	http://ammb.ac.in	28.80098	76.13632	0	0
+uni	Banwari Lal Jindal Suiwala College, Tosham	aided	Bhiwani	Tosham				1996	Ch. Bansi Lal University, Bhiwani	http://bljscollege.com	28.8721	75.9251	0	0
 uni	GDC Memorial College, Bahal	private	Bhiwani	Behal				2011	Ch. Bansi Lal University, Bhiwani	http://gdccollege.edu.in	28.63014	75.61754	1	0
-uni	Government College for Girls, Kairu	govt	Bhiwani	Kairu			1	2018	Ch. Bansi Lal University, Bhiwani	http://gcgkairu.ac.in	28.69717	75.88144	1	0
-uni	Government College for Women, Bawani khera	govt	Bhiwani	Bawani Khera			1	2012	Ch. Bansi Lal University, Bhiwani	http://gcwbawanikhera.ac.in	28.94919	76.03108	2	0
+uni	Government College for Girls, Kairu	govt	Bhiwani	Kairu			1	2018	Ch. Bansi Lal University, Bhiwani	http://gcgkairu.ac.in	28.7022	75.87456	0	0
+uni	Government College for Women, Bawani khera	govt	Bhiwani	Bawani Khera			1	2012	Ch. Bansi Lal University, Bhiwani	http://gcwbawanikhera.ac.in	28.9471	76.0356	0	0
 uni	Government College for Women, Behal	govt	Bhiwani	Behal			1	2013	Ch. Bansi Lal University, Bhiwani	http://gcwbehal.ac.in	28.63014	75.61754	1	0
-uni	Government College for Women, Bhiwani	govt	Bhiwani	Bhiwani		Bhiwani Lohar, Bhiwani	1	2003	Ch. Bansi Lal University, Bhiwani	http://gcwbhiwani.ac.in	28.79304	76.13968	2	0
-uni	Government College for Women, Kharak	govt	Bhiwani	Kharak Kalan		Kharak Kalan, Bhiwani	1	2023	Ch. Bansi Lal University, Bhiwani	http://gcwkharak.ac.in	28.82644	76.3051	1	0
-uni	Government College for Women, Loharu	govt	Bhiwani	Loharu		Ward 5, Loharu	1	2018	Ch. Bansi Lal University, Bhiwani	http://gcgloharu.ac.in	28.42948	75.80852	2	0
-uni	Government College for Women, Tosham	govt	Bhiwani	Tosham			1	2007	Ch. Bansi Lal University, Bhiwani	http://gcwtosham.ac.in	28.86999	75.9101	1	0
+uni	Government College for Women, Bhiwani	govt	Bhiwani	Bhiwani		Bhiwani Lohar, Bhiwani	1	2003	Ch. Bansi Lal University, Bhiwani	http://gcwbhiwani.ac.in	28.8126	76.1279	0	0
+uni	Government College for Women, Kharak	govt	Bhiwani	Kharak Kalan		Kharak Kalan, Bhiwani	1	2023	Ch. Bansi Lal University, Bhiwani	http://gcwkharak.ac.in	28.82934	76.3081	0	0
+uni	Government College for Women, Loharu	govt	Bhiwani	Loharu		Ward 5, Loharu	1	2018	Ch. Bansi Lal University, Bhiwani	http://gcgloharu.ac.in	28.4292	75.8077	0	0
+uni	Government College for Women, Tosham	govt	Bhiwani	Tosham			1	2007	Ch. Bansi Lal University, Bhiwani	http://gcwtosham.ac.in	28.87536	75.92048	0	0
 uni	Government College, Bhiwani	govt	Bhiwani	Bhiwani		Bhiwani Lohar, Bhiwani		1971	Ch. Bansi Lal University, Bhiwani	http://gcbhiwani.ac.in	28.79304	76.13968	2	0
-uni	Government College, Issarwal	govt	Bhiwani	Isharwal		Isharwal, Tosham		2020	Ch. Bansi Lal University, Bhiwani		28.75984	75.70575	1	0
-uni	Government College, Kural	govt	Bhiwani	Kural		Kurdal, Loharu		2022	Ch. Bansi Lal University, Bhiwani	http://gckural.ac.in	28.6174	75.8606	1	0
+uni	Government College, Issarwal	govt	Bhiwani	Isharwal		Isharwal, Tosham		2020	Ch. Bansi Lal University, Bhiwani		28.76183	75.68662	0	0
+uni	Government College, Kural	govt	Bhiwani	Kural		Kurdal, Loharu		2022	Ch. Bansi Lal University, Bhiwani	http://gckural.ac.in	28.6175	75.8602	0	0
 uni	Government College, Loharu	govt	Bhiwani	Sukhdevsingh ka Bas		Sukhdev Singh Ka Bass 65, Loharu		1987	Ch. Bansi Lal University, Bhiwani	http://cblgcloharu.ac.in	28.4155	75.79343	1	0
 uni	Government College, Siwani	govt	Bhiwani	Barwa		Barwa, Siwani		1998	Ch. Bansi Lal University, Bhiwani	http://gcsiwani.ac.in	28.96608	75.60294	1	0
 uni	Little Hearts Degree College, Kusumbhi, Bhiwani	private	Bhiwani	Kusumbhi					Ch. Bansi Lal University, Bhiwani		28.72727	76.03471	1	0
-uni	Maharana Partap Mahila Mahavidyalaya, Bhiwani	private	Bhiwani	Paluwas		Paluwas, Bhiwani	1	2016	Ch. Bansi Lal University, Bhiwani	http://mpmm.inmpmm.in	28.80797	76.16093	1	0
-uni	Sharda Mahila Mahavidyalaya, Singhani, Bhiwani	private	Bhiwani	Singhani		Singhani, Loharu	1	2012	Ch. Bansi Lal University, Bhiwani	http://smmsinghani.org	28.52742	75.79235	1	0
-uni	Vaish College Bhiwani	aided	Bhiwani	Bhiwani		Ward 31, Bhiwani		1944	Ch. Bansi Lal University, Bhiwani	http://vaishcollegebhiwani.ac.in	28.79304	76.13968	2	0
-uni	Apeejay Saraswati P.G. College for Girls, Bhiwani	aided	Charkhi Dadri	Charkhi Dadri		Ward 5, Charkhi Dadri	1	1974	Ch. Bansi Lal University, Bhiwani	http://apeejay.edusaraswati	28.62148	76.21825	2	0
-uni	Government College for Women, Badhra	govt	Charkhi Dadri	Badhra			1	2014	Ch. Bansi Lal University, Bhiwani	http://gcwbadhra.ac.in	28.50861	75.93658	1	0
-uni	Government College, Baund Kalan	govt	Charkhi Dadri	Baund Kalan		Bond Kalan, Baund		1997	Ch. Bansi Lal University, Bhiwani	http://gcbaundkalan.ac.in	28.77916	76.34156	2	0
-uni	Government College, Kadma	govt	Charkhi Dadri	Kadma		Kadma, Jhojhu		2021	Ch. Bansi Lal University, Bhiwani	http://skggckadma.ac.in	28.45329	76.02745	1	0
-uni	Government College, Mandi Harya	govt	Charkhi Dadri	Mandhi Hariya		Mandi Haria, Badhra		2018	Ch. Bansi Lal University, Bhiwani	http://gcmandihariya.ac.in	28.54183	76.01874	1	0
-uni	Government P.G. College, Charkhi Dadri	govt	Charkhi Dadri	Bhervi		Bhervi, Charkhi Dadri		2021	Ch. Bansi Lal University, Bhiwani	http://gpgcchdadri.ac.in	28.59365	76.22559	1	0
+uni	Maharana Partap Mahila Mahavidyalaya, Bhiwani	private	Bhiwani	Paluwas		Paluwas, Bhiwani	1	2016	Ch. Bansi Lal University, Bhiwani	http://mpmm.inmpmm.in	28.8129	76.15133	0	0
+uni	Sharda Mahila Mahavidyalaya, Singhani, Bhiwani	private	Bhiwani	Singhani		Singhani, Loharu	1	2012	Ch. Bansi Lal University, Bhiwani	http://smmsinghani.org	28.52066	75.79606	0	0
+uni	Vaish College Bhiwani	aided	Bhiwani	Bhiwani		Ward 31, Bhiwani		1944	Ch. Bansi Lal University, Bhiwani	http://vaishcollegebhiwani.ac.in	28.7995	76.1283	0	0
+uni	Apeejay Saraswati P.G. College for Girls, Bhiwani	aided	Charkhi Dadri	Charkhi Dadri		Ward 5, Charkhi Dadri	1	1974	Ch. Bansi Lal University, Bhiwani	http://apeejay.edusaraswati	28.5921	76.2653	0	0
+uni	Government College for Women, Badhra	govt	Charkhi Dadri	Badhra			1	2014	Ch. Bansi Lal University, Bhiwani	http://gcwbadhra.ac.in	28.50844	75.93753	0	0
+uni	Government College, Baund Kalan	govt	Charkhi Dadri	Baund Kalan		Bond Kalan, Baund		1997	Ch. Bansi Lal University, Bhiwani	http://gcbaundkalan.ac.in	28.77689	76.33171	0	0
+uni	Government College, Kadma	govt	Charkhi Dadri	Kadma		Kadma, Jhojhu		2021	Ch. Bansi Lal University, Bhiwani	http://skggckadma.ac.in	28.4431	76.0221	0	0
+uni	Government College, Mandi Harya	govt	Charkhi Dadri	Mandhi Hariya		Mandi Haria, Badhra		2018	Ch. Bansi Lal University, Bhiwani	http://gcmandihariya.ac.in	28.54013	76.02614	0	0
+uni	Government P.G. College, Charkhi Dadri	govt	Charkhi Dadri	Bhervi		Bhervi, Charkhi Dadri		2021	Ch. Bansi Lal University, Bhiwani	http://gpgcchdadri.ac.in	28.5933	76.2207	0	0
 uni	I.S.M College for Girls Morwala, Charkhi Dadri	private	Charkhi Dadri	Morwala			1	2022	Ch. Bansi Lal University, Bhiwani	http://www.ismcollege.com	28.6391	76.4054	1	0
-uni	Janta Vidya Mandir Ganpat Rai Rasiwasia College, Charkhi Dadri	aided	Charkhi Dadri	Charkhi Dadri		Dadri, Charkhi Dadri		1965	Ch. Bansi Lal University, Bhiwani	http://jvmgrr.ac.in	28.59166	76.27161	2	0
-uni	Mahila Mahavidyalaya, Jhojhu Kalan	aided	Charkhi Dadri	Jhojhu Kalan		Jhojhu Kalan, Jhojhu	1	2005	Ch. Bansi Lal University, Bhiwani	http://mmjk.ac.in	28.52172	76.15576	1	0
-uni	Aggarwal College Ballabgarh	aided	Faridabad	Faridabad		Ward 39, Faridabad		1971	Maharishi Dayanand University, Rohtak	http://aggarwalcollege.org	28.41124	77.31316	2	0
-uni	DAV Centenary College, Faridabad	aided	Faridabad	Faridabad		Ward 16, Faridabad		1985	Maharishi Dayanand University, Rohtak	http://davccfbd.com	28.41124	77.31316	2	0
-uni	Government College for Girls, Ballabgarh	govt	Faridabad	Faridabad		Ward 32, Faridabad	1	2018	Maharishi Dayanand University, Rohtak	http://gcgballabgarh.ac.in	28.41124	77.31316	2	0
-uni	Government College for Girls, Nacholi	govt	Faridabad	Nachauli		Nachauli, Faridabad	1	2018	Maharishi Dayanand University, Rohtak	http://gcgnacholi.ac.in	28.4137	77.3983	1	0
+uni	Janta Vidya Mandir Ganpat Rai Rasiwasia College, Charkhi Dadri	aided	Charkhi Dadri	Charkhi Dadri		Dadri, Charkhi Dadri		1965	Ch. Bansi Lal University, Bhiwani	http://jvmgrr.ac.in	28.5909	76.2807	0	0
+uni	Mahila Mahavidyalaya, Jhojhu Kalan	aided	Charkhi Dadri	Jhojhu Kalan		Jhojhu Kalan, Jhojhu	1	2005	Ch. Bansi Lal University, Bhiwani	http://mmjk.ac.in	28.53157	76.15437	0	0
+uni	Aggarwal College Ballabgarh	aided	Faridabad	Faridabad		Ward 39, Faridabad		1971	Maharishi Dayanand University, Rohtak	http://aggarwalcollege.org	28.33958	77.32154	0	0
+uni	DAV Centenary College, Faridabad	aided	Faridabad	Faridabad		Ward 16, Faridabad		1985	Maharishi Dayanand University, Rohtak	http://davccfbd.com	28.3965	77.29373	0	0
+uni	Government College for Girls, Ballabgarh	govt	Faridabad	Faridabad		Ward 32, Faridabad	1	2018	Maharishi Dayanand University, Rohtak	http://gcgballabgarh.ac.in	28.34104	77.32174	0	0
+uni	Government College for Girls, Nacholi	govt	Faridabad	Nachauli		Nachauli, Faridabad	1	2018	Maharishi Dayanand University, Rohtak	http://gcgnacholi.ac.in	28.4119	77.3998	0	0
 uni	Government College for Women, Faridabad	govt	Faridabad	Faridabad		Ward 31, Faridabad	1	1992	Maharishi Dayanand University, Rohtak	http://gcwfaridabad.ac.in	28.41124	77.31316	2	0
-uni	Government College, Faridabad	govt	Faridabad	Faridabad		Ward 31, Faridabad		1971	Maharishi Dayanand University, Rohtak	http://gcfaridabad.ac.in	28.41124	77.31316	2	0
+uni	Government College, Faridabad	govt	Faridabad	Faridabad		Ward 31, Faridabad		1971	Maharishi Dayanand University, Rohtak	http://gcfaridabad.ac.in	28.40492	77.31278	0	0
 uni	Government College, Kheri Gujran	govt	Faridabad	Faridabad		Ward 6, Faridabad		2015	Maharishi Dayanand University, Rohtak	http://gckherigujran.ac.in	28.41124	77.31316	2	0
-uni	Government College, Mohna	govt	Faridabad	Mohna		Mohna, Ballabgarh		2017	Maharishi Dayanand University, Rohtak	http://gcmohna.edu.in	28.223	77.442	1	0
-uni	Government College, Sector 23, Ballabgarh	govt	Faridabad	Ballabgarh							28.3411	77.32324	2	0
-uni	Government College, Tigaon	govt	Faridabad	Tigaon				1980	Maharishi Dayanand University, Rohtak	http://gctigaon.ac.in	28.35065	77.3933	1	0
-uni	KL Mehta Dayanand College for Women, Faridabad	aided	Faridabad	Faridabad		Ward 15, Faridabad	1	1970	Maharishi Dayanand University, Rohtak	http://klmehtadcw.org	28.41124	77.31316	2	0
-uni	St peter's College, Faridabad	private	Faridabad	Faridabad		Ward 28, Faridabad		2022	Maharishi Dayanand University, Rohtak	http://stpetersfaridabad.com	28.41124	77.31316	2	0
-uni	Defence Degree College, Tohana	private	Fatehabad	Amani		Amani, Tohana		2014	Chaudhary Devi Lal University, Sirsa	http://defenceedugroup.com	29.6707	75.85732	1	0
+uni	Government College, Mohna	govt	Faridabad	Mohna		Mohna, Ballabgarh		2017	Maharishi Dayanand University, Rohtak	http://gcmohna.edu.in	28.2241	77.4387	0	0
+uni	Government College, Sector 23, Ballabgarh	govt	Faridabad	Ballabgarh							28.36299	77.29658	0	0
+uni	Government College, Tigaon	govt	Faridabad	Tigaon				1980	Maharishi Dayanand University, Rohtak	http://gctigaon.ac.in	28.34978	77.38941	0	0
+uni	KL Mehta Dayanand College for Women, Faridabad	aided	Faridabad	Faridabad		Ward 15, Faridabad	1	1970	Maharishi Dayanand University, Rohtak	http://klmehtadcw.org	28.39677	77.29811	0	0
+uni	St peter's College, Faridabad	private	Faridabad	Faridabad		Ward 28, Faridabad		2022	Maharishi Dayanand University, Rohtak	http://stpetersfaridabad.com	28.4071	77.3432	0	0
+uni	Defence Degree College, Tohana	private	Fatehabad	Amani		Amani, Tohana		2014	Chaudhary Devi Lal University, Sirsa	http://defenceedugroup.com	29.68552	75.86942	0	0
 uni	Government College for Women, Bhodia Khera	govt	Fatehabad	Bhodia Khera		Bhodia Khera, Fatehabad	1	1998	Chaudhary Devi Lal University, Sirsa	http://gcwbhodiakhera.ac.in	29.49273	75.4231	1	0
-uni	Government College for Women, Ratia	govt	Fatehabad	Jakhan Dadi		Dhani Jakhandadi, Ratia	1	2012	Chaudhary Devi Lal University, Sirsa	http://gcwratia.ac.in	29.66361	75.57509	1	0
-uni	Government College, Bhattu Kalan	govt	Fatehabad	Bhattu Kalan				1987	Chaudhary Devi Lal University, Sirsa	http://gcbhattu.edu.in	29.38505	75.3403	1	0
-uni	Government College, Bhuna	govt	Fatehabad	Bhuna		Ward 1, Bhuna		2015	Chaudhary Devi Lal University, Sirsa	http://gcbhuna.ac.in	29.53843	75.70924	2	0
+uni	Government College for Women, Ratia	govt	Fatehabad	Jakhan Dadi		Dhani Jakhandadi, Ratia	1	2012	Chaudhary Devi Lal University, Sirsa	http://gcwratia.ac.in	29.6629	75.5756	0	0
+uni	Government College, Bhattu Kalan	govt	Fatehabad	Bhattu Kalan				1987	Chaudhary Devi Lal University, Sirsa	http://gcbhattu.edu.in	29.3808	75.3465	0	0
+uni	Government College, Bhuna	govt	Fatehabad	Bhuna		Ward 1, Bhuna		2015	Chaudhary Devi Lal University, Sirsa	http://gcbhuna.ac.in	29.5386	75.7052	0	0
 uni	Government College, Fatehabad	govt	Fatehabad	Fatehabad		Ward 10, Fatehabad		2023	Chaudhary Devi Lal University, Sirsa	http://gcfatehabad.ac.in	29.51525	75.45554	2	0
-uni	Government College, Ratia	govt	Fatehabad	Ratia				1999	Chaudhary Devi Lal University, Sirsa	http://ktgcratia.ac.in	29.69029	75.57688	2	0
-uni	Government College, Tohana	govt	Fatehabad	Tohana		Ward 13, Tohana		1980	Chaudhary Devi Lal University, Sirsa	http://gctohana.ac.in	29.71332	75.90441	2	0
-uni	Manohar Memorial (PG) College, Fatehabad	aided	Fatehabad	Fatehabad		Ward 23, Fatehabad		1970	Chaudhary Devi Lal University, Sirsa	http://mmcollegeonline.com	29.51525	75.45554	2	0
+uni	Government College, Ratia	govt	Fatehabad	Ratia				1999	Chaudhary Devi Lal University, Sirsa	http://ktgcratia.ac.in	29.67462	75.5558	0	0
+uni	Government College, Tohana	govt	Fatehabad	Tohana		Ward 13, Tohana		1980	Chaudhary Devi Lal University, Sirsa	http://gctohana.ac.in	29.7051	75.8983	0	0
+uni	Manohar Memorial (PG) College, Fatehabad	aided	Fatehabad	Fatehabad		Ward 23, Fatehabad		1970	Chaudhary Devi Lal University, Sirsa	http://mmcollegeonline.com	29.5187	75.4425	0	0
 uni	Mukhtiar Singh Memorial Degree College, Behbalpur	private	Fatehabad	Behbalpur		Behbalpur, Nagpur		2018	Chaudhary Devi Lal University, Sirsa	http://msmdcollege.in	29.61954	75.34614	1	0
-uni	Shri Durga Mahila Mahavidyalaya Tohana	private	Fatehabad	Tohana		Ward 17, Tohana	1	2003	Chaudhary Devi Lal University, Sirsa	http://sdmmtohana.org.in	29.71332	75.90441	2	0
-uni	D GC Gurgaon	govt	Gurugram	Gurugram		Ward 7, Gurgaon		1980	Gurugram University, Gurugram	http://dgcgurugram.ac.in	28.4601	77.02635	2	0
+uni	Shri Durga Mahila Mahavidyalaya Tohana	private	Fatehabad	Tohana		Ward 17, Tohana	1	2003	Chaudhary Devi Lal University, Sirsa	http://sdmmtohana.org.in	29.70614	75.88347	0	0
+uni	D GC Gurgaon	govt	Gurugram	Gurugram		Ward 7, Gurgaon		1980	Gurugram University, Gurugram	http://dgcgurugram.ac.in	28.48264	77.0236	0	0
 uni	D.P.G Degree College	private	Gurugram	Gurugram		Tikli, Gurgaon		2015	Gurugram University, Gurugram	http://dpgdegreecollege.com	28.4601	77.02635	2	0
-uni	Fore Academy of Management Education, Sector 32, Gurugram	private	Gurugram	Gurugram		Ward 28, Gurgaon		2022	Gurugram University, Gurugram	http://foreacademy.org	28.4601	77.02635	2	0
-uni	Government College for Girls, Manesar	govt	Gurugram	Manesar			1	2018	Gurugram University, Gurugram	http://gcgmanesar.ac.in	28.35311	76.94036	2	0
-uni	Government College for Girls, Sector-52, Gurugram	govt	Gurugram	Gurugram		Ward 31, Gurgaon	1	2019	Gurugram University, Gurugram	http://gcgsec52ggn.ac.in	28.4601	77.02635	2	0
-uni	Government College for Women, Sector-14 Gurugram	govt	Gurugram	Gurugram		Ward 19, Gurgaon	1	1959	Gurugram University, Gurugram	http://gcggn.ac.in	28.4601	77.02635	2	0
+uni	Fore Academy of Management Education, Sector 32, Gurugram	private	Gurugram	Gurugram		Ward 28, Gurgaon		2022	Gurugram University, Gurugram	http://foreacademy.org	28.4437	77.0439	0	0
+uni	Government College for Girls, Manesar	govt	Gurugram	Manesar			1	2018	Gurugram University, Gurugram	http://gcgmanesar.ac.in	28.33665	76.93015	0	0
+uni	Government College for Girls, Sector-52, Gurugram	govt	Gurugram	Gurugram		Ward 31, Gurgaon	1	2019	Gurugram University, Gurugram	http://gcgsec52ggn.ac.in	28.4706	77.0572	0	0
+uni	Government College for Women, Sector-14 Gurugram	govt	Gurugram	Gurugram		Ward 19, Gurgaon	1	1959	Gurugram University, Gurugram	http://gcggn.ac.in	28.46781	77.0426	0	0
 uni	Government College, Jatauli Haily Mandi	govt	Gurugram	Gudhana		Ghudana, Pataudi		1970	Gurugram University, Gurugram	http://gcjhm.ac.in	28.34625	76.69109	1	0
 uni	Government College, Pataudi	govt	Gurugram	Khor		Khor, Pataudi		2022	Gurugram University, Gurugram	http://www.gcpataudi.ac.in	28.2977	76.74622	1	0
-uni	Government College, Rithoj	govt	Gurugram	Rithoj		Rethoj, Sohna		2018	Gurugram University, Gurugram	http://gcrithoj.ac.in	28.3515	77.1006	1	0
-uni	Government College, Sector-9 Gurugram	govt	Gurugram	Gurugram		Ward 9, Gurgaon		2004	Gurugram University, Gurugram	http://gcsector9.ac.in	28.4601	77.02635	2	0
-uni	Government College, Sidhrawali	govt	Gurugram	Sidhrawali		Sidhrawali, Pataudi		1971	Gurugram University, Gurugram	http://gcsidhrawali.ac.in	28.265	76.8346	1	0
+uni	Government College, Rithoj	govt	Gurugram	Rithoj		Rethoj, Sohna		2018	Gurugram University, Gurugram	http://gcrithoj.ac.in	28.3533	77.1037	0	0
+uni	Government College, Sector-9 Gurugram	govt	Gurugram	Gurugram		Ward 9, Gurgaon		2004	Gurugram University, Gurugram	http://gcsector9.ac.in	28.45784	76.99473	0	0
+uni	Government College, Sidhrawali	govt	Gurugram	Sidhrawali		Sidhrawali, Pataudi		1971	Gurugram University, Gurugram	http://gcsidhrawali.ac.in	28.2606	76.8327	0	0
 uni	Government College, Sultanpur (Farrukhnagar)	govt	Gurugram	Sultan Pur		Sultanpur, Farrukh Nagar		2019	Gurugram University, Gurugram	http://gcfarrukhnagar.ac.in	28.46018	76.87168	1	0
 uni	Indian School of Hospitality, Shikhopur, Sec-83 Gurugram	private	Gurugram	Kherki		Kherki, Gurgaon		2018	Gurugram University, Gurugram	http://ish.edu.in	28.31004	76.93759	1	0
-uni	JK Business School (Degree College)	private	Gurugram	Bhondsi		Bhondsi, Gurgaon		2009	Gurugram University, Gurugram	http://jkbschool.org	28.36057	77.06574	1	0
-uni	N.B.G.S.M College, Gurugram	aided	Gurugram	Sohna		Ward 14, Sohna		1975	Gurugram University, Gurugram	http://nbgsmc.ac.in	28.24737	77.06544	2	0
-uni	Suraj Degree College, Sector-75, Gurugram	private	Gurugram	Darbari Pur		Darbaripur, Gurgaon		2017	Gurugram University, Gurugram	http://surajeducation.in	28.38538	77.00792	1	0
-uni	Chhaju Ram Memorial Jat College, Hisar	aided	Hisar	Hisar		Ward 20, Hisar		1967	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://www.crmjatcollege.ac.in	29.15394	75.72294	2	0
-uni	Dayanand College, Hisar	aided	Hisar	Hisar		Ward 20, Hisar		1950	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://dncollege.com	29.15394	75.72294	2	0
+uni	JK Business School (Degree College)	private	Gurugram	Bhondsi		Bhondsi, Gurgaon		2009	Gurugram University, Gurugram	http://jkbschool.org	28.34646	77.08295	0	0
+uni	N.B.G.S.M College, Gurugram	aided	Gurugram	Sohna		Ward 14, Sohna		1975	Gurugram University, Gurugram	http://nbgsmc.ac.in	28.24632	77.06916	0	0
+uni	Suraj Degree College, Sector-75, Gurugram	private	Gurugram	Darbari Pur		Darbaripur, Gurgaon		2017	Gurugram University, Gurugram	http://surajeducation.in	28.39847	77.01163	0	0
+uni	Chhaju Ram Memorial Jat College, Hisar	aided	Hisar	Hisar		Ward 20, Hisar		1967	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://www.crmjatcollege.ac.in	29.14918	75.72413	0	0
+uni	Dayanand College, Hisar	aided	Hisar	Hisar		Ward 20, Hisar		1950	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://dncollege.com	29.15916	75.71536	0	0
 uni	E-Five College For Women, Hisar	private	Hisar	Garhi		Garhi, Hansi I	1	2022	Gurugram University, Gurugram	http://thee5college.com	29.0676	76.0739	1	0
-uni	Fateh Chand College for Women, Hisar	aided	Hisar	Hisar		Ward 1, Hisar	1	1954	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://fcchisar.com	29.15394	75.72294	2	0
-uni	Government College for Girls, Datta	govt	Hisar	Datta		Data, Hansi I	1	2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcgdatta.ac.in	29.26778	75.99712	1	0
-uni	Government College for Girls, Ugalan	govt	Hisar	Ugalan		Ugalan, Hansi Ii	1	2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcgugalan.ac.in	29.1658	76.2631	1	0
-uni	Government College for Women, Hisar	govt	Hisar	Hisar		Bir Hisar, Hisar Ii	1	2003	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcwhisar.ac.in	29.15394	75.72294	2	0
-uni	Government College, Adampur	govt	Hisar	Adampur				1981	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcadampur.ac.in	29.28026	75.46818	2	0
-uni	Government College, Agroha	govt	Hisar	Agroha				2020	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcagroha.ac.in	29.33119	75.62712	1	0
+uni	Fateh Chand College for Women, Hisar	aided	Hisar	Hisar		Ward 1, Hisar	1	1954	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://fcchisar.com	29.15186	75.72112	0	0
+uni	Government College for Girls, Datta	govt	Hisar	Datta		Data, Hansi I	1	2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcgdatta.ac.in	29.27088	75.99434	0	0
+uni	Government College for Girls, Ugalan	govt	Hisar	Ugalan		Ugalan, Hansi Ii	1	2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcgugalan.ac.in	29.1685	76.2573	0	0
+uni	Government College for Women, Hisar	govt	Hisar	Hisar		Bir Hisar, Hisar Ii	1	2003	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcwhisar.ac.in	29.1804	75.7362	0	0
+uni	Government College, Adampur	govt	Hisar	Adampur				1981	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcadampur.ac.in	29.27849	75.46863	0	0
+uni	Government College, Agroha	govt	Hisar	Agroha				2020	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcagroha.ac.in	29.33182	75.62759	0	0
 uni	Government College, Balasmand	govt	Hisar	Balsamand		Balsmand, Hisar Ii		2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcbalsamand.ac.in	29.0754	75.4933	1	0
-uni	Government College, Barwala (Hisar)	govt	Hisar	Barwala		Ward 15, Barwala		2008	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcbarwalahisar.ac.in	29.36747	75.90809	2	0
-uni	Government College, Hansi	govt	Hisar	Hansi		Ward 11, Hansi		1980	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gchansi.ac.in	29.10239	75.96253	2	0
-uni	Government College, Hisar	govt	Hisar	Hisar		Ward 20, Hisar		1950	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gchisar.edu.in	29.15394	75.72294	2	0
-uni	Government College, Kheri Chopta	govt	Hisar	Kheri Jalab		Kheri Jalib, Narnaund		2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gckherichopta.ac.in	29.3234	76.0827	1	0
-uni	Government College, Mangali	govt	Hisar	Mangali Jhara		Mangali Jhara, Hisar I		2020	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcmangali.ac.in	29.04636	75.7324	1	0
-uni	Government College, Nalwa	govt	Hisar	Nalwa		Nalwa, Hisar I		1981	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcnalwa.ac.in	28.94683	75.82556	1	0
+uni	Government College, Barwala (Hisar)	govt	Hisar	Barwala		Ward 15, Barwala		2008	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcbarwalahisar.ac.in	29.3701	75.8966	0	0
+uni	Government College, Hansi	govt	Hisar	Hansi		Ward 11, Hansi		1980	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gchansi.ac.in	29.10818	75.9675	0	0
+uni	Government College, Hisar	govt	Hisar	Hisar		Ward 20, Hisar		1950	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gchisar.edu.in	29.1449	75.7178	0	0
+uni	Government College, Kheri Chopta	govt	Hisar	Kheri Jalab		Kheri Jalib, Narnaund		2018	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gckherichopta.ac.in	29.33708	76.09446	0	0
+uni	Government College, Mangali	govt	Hisar	Mangali Jhara		Mangali Jhara, Hisar I		2020	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcmangali.ac.in	29.03865	75.73181	3	0
+uni	Government College, Nalwa	govt	Hisar	Nalwa		Nalwa, Hisar I		1981	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcnalwa.ac.in	28.94767	75.82631	0	0
 uni	Government College, Narnaund	govt	Hisar	Narnaund		Aurang Shahpur, Narnaund		2013	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcnarnaund.ac.in	29.2218	76.13906	2	0
-uni	Government College, Uklana	govt	Hisar	Mugalpura		Mugalpura, Uklana		2017	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcuklhsr.ac.in	29.5136	75.8671	1	0
-uni	Guru Dronacharya Girls College (Degree) Mandi Adampur	private	Hisar	Adampur			1	2016	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gdgc.co.in	29.28026	75.46818	2	0
-uni	Imperial College, Hisar	private	Hisar	Hisar		Ward 16, Hisar		2007	Kurukshetra University, Kurukshetra	http://www.imperialcollegehisar.com	29.15394	75.72294	2	0
+uni	Government College, Uklana	govt	Hisar	Mugalpura		Mugalpura, Uklana		2017	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gcuklhsr.ac.in	29.51578	75.85977	0	0
+uni	Guru Dronacharya Girls College (Degree) Mandi Adampur	private	Hisar	Adampur			1	2016	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://gdgc.co.in	29.27222	75.47278	0	0
+uni	Imperial College, Hisar	private	Hisar	Hisar		Ward 16, Hisar		2007	Kurukshetra University, Kurukshetra	http://www.imperialcollegehisar.com	29.1492	75.7217	0	0
 uni	Maharani Lakshmi Bai College, Hisar	private	Hisar	Bhiwani Rohillan		Bhiwani Ruhelan, Hisar Ii	1	2011	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://www.mlbcollege.com	29.0721	75.5409	1	0
 uni	ODM College for Women, Muklan, Hisar	private	Hisar	Muklan		Muklan, Hisar Ii	1	2019	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://odmcollege.com	29.07061	75.66085	1	0
-uni	S.D. Mahila Mahavidyalya, Hansi	aided	Hisar	Hansi		Ward 21, Hansi	1	1970	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://sdmmhansi.com	29.10239	75.96253	2	0
-uni	Singh Ram Memorial Degree College, Sultanpur	private	Hisar	Sultanpur		Sultanpur, Hansi I		2014	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://www.srmdegreecollege.edu.in	29.03174	75.87205	1	0
+uni	S.D. Mahila Mahavidyalya, Hansi	aided	Hisar	Hansi		Ward 21, Hansi	1	1970	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://sdmmhansi.com	29.09764	75.96159	0	0
+uni	Singh Ram Memorial Degree College, Sultanpur	private	Hisar	Sultanpur		Sultanpur, Hansi I		2014	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://www.srmdegreecollege.edu.in	29.02698	75.87841	0	0
 uni	Gav Degree College	private	Jhajjar	Patauda		Patoda, Machhrauli		2014	Maharishi Dayanand University, Rohtak	http://gavdegreecollege.com	28.4035	76.6767	1	0
-uni	Government College for Women, Bahadurgarh	govt	Jhajjar	Bahadurgarh		Ward 13, Bahadurgarh	1	2015	Maharishi Dayanand University, Rohtak	http://gcwbahadurgarh.ac.in	28.69287	76.93555	2	0
-uni	Government College for Women, Jassaur Kheri	govt	Jhajjar	Jassaur Kheri		Jasaurkheri, Bahadurgarh	1	2014	Maharishi Dayanand University, Rohtak	http://gcwjassaurkheri.ac.in	28.77942	76.86231	1	0
-uni	Government College for Women, Kulana	govt	Jhajjar	Patauda		Patoda, Machhrauli	1	2018	Maharishi Dayanand University, Rohtak	http://gcwkulana.ac.in	28.4035	76.6767	1	0
-uni	Government College, Badli	govt	Jhajjar	Badli				2000	Maharishi Dayanand University, Rohtak	http://gcbadli.ac.in	28.5719	76.81288	1	0
-uni	Government College, Bahadurgarh	govt	Jhajjar	Bahadurgarh		Ward 13, Bahadurgarh		1967	Maharishi Dayanand University, Rohtak	http://gcbahadurgarh.ac.in	28.69287	76.93555	2	0
-uni	Government College, Bahu	govt	Jhajjar	Bahu		Bahu, Matanhail	1	2015	Maharishi Dayanand University, Rohtak	http://gcbahu.ac.in	28.45404	76.32444	1	0
-uni	Government College, Birohar Jhajjar	govt	Jhajjar	Birohar		Birohar, Matanhail		2007	Maharishi Dayanand University, Rohtak	http://www.gcbirohar.ac.in	28.58517	76.37964	1	0
-uni	Government College, Chhara	govt	Jhajjar	Chhara		Chhara, Bahadurgarh		2012	Maharishi Dayanand University, Rohtak	http://chlgcchhara.ac.in	28.69593	76.71693	1	0
-uni	Government College, Dubaldhan	govt	Jhajjar	Dubaldhan		Dubaldhan Ghikan, Beri		1980	Maharishi Dayanand University, Rohtak	http://gcdubaldhan.ac.in	28.68497	76.48199	1	0
-uni	Government College, Dujana	govt	Jhajjar	Dujana		Dujana, Jhajjar		1982	Maharishi Dayanand University, Rohtak	http://brsgcdujana.ac.in	28.68394	76.62425	1	0
-uni	Government College, Jhajjar	govt	Jhajjar	Jhajjar		Ward 5, Jhajjar		1958	Maharishi Dayanand University, Rohtak	http://gcjhajjar.ac.in	28.6063	76.6565	2	0
-uni	Government College, Matanhail	govt	Jhajjar	Matanhail				2014	Maharishi Dayanand University, Rohtak	http://gcmatanhail.ac.in	28.57522	76.46498	1	0
-uni	Indira Priyadharshni College For Women Jhajjar	private	Jhajjar	Jhajjar			1	2011	Maharishi Dayanand University, Rohtak	http://ipcjjr.com	28.6063	76.6565	2	0
+uni	Government College for Women, Bahadurgarh	govt	Jhajjar	Bahadurgarh		Ward 13, Bahadurgarh	1	2015	Maharishi Dayanand University, Rohtak	http://gcwbahadurgarh.ac.in	28.6914	76.9314	0	0
+uni	Government College for Women, Jassaur Kheri	govt	Jhajjar	Jassaur Kheri		Jasaurkheri, Bahadurgarh	1	2014	Maharishi Dayanand University, Rohtak	http://gcwjassaurkheri.ac.in	28.77836	76.86052	0	0
+uni	Government College for Women, Kulana	govt	Jhajjar	Patauda		Patoda, Machhrauli	1	2018	Maharishi Dayanand University, Rohtak	http://gcwkulana.ac.in	28.40982	76.67304	0	0
+uni	Government College, Badli	govt	Jhajjar	Badli				2000	Maharishi Dayanand University, Rohtak	http://gcbadli.ac.in	28.56976	76.81772	0	0
+uni	Government College, Bahadurgarh	govt	Jhajjar	Bahadurgarh		Ward 13, Bahadurgarh		1967	Maharishi Dayanand University, Rohtak	http://gcbahadurgarh.ac.in	28.6791	76.9302	0	0
+uni	Government College, Bahu	govt	Jhajjar	Bahu		Bahu, Matanhail	1	2015	Maharishi Dayanand University, Rohtak	http://gcbahu.ac.in	28.46061	76.33076	0	0
+uni	Government College, Birohar Jhajjar	govt	Jhajjar	Birohar		Birohar, Matanhail		2007	Maharishi Dayanand University, Rohtak	http://www.gcbirohar.ac.in	28.58365	76.37276	0	0
+uni	Government College, Chhara	govt	Jhajjar	Chhara		Chhara, Bahadurgarh		2012	Maharishi Dayanand University, Rohtak	http://chlgcchhara.ac.in	28.69534	76.72922	0	0
+uni	Government College, Dubaldhan	govt	Jhajjar	Dubaldhan		Dubaldhan Ghikan, Beri		1980	Maharishi Dayanand University, Rohtak	http://gcdubaldhan.ac.in	28.6918	76.48224	0	0
+uni	Government College, Dujana	govt	Jhajjar	Dujana		Dujana, Jhajjar		1982	Maharishi Dayanand University, Rohtak	http://brsgcdujana.ac.in	28.68416	76.63445	0	0
+uni	Government College, Jhajjar	govt	Jhajjar	Jhajjar		Ward 5, Jhajjar		1958	Maharishi Dayanand University, Rohtak	http://gcjhajjar.ac.in	28.6124	76.6853	0	0
+uni	Government College, Matanhail	govt	Jhajjar	Matanhail				2014	Maharishi Dayanand University, Rohtak	http://gcmatanhail.ac.in	28.56134	76.46726	0	0
+uni	Indira Priyadharshni College For Women Jhajjar	private	Jhajjar	Jhajjar			1	2011	Maharishi Dayanand University, Rohtak	http://ipcjjr.com	28.59777	76.66812	0	0
 uni	Maharaja Agrrasen P.G. College for Women, Jhajjar	aided	Jhajjar	Jhajjar		Ward 6, Jhajjar	1	1984	Maharishi Dayanand University, Rohtak	http://macw.org	28.6063	76.6565	2	0
 uni	Sanskaram Group OF Institutions, Jhajjar	private	Jhajjar	Jhajjar				2023	Maharishi Dayanand University, Rohtak	http://sanskaramgoi.in	28.6063	76.6565	2	0
 uni	Vaish Arya Kanya Mahavidyalaya Bahadurgarh	aided	Jhajjar	Bahadurgarh		Ward 5, Bahadurgarh	1	1970	Maharishi Dayanand University, Rohtak	http://vakmbahadurgarh.orgonline	28.69287	76.93555	2	0
-uni	CR Kisan College, Jind	aided	Jind	Jind		Ward 8, Jind		1972	Ch. Ranbir Singh University, Jind	http://www.crkcjind.org	29.31577	76.31502	2	0
+uni	CR Kisan College, Jind	aided	Jind	Jind		Ward 8, Jind		1972	Ch. Ranbir Singh University, Jind	http://www.crkcjind.org	29.3255	76.2998	0	0
 uni	Government College for Girls, Pillu Khera	govt	Jind	Pilu Khera		Pillu Khera, Pillukhera	1	2019	Ch. Ranbir Singh University, Jind	http://gcgpillukhera.ac.in	29.33495	76.48798	1	0
-uni	Government College for Women, Jind	govt	Jind	Jind		Ward 19, Jind	1	2005	Ch. Ranbir Singh University, Jind	http://piggcwjind.ac.in	29.31577	76.31502	2	0
-uni	Government College for Women, Safidon	govt	Jind	Safidon		Ward 2, Safidon	1	2011	Ch. Ranbir Singh University, Jind	http://smggcs.ac.in	29.40596	76.67042	2	0
-uni	Government College, Alewa	govt	Jind	Alewa				2017	Ch. Ranbir Singh University, Jind	http://gcalewa.ac.in	29.47889	76.44651	1	0
-uni	Government College, Chhater	govt	Jind	Chhattar		Chhattar, Uchana		2020	Ch. Ranbir Singh University, Jind	http://gcchhattar.ac.in	29.52292	76.31708	1	0
-uni	Government College, Jind	govt	Jind	Jind		Ward 17, Jind		1960	Ch. Ranbir Singh University, Jind	http://govtcollegejind.ac.in	29.31577	76.31502	2	0
-uni	Government College, Narwana	govt	Jind	Narwana		Ward 3, Narwana		1966	Ch. Ranbir Singh University, Jind	http://kmgcnarwana.edu.in	29.59903	76.11927	2	0
-uni	Government College, Safidon	govt	Jind	Safidon		Ward 15, Safidon		1976	Ch. Ranbir Singh University, Jind	http://gcsafidon.ac.in	29.40596	76.67042	2	0
+uni	Government College for Women, Jind	govt	Jind	Jind		Ward 19, Jind	1	2005	Ch. Ranbir Singh University, Jind	http://piggcwjind.ac.in	29.3141	76.3316	0	0
+uni	Government College for Women, Safidon	govt	Jind	Safidon		Ward 2, Safidon	1	2011	Ch. Ranbir Singh University, Jind	http://smggcs.ac.in	29.4059	76.6758	0	0
+uni	Government College, Alewa	govt	Jind	Alewa				2017	Ch. Ranbir Singh University, Jind	http://gcalewa.ac.in	29.4661	76.4613	0	0
+uni	Government College, Chhater	govt	Jind	Chhattar		Chhattar, Uchana		2020	Ch. Ranbir Singh University, Jind	http://gcchhattar.ac.in	29.51114	76.30868	0	0
+uni	Government College, Jind	govt	Jind	Jind		Ward 17, Jind		1960	Ch. Ranbir Singh University, Jind	http://govtcollegejind.ac.in	29.31347	76.33053	0	0
+uni	Government College, Narwana	govt	Jind	Narwana		Ward 3, Narwana		1966	Ch. Ranbir Singh University, Jind	http://kmgcnarwana.edu.in	29.59676	76.12726	0	0
+uni	Government College, Safidon	govt	Jind	Safidon		Ward 15, Safidon		1976	Ch. Ranbir Singh University, Jind	http://gcsafidon.ac.in	29.4018	76.6528	0	0
 uni	Hindu Kanya Mahavidyalaya Jind	aided	Jind	Jind		Ward 14, Jind	1	1970	Ch. Ranbir Singh University, Jind	http://hkmvjind.com	29.31577	76.31502	2	0
-uni	Indus Degree College, Kinana, Jind	private	Jind	Kinana		Kinana, Julana		2014	Ch. Ranbir Singh University, Jind	http://induscollege.ac.in	29.2422	76.34082	1	0
+uni	Indus Degree College, Kinana, Jind	private	Jind	Kinana		Kinana, Julana		2014	Ch. Ranbir Singh University, Jind	http://induscollege.ac.in	29.23255	76.35128	0	0
 uni	Metis Degree College (For Girls) Safidon, Jind	private	Jind	Anta		Anta, Safidon	1	2010	Ch. Ranbir Singh University, Jind	http://www.metisgroups.com	29.41548	76.72153	1	0
-uni	Pandit Ghashi Ram Kanya Gurukul College for Women	private	Jind				1	2023	Ch. Ranbir Singh University, Jind	http://www.ptgrkanyagurukul.com				0
-uni	Rajiv Gandhi Mahavidyalya, Uchana, Jind	private	Jind	Uchana Kalan		Uchana Kalan, Uchana		2007	Ch. Ranbir Singh University, Jind	http://rgmuchana.com	29.47278	76.17972	1	0
-uni	Rajiv Gandhi Sanatan Dharam Commerce & Science College Narwana	private	Jind	Narwana			1	2011	Ch. Ranbir Singh University, Jind	http://rgsdwomencollege.com	29.59903	76.11927	2	0
-uni	S.D Mahila Mahavidyalya, Narwana	aided	Jind	Narwana		Ward 15, Narwana	1	1973	Ch. Ranbir Singh University, Jind	http://sdmmnarwana.com	29.59903	76.11927	2	0
-uni	S.D. Girls College, Uchana Mandi (Jind)	private	Jind	Bara Uchana		Ward 3, Uchana	1	1998	Ch. Ranbir Singh University, Jind	http://sdgirlscollegeuchana.in	29.46747	76.17798	2	0
+uni	Pandit Ghashi Ram Kanya Gurukul College for Women	private	Jind				1	2023	Ch. Ranbir Singh University, Jind	http://www.ptgrkanyagurukul.com	29.13829	76.43747	0	0
+uni	Rajiv Gandhi Mahavidyalya, Uchana, Jind	private	Jind	Uchana Kalan		Uchana Kalan, Uchana		2007	Ch. Ranbir Singh University, Jind	http://rgmuchana.com	29.4703	76.1813	0	0
+uni	Rajiv Gandhi Sanatan Dharam Commerce & Science College Narwana	private	Jind	Narwana			1	2011	Ch. Ranbir Singh University, Jind	http://rgsdwomencollege.com	29.57943	76.13271	0	0
+uni	S.D Mahila Mahavidyalya, Narwana	aided	Jind	Narwana		Ward 15, Narwana	1	1973	Ch. Ranbir Singh University, Jind	http://sdmmnarwana.com	29.59403	76.10962	0	0
+uni	S.D. Girls College, Uchana Mandi (Jind)	private	Jind	Bara Uchana		Ward 3, Uchana	1	1998	Ch. Ranbir Singh University, Jind	http://sdgirlscollegeuchana.in	29.47211	76.18888	0	0
 uni	S.M.S.L. Govt. College Julana	govt	Jind	Julana		Ward 1, Julana		2007	Ch. Ranbir Singh University, Jind	http://gcjulana.ac.in	29.12349	76.40007	2	0
-uni	Babu Anant Ram Janta College Kaul, Kaithal	aided	Kaithal	Kaul		Kaul, Dhand		1970	Kurukshetra University, Kurukshetra	http://barjckaul.com	29.84826	76.66071	1	0
+uni	Babu Anant Ram Janta College Kaul, Kaithal	aided	Kaithal	Kaul		Kaul, Dhand		1970	Kurukshetra University, Kurukshetra	http://barjckaul.com	29.8498	76.6615	0	0
 uni	Ch. Ishwar Singh Kanya Mahavidyalaya Dhand-Dadwana, Kaithal	aided	Kaithal	Dhand			1	1993	Kurukshetra University, Kurukshetra	http://ciskmvdhand.com	29.87923	76.62028	1	0
 uni	Ch. Ishwar Singh Kanya Mahavidyalaya Fatehpur Pundri, Kaithal	aided	Kaithal	Pundri		Ward 3, Pundri	1	1984	Kurukshetra University, Kurukshetra	http://www.ciskmv.com	29.76096	76.56034	2	0
-uni	DAV College, Cheeka	aided	Kaithal	Chika		Ward 10, Cheeka		1983	Kurukshetra University, Kurukshetra	http://www.davcollegecheeka.in	30.04891	76.343	2	0
-uni	DAV College, Pundri	aided	Kaithal	Pundri		Ward 4, Pundri		1969	Kurukshetra University, Kurukshetra	http://davcpundri.com	29.76096	76.56034	2	0
+uni	DAV College, Cheeka	aided	Kaithal	Chika		Ward 10, Cheeka		1983	Kurukshetra University, Kurukshetra	http://www.davcollegecheeka.in	30.0404	76.31213	0	0
+uni	DAV College, Pundri	aided	Kaithal	Pundri		Ward 4, Pundri		1969	Kurukshetra University, Kurukshetra	http://davcpundri.com	29.76546	76.56332	3	0
 uni	Excellent Degree College, Padla	private	Kaithal	Padla					Indira Gandhi University, Meerpur		29.8016	76.29153	1	0
-uni	Government College for Girls, Gulha Cheeka	govt	Kaithal	Chika		Ward 1, Cheeka	1	2018	Kurukshetra University, Kurukshetra	http://gcgcheeka.ac.in	30.04891	76.343	2	0
-uni	Government College for Girls, Kalayat	govt	Kaithal	Kalayat		Ward 11, Kalayat	1	2018	Kurukshetra University, Kurukshetra	http://gcwkalayat.ac.in	29.6754	76.25161	2	0
-uni	Government College for Girls, Serdha, Kaithal	govt	Kaithal	Sarhada		Serhada, Rajound	1	2025	Kurukshetra University, Kurukshetra	http://kanyacollegeserdha.com	29.6287	76.4995	1	0
+uni	Government College for Girls, Gulha Cheeka	govt	Kaithal	Chika		Ward 1, Cheeka	1	2018	Kurukshetra University, Kurukshetra	http://gcgcheeka.ac.in	30.05431	76.35795	0	0
+uni	Government College for Girls, Kalayat	govt	Kaithal	Kalayat		Ward 11, Kalayat	1	2018	Kurukshetra University, Kurukshetra	http://gcwkalayat.ac.in	29.67237	76.25097	0	0
+uni	Government College for Girls, Serdha, Kaithal	govt	Kaithal	Sarhada		Serhada, Rajound	1	2025	Kurukshetra University, Kurukshetra	http://kanyacollegeserdha.com	29.63353	76.49437	0	0
 uni	Government College for Women, Dhanauri	govt	Kaithal			Dhanauri, Kaithal	1	2023	Kurukshetra University, Kurukshetra	http://GCWDHANAURI.AC.IN				0
 uni	Government College, Kaithal (Dr. B. R. Ambedkar Govt. College Jagdishpura)	govt	Kaithal	Jagdish Pura		Jagdishpura, Kaithal		2007	Kurukshetra University, Kurukshetra	http://gckaithal.ac.in	29.83194	76.43308	1	0
-uni	Government College, Ladana Chaku	govt	Kaithal	Ladana Chakku		Ladana Chakoo, Siwan		2020	Kurukshetra University, Kurukshetra	http://gcladanachaku.ac.in	29.9251	76.25925	1	0
-uni	Government College, Rajound	govt	Kaithal	Rajaund				2020	Kurukshetra University, Kurukshetra	http://gcrajound.ac.in	29.57758	76.48747	1	0
-uni	Indira Gandhi Mahila Mahavidyalaya, Kaithal	aided	Kaithal	Kaithal		Ward 9, Kaithal	1	1970	Kurukshetra University, Kurukshetra	http://igmmvkaithal.com	29.80153	76.39959	2	0
-uni	Jat College, Kaithal	private	Kaithal	Kaithal		Ward 15, Kaithal		2006	Kurukshetra University, Kurukshetra	http://jatcollegekaithal.in	29.80153	76.39959	2	0
+uni	Government College, Ladana Chaku	govt	Kaithal	Ladana Chakku		Ladana Chakoo, Siwan		2020	Kurukshetra University, Kurukshetra	http://gcladanachaku.ac.in	29.9273	76.25555	0	0
+uni	Government College, Rajound	govt	Kaithal	Rajaund				2020	Kurukshetra University, Kurukshetra	http://gcrajound.ac.in	29.5739	76.4893	0	0
+uni	Indira Gandhi Mahila Mahavidyalaya, Kaithal	aided	Kaithal	Kaithal		Ward 9, Kaithal	1	1970	Kurukshetra University, Kurukshetra	http://igmmvkaithal.com	29.80315	76.40713	0	0
+uni	Jat College, Kaithal	private	Kaithal	Kaithal		Ward 15, Kaithal		2006	Kurukshetra University, Kurukshetra	http://jatcollegekaithal.in	29.80159	76.41344	0	0
 uni	R.K.S.D. (PG) College, Kaithal	aided	Kaithal	Kaithal		Ward 6, Kaithal		1954	Kurukshetra University, Kurukshetra	http://rksdcollege.org	29.80153	76.39959	2	0
-uni	Arya Kanya Mahavidyalaya Gurukul, Mor Majra, Karnal	private	Karnal	Mor Majra		Mor Majra, Munak	1	2008	Kurukshetra University, Kurukshetra	http://aryakanyagurukul.com	29.47931	76.78656	1	0
-uni	Budha College Of Higher Education Indri Road, Ramba, Karnal	private	Karnal	Ramba				2015	Kurukshetra University, Kurukshetra	http://budhacollege.org	29.7926	76.99634	1	0
-uni	DAV College, Karnal	aided	Karnal	Karnal		Ward 12, Karnal		1974	Kurukshetra University, Kurukshetra	http://davcollegekarnal.ac.in	29.69197	76.98448	2	0
-uni	Dyal Singh College, Karnal	aided	Karnal	Karnal		Ward 29, Karnal		1949	Kurukshetra University, Kurukshetra	http://www.dsckarnal.ac.in	29.69197	76.98448	2	0
+uni	Arya Kanya Mahavidyalaya Gurukul, Mor Majra, Karnal	private	Karnal	Mor Majra		Mor Majra, Munak	1	2008	Kurukshetra University, Kurukshetra	http://aryakanyagurukul.com	29.4836	76.7596	0	0
+uni	Budha College Of Higher Education Indri Road, Ramba, Karnal	private	Karnal	Ramba				2015	Kurukshetra University, Kurukshetra	http://budhacollege.org	29.78922	77.00018	0	0
+uni	DAV College, Karnal	aided	Karnal	Karnal		Ward 12, Karnal		1974	Kurukshetra University, Kurukshetra	http://davcollegekarnal.ac.in	29.69417	76.98293	0	0
+uni	Dyal Singh College, Karnal	aided	Karnal	Karnal		Ward 29, Karnal		1949	Kurukshetra University, Kurukshetra	http://www.dsckarnal.ac.in	29.69281	76.99024	0	0
 uni	Government College for Girls, Dadupur Roran	govt	Karnal	Dadupur Roran		Dadoopur Roran, Nissing At Chirao	1	2018	Kurukshetra University, Kurukshetra	http://gcgjundla.ac.in	29.67683	76.89476	1	0
-uni	Government College for Girls, Padda	govt	Karnal	Padha		Padha, Munak	1	2018	Kurukshetra University, Kurukshetra	http://ggcpadha.ac.in	29.57408	76.78073	1	0
+uni	Government College for Girls, Padda	govt	Karnal	Padha		Padha, Munak	1	2018	Kurukshetra University, Kurukshetra	http://ggcpadha.ac.in	29.57393	76.77451	0	0
 uni	Government College for Women, Bastara	govt	Karnal	Basdhara		Basdhara, Gharaunda	1	2019	Kurukshetra University, Kurukshetra	http://gcwgharaunda.ac.in	29.56855	76.9903	1	0
-uni	Government College for Women, Karnal	govt	Karnal	Karnal		Ward 13, Karnal	1	1998	Kurukshetra University, Kurukshetra	http://gcwkarnal.ac.in	29.69197	76.98448	2	0
+uni	Government College for Women, Karnal	govt	Karnal	Karnal		Ward 13, Karnal	1	1998	Kurukshetra University, Kurukshetra	http://gcwkarnal.ac.in	29.6905	76.9811	0	0
 uni	Government College, Assandh	govt	Karnal	Jaisinghpura		Jai Singhpura, Assandh		2014	Kurukshetra University, Kurukshetra	http://bfsjgca.ac.in	29.53877	76.63191	1	0
 uni	Government College, Bastli	govt	Karnal	Bastali		Bastali, Nissing At Chirao		2019	Kurukshetra University, Kurukshetra	http://gcgbastliknl.ac.in	29.73643	76.72291	1	0
-uni	Government College, Gharaunda	govt	Karnal	Gharaunda		Gianpura, Gharaunda		1981	Kurukshetra University, Kurukshetra	http://gcgharaunda.ac.in	29.53692	76.97142	2	0
+uni	Government College, Gharaunda	govt	Karnal	Gharaunda		Gianpura, Gharaunda		1981	Kurukshetra University, Kurukshetra	http://gcgharaunda.ac.in	29.5398	76.9653	0	0
 uni	Government College, Karnal (Pt. C. L. S. Govt. College)	govt	Karnal	Karnal		Ward 7, Karnal		1976	Kurukshetra University, Kurukshetra	http://ptclsgckarnal.ac.in	29.69197	76.98448	2	0
-uni	Government College, Matak Majri	govt	Karnal	Matak Majri		Matak Majri Part, Indri		2005	Kurukshetra University, Kurukshetra	http://susgcmatakmajri.ac.in	29.87235	77.05812	1	0
-uni	Government College, Nigdu	govt	Karnal	Nigdhu		Nigdhu, Nilokheri		2022	Kurukshetra University, Kurukshetra	http://gcnigdhu.ac.in	29.83629	76.73669	1	0
+uni	Government College, Matak Majri	govt	Karnal	Matak Majri		Matak Majri Part, Indri		2005	Kurukshetra University, Kurukshetra	http://susgcmatakmajri.ac.in	29.87039	77.05748	0	0
+uni	Government College, Nigdu	govt	Karnal	Nigdhu		Nigdhu, Nilokheri		2022	Kurukshetra University, Kurukshetra	http://gcnigdhu.ac.in	29.8372	76.7395	0	0
 uni	Government College, Taraori	govt	Karnal	Nilokheri				2018	Kurukshetra University, Kurukshetra	http://gcgtaraori.ac.in	29.83713	76.92913	1	0
-uni	Greenwood Degree College, Karnal	private	Karnal	Ranwar		Ranwar, Karnal		2015	Kurukshetra University, Kurukshetra	http://greenwoodinstitutes.com	29.64468	77.01998	1	0
-uni	Guru Brahmanand Kanya Mahavidyalaya, Anjanthali, Karnal	private	Karnal	Anjanthali		Anjan Thali, Nilokheri	1	2015	Kurukshetra University, Kurukshetra	http://gbnkmva.org	29.83941	76.88625	1	0
-uni	Guru Nanak Khalsa College, Karnal	aided	Karnal	Karnal		Ward 12, Karnal		1969	Kurukshetra University, Kurukshetra	http://gnkckarnal.ac.in	29.69197	76.98448	2	0
-uni	Jeevan Chanan Mahila Mahavidyala, Assandh, Karnal	private	Karnal	Asandh		Ward 6, Assandh	1	2003	Kurukshetra University, Kurukshetra	http://jcmmassandh.in	29.52119	76.60552	2	0
-uni	Kumari Vidyavati Anand DAV College For women, Karnal	aided	Karnal	Karnal		Ward 13, Karnal	1	1957	Kurukshetra University, Kurukshetra	http://kvadav.ac.in	29.69197	76.98448	2	0
-uni	Mata Sundri Khalsa Girls College, Karnal	private	Karnal	Nissing		Ward 4, Nissing	1	2010	Kurukshetra University, Kurukshetra	http://mskgcnissing.com	29.69294	76.75614	2	0
+uni	Greenwood Degree College, Karnal	private	Karnal	Ranwar		Ranwar, Karnal		2015	Kurukshetra University, Kurukshetra	http://greenwoodinstitutes.com	29.67666	77.00966	0	0
+uni	Guru Brahmanand Kanya Mahavidyalaya, Anjanthali, Karnal	private	Karnal	Anjanthali		Anjan Thali, Nilokheri	1	2015	Kurukshetra University, Kurukshetra	http://gbnkmva.org	29.84747	76.88331	0	0
+uni	Guru Nanak Khalsa College, Karnal	aided	Karnal	Karnal		Ward 12, Karnal		1969	Kurukshetra University, Kurukshetra	http://gnkckarnal.ac.in	29.69344	76.97612	0	0
+uni	Jeevan Chanan Mahila Mahavidyala, Assandh, Karnal	private	Karnal	Asandh		Ward 6, Assandh	1	2003	Kurukshetra University, Kurukshetra	http://jcmmassandh.in	29.51992	76.61355	0	0
+uni	Kumari Vidyavati Anand DAV College For women, Karnal	aided	Karnal	Karnal		Ward 13, Karnal	1	1957	Kurukshetra University, Kurukshetra	http://kvadav.ac.in	29.69090	76.98829	3	0
+uni	Mata Sundri Khalsa Girls College, Karnal	private	Karnal	Nissing		Ward 4, Nissing	1	2010	Kurukshetra University, Kurukshetra	http://mskgcnissing.com	29.69779	76.7497	0	0
 uni	Arya Kanya Mahavidyalya Shahabad Markanda, Kurukshetra	aided	Kurukshetra	Shahabad		Ward 1, Shahbad	1	1968	Kurukshetra University, Kurukshetra	http://akmvshahabad.edu.in	30.16776	76.87046	2	0
 uni	Bhagwan Parshu Ram College, Kurukshetra	aided	Kurukshetra	Thanesar		Ward 13, Thanesar		1993	Kurukshetra University, Kurukshetra	http://www.bprcollege.ac.in	29.97323	76.83214	2	0
-uni	DAV College, Pehowa	aided	Kurukshetra	Pehowa		Ward 1, Pehowa		1981	Kurukshetra University, Kurukshetra	http://davcpehowa.org	29.97897	76.58249	2	0
-uni	Dayanand Mahila Mahavidyalaya, Kurukshetra	aided	Kurukshetra	Thanesar		Ward 23, Thanesar	1	1982	Kurukshetra University, Kurukshetra	http://dmmkkr.com	29.97323	76.83214	2	0
-uni	Dronacharya Degree College Kurukshetra	private	Kurukshetra	Thanesar					Kurukshetra University, Kurukshetra	http://dronacharyadegreecollege.com	29.97323	76.83214	2	0
-uni	Government College for Girls, Palwal (Kurukshetra)	govt	Kurukshetra	Palwal		Palwal Part, Pipli	1	2018	Kurukshetra University, Kurukshetra	http://gcgpalwalkkr.ac.in	29.95019	76.8788	1	0
-uni	Government College, Bherian	govt	Kurukshetra	Bherian		Bherian, Pehowa		2013	Kurukshetra University, Kurukshetra	http://gcbherian.ac.in	29.97667	76.57278	1	0
-uni	Government College, Chamu Kalan	govt	Kurukshetra	Chammu Kalan		Chamun, Ismailabad		2018	Kurukshetra University, Kurukshetra	http://gcchammukalan.ac.in	30.1621	76.6838	1	0
-uni	Government College, Ramsaran Majra, Babain	govt	Kurukshetra	Ramsaran Majra				2026	Kurukshetra University, Kurukshetra		30.08165	76.99955	1	0
-uni	Indira Gandhi National College, Ladwa, Kurukshetra	aided	Kurukshetra	Dhanaura		Dhanaura, Ladwa		1975	Kurukshetra University, Kurukshetra	http://igncollege.in	30.02618	77.04292	1	0
-uni	Isharjyot Degree College For Women, Pehowa	private	Kurukshetra	Dhanirampura		Dhani Rampura, Pehowa	1	2011	Kurukshetra University, Kurukshetra	http://ijdcw.edu.in	30.00472	76.62222	1	0
+uni	DAV College, Pehowa	aided	Kurukshetra	Pehowa		Ward 1, Pehowa		1981	Kurukshetra University, Kurukshetra	http://davcpehowa.org	29.9914	76.5904	0	0
+uni	Dayanand Mahila Mahavidyalaya, Kurukshetra	aided	Kurukshetra	Thanesar		Ward 23, Thanesar	1	1982	Kurukshetra University, Kurukshetra	http://dmmkkr.com	29.96644	76.84078	0	0
+uni	Dronacharya Degree College Kurukshetra	private	Kurukshetra	Thanesar					Kurukshetra University, Kurukshetra	http://dronacharyadegreecollege.com	29.94319	76.76522	0	0
+uni	Government College for Girls, Palwal (Kurukshetra)	govt	Kurukshetra	Palwal		Palwal Part, Pipli	1	2018	Kurukshetra University, Kurukshetra	http://gcgpalwalkkr.ac.in	29.9416	76.8702	0	0
+uni	Government College, Bherian	govt	Kurukshetra	Bherian		Bherian, Pehowa		2013	Kurukshetra University, Kurukshetra	http://gcbherian.ac.in	29.95184	76.57236	0	0
+uni	Government College, Chamu Kalan	govt	Kurukshetra	Chammu Kalan		Chamun, Ismailabad		2018	Kurukshetra University, Kurukshetra	http://gcchammukalan.ac.in	30.13978	76.67197	0	0
+uni	Government College, Ramsaran Majra, Babain	govt	Kurukshetra	Ramsaran Majra				2026	Kurukshetra University, Kurukshetra		30.07566	76.98456	0	0
+uni	Indira Gandhi National College, Ladwa, Kurukshetra	aided	Kurukshetra	Dhanaura		Dhanaura, Ladwa		1975	Kurukshetra University, Kurukshetra	http://igncollege.in	29.99602	77.04461	0	0
+uni	Isharjyot Degree College For Women, Pehowa	private	Kurukshetra	Dhanirampura		Dhani Rampura, Pehowa	1	2011	Kurukshetra University, Kurukshetra	http://ijdcw.edu.in	29.99723	76.60597	0	0
 uni	Manish Papneja Memorial S.D Girls College, Ismailabad	private	Kurukshetra	Ismailabad			1	2001	Kurukshetra University, Kurukshetra	http://mpmsdgirlscollege.com	30.11659	76.66804	1	0
-uni	Markanda National College, Shahabad Markanda, Kurukshetra	aided	Kurukshetra	Shahabad		Ward 10, Shahbad		1970	Kurukshetra University, Kurukshetra	http://mncshahabad.com	30.16776	76.87046	2	0
-uni	SNRL Jairam Girls College	aided	Kurukshetra	Lohar Majra		Lohar Majra, Thanesar	1	2001	Kurukshetra University, Kurukshetra	http://jairamgroups.org	29.95357	76.72799	1	0
-uni	Sardar Ajit Singh College (SKS), Kirmach, Kurukshetra	private	Kurukshetra	Kirmach					Kurukshetra University, Kurukshetra	http://sascollege.com	29.90165	76.78901	1	0
-uni	B R Degree College - Sehlang, Mahendergarh	private	Mahendragarh	Sehlang		Sehlang, Kanina		2015	Indira Gandhi University, Meerpur	http://brcollege.edu.in	28.40501	76.21694	1	0
-uni	Bhartiya Degree College, Mahendergarh	private	Mahendragarh	Mahendragarh		Ward 8, Mahendragarh		2013	Indira Gandhi University, Meerpur	http://bhartiyagroup.co.in	28.26935	76.15253	2	0
-uni	Bhumika Degree College, Mahendergarh	private	Mahendragarh						Indira Gandhi University, Meerpur					0
-uni	G.L. Women Degree College, Mahendergarh	private	Mahendragarh	Kanina			1	2016	Indira Gandhi University, Meerpur	http://www.glwomencollegekanina.com	28.32944	76.30611	1	0
-uni	Government College for Girls, Unhani	govt	Mahendragarh	Unhani		Unhani, Kanina	1	2018	Indira Gandhi University, Meerpur	http://gcgunhani.ac.in	28.32972	76.28277	1	0
-uni	Government College for Women, Ateli	govt	Mahendragarh	Dhanunda		Dhanunda, Ateli Nangal	1	2015	Indira Gandhi University, Meerpur	http://gcwateli.ac.in	28.1095	76.26403	1	0
-uni	Government College for Women, Mahendergarh	govt	Mahendragarh	Mahendragarh		Ward 13, Mahendragarh	1	1997	Indira Gandhi University, Meerpur	http://gcwmahendergarh.ac.in	28.26935	76.15253	2	0
-uni	Government College for Women, Nangal Choudhary	govt	Mahendragarh	Nangal Choudhary		Ward 4, Nangal Choudhary	1	2014	Indira Gandhi University, Meerpur	http://bcgcwnch.ac.in	27.89222	76.11167	2	0
-uni	Government College for Women, Narnaul	govt	Mahendragarh	Narnaul		Ward 22, Narnaul	1	1988	Indira Gandhi University, Meerpur	http://gcwnarnaul.ac.in	28.04444	76.10833	2	0
-uni	Government College, Ateli	govt	Mahendragarh	Ateli		Ward 11, Ateli		1996	Indira Gandhi University, Meerpur	http://gcateli.ac.in	28.10127	76.25975	2	0
-uni	Government College, Chhilro	govt	Mahendragarh	Chhilro		Chhilro, Nizampur		2018	Indira Gandhi University, Meerpur	http://gcchhilro.ac.in	27.97482	76.01543	1	0
-uni	Government College, Kanina	govt	Mahendragarh	Kanina		Ward 1, Kanina		2006	Indira Gandhi University, Meerpur	http://gckanina.edu.in	28.32944	76.30611	2	0
-uni	Government College, Krishan Nagar	govt	Mahendragarh	Goad		Goad, Narnaul		1997	Indira Gandhi University, Meerpur	http://gckrishannagar.ac.in	28.10347	75.98361	1	0
+uni	Markanda National College, Shahabad Markanda, Kurukshetra	aided	Kurukshetra	Shahabad		Ward 10, Shahbad		1970	Kurukshetra University, Kurukshetra	http://mncshahabad.com	30.15844	76.87406	0	0
+uni	SNRL Jairam Girls College	aided	Kurukshetra	Lohar Majra		Lohar Majra, Thanesar	1	2001	Kurukshetra University, Kurukshetra	http://jairamgroups.org	29.95362	76.73564	0	0
+uni	Sardar Ajit Singh College (SKS), Kirmach, Kurukshetra	private	Kurukshetra	Kirmach					Kurukshetra University, Kurukshetra	http://sascollege.com	29.91463	76.80025	0	0
+uni	B R Degree College - Sehlang, Mahendergarh	private	Mahendragarh	Sehlang		Sehlang, Kanina		2015	Indira Gandhi University, Meerpur	http://brcollege.edu.in	28.40774	76.21807	0	0
+uni	Bhartiya Degree College, Mahendergarh	private	Mahendragarh	Mahendragarh		Ward 8, Mahendragarh		2013	Indira Gandhi University, Meerpur	http://bhartiyagroup.co.in	28.2479	76.1499	0	0
+uni	Bhumika Degree College, Mahendergarh	private	Mahendragarh						Indira Gandhi University, Meerpur		28.28836	76.04622	0	0
+uni	G.L. Women Degree College, Mahendergarh	private	Mahendragarh	Kanina			1	2016	Indira Gandhi University, Meerpur	http://www.glwomencollegekanina.com	28.33568	76.30643	0	0
+uni	Government College for Girls, Unhani	govt	Mahendragarh	Unhani		Unhani, Kanina	1	2018	Indira Gandhi University, Meerpur	http://gcgunhani.ac.in	28.3297	76.28075	0	0
+uni	Government College for Women, Ateli	govt	Mahendragarh	Dhanunda		Dhanunda, Ateli Nangal	1	2015	Indira Gandhi University, Meerpur	http://gcwateli.ac.in	28.1099	76.2602	0	0
+uni	Government College for Women, Mahendergarh	govt	Mahendragarh	Mahendragarh		Ward 13, Mahendragarh	1	1997	Indira Gandhi University, Meerpur	http://gcwmahendergarh.ac.in	28.26104	76.14354	0	0
+uni	Government College for Women, Nangal Choudhary	govt	Mahendragarh	Nangal Choudhary		Ward 4, Nangal Choudhary	1	2014	Indira Gandhi University, Meerpur	http://bcgcwnch.ac.in	27.89212	76.1175	0	0
+uni	Government College for Women, Narnaul	govt	Mahendragarh	Narnaul		Ward 22, Narnaul	1	1988	Indira Gandhi University, Meerpur	http://gcwnarnaul.ac.in	28.04095	76.11102	0	0
+uni	Government College, Ateli	govt	Mahendragarh	Ateli		Ward 11, Ateli		1996	Indira Gandhi University, Meerpur	http://gcateli.ac.in	28.1094	76.2612	0	0
+uni	Government College, Chhilro	govt	Mahendragarh	Chhilro		Chhilro, Nizampur		2018	Indira Gandhi University, Meerpur	http://gcchhilro.ac.in	27.9641	75.9942	0	0
+uni	Government College, Kanina	govt	Mahendragarh	Kanina		Ward 1, Kanina		2006	Indira Gandhi University, Meerpur	http://gckanina.edu.in	28.33124	76.30186	0	0
+uni	Government College, Krishan Nagar	govt	Mahendragarh	Goad		Goad, Narnaul		1997	Indira Gandhi University, Meerpur	http://gckrishannagar.ac.in	28.09406	75.99088	0	0
 uni	Government College, Mahendergarh	govt	Mahendragarh	Mahendragarh		Ward 11, Mahendragarh		1966	Indira Gandhi University, Meerpur	http://gcmahendergarh.ac.in	28.26935	76.15253	2	0
-uni	Government College, Nangal Chaudhary	govt	Mahendragarh	Nangal Choudhary		Nagal Chaudhry, Nangal Choudhary		1997	Indira Gandhi University, Meerpur	http://gcnchd.ac.in	27.89222	76.11167	2	0
-uni	Government College, Narnaul	govt	Mahendragarh	Narnaul		Ward 10, Narnaul		1954	Indira Gandhi University, Meerpur	http://gcnnl.ac.in	28.04444	76.10833	2	0
-uni	Government College, Satnali	govt	Mahendragarh	Satnali				2013	Indira Gandhi University, Meerpur	http://gcsatnali.ac.in	28.37666	75.96001	1	0
-uni	Government College, Sihma	govt	Mahendragarh	Sihma		Seehma, Sihma		2018	Indira Gandhi University, Meerpur	http://gcsihma.ac.in	28.14818	76.16304	1	0
-uni	K.D. Degree College, Mahendergarh	private	Mahendragarh	Pali		Pali, Mahendragarh		2015	Indira Gandhi University, Meerpur	http://kddegreepali.org	28.34027	76.14027	1	0
-uni	M.D.S Degree College Digrota	private	Mahendragarh	Digrota		Degrota, Satnali		2021	Indira Gandhi University, Meerpur	http://mdsdigrota.in	28.3553	76.0197	1	0
+uni	Government College, Nangal Chaudhary	govt	Mahendragarh	Nangal Choudhary		Nagal Chaudhry, Nangal Choudhary		1997	Indira Gandhi University, Meerpur	http://gcnchd.ac.in	27.8859	76.1232	0	0
+uni	Government College, Narnaul	govt	Mahendragarh	Narnaul		Ward 10, Narnaul		1954	Indira Gandhi University, Meerpur	http://gcnnl.ac.in	28.0688	76.11959	0	0
+uni	Government College, Satnali	govt	Mahendragarh	Satnali				2013	Indira Gandhi University, Meerpur	http://gcsatnali.ac.in	28.3752	75.9635	0	0
+uni	Government College, Sihma	govt	Mahendragarh	Sihma		Seehma, Sihma		2018	Indira Gandhi University, Meerpur	http://gcsihma.ac.in	28.14664	76.16839	0	0
+uni	K.D. Degree College, Mahendergarh	private	Mahendragarh	Pali		Pali, Mahendragarh		2015	Indira Gandhi University, Meerpur	http://kddegreepali.org	28.35381	76.14955	0	0
+uni	M.D.S Degree College Digrota	private	Mahendragarh	Digrota		Degrota, Satnali		2021	Indira Gandhi University, Meerpur	http://mdsdigrota.in	28.35533	76.01675	3	0
 uni	M.R College, Mitterpura	private	Mahendragarh	Mitarpura		Mitarpura, Sihma		2013	Indira Gandhi University, Meerpur	http://mrcollege.edu.in	28.11621	76.13384	1	0
 uni	R.B.S.Degree College, Mahendergarh	private	Mahendragarh	Thanwas		Thanwas, Nangal Chaudhry		2017	Indira Gandhi University, Meerpur	http://rbsdegreecollege.edu.in/	27.83306	76.15667	1	0
 uni	RPS Degree College Balana Mahendergarh	private	Mahendragarh	Balana		Balana, Satnali		2012	Indira Gandhi University, Meerpur	http://rpsdegreecollege.edu.in	28.27501	76.11111	1	0
-uni	Rao Jai Ram Degree College, Mahendergarh	private	Mahendragarh	Bundebajnagar		Bundebaj Nagar, Mahendragarh		2014	Indira Gandhi University, Meerpur	http://rjr.edu.in	28.23421	76.15331	1	0
+uni	Rao Jai Ram Degree College, Mahendergarh	private	Mahendragarh	Bundebajnagar		Bundebaj Nagar, Mahendragarh		2014	Indira Gandhi University, Meerpur	http://rjr.edu.in	28.23291	76.15446	0	0
 uni	Rao Mool Chand Degree College, Mahendergarh	private	Mahendragarh	Khatoti Khurd		Khatoti Khurd, Narnaul		2016	Indira Gandhi University, Meerpur	http://rmcdcnnl.com	28.09806	76.01764	1	0
-uni	Rao Net Ram Degree College, Mahendergarh	private	Mahendragarh						Indira Gandhi University, Meerpur					0
-uni	Rohitash Degree College, Ateli Mandi	private	Mahendragarh	Khor		Khor Part, Ateli Nangal		2013	Indira Gandhi University, Meerpur	http://rohitashinstitutions.in	28.10713	76.23199	1	0
-uni	Sanskar Bharti Degree College For Women, Mahendergarh	private	Mahendragarh	Pali		Pali, Mahendragarh	1	2014	Indira Gandhi University, Meerpur	http://Sanskar-bharti.com	28.34027	76.14027	1	0
+uni	Rao Net Ram Degree College, Mahendergarh	private	Mahendragarh						Indira Gandhi University, Meerpur		28.13232	76.25518	0	0
+uni	Rohitash Degree College, Ateli Mandi	private	Mahendragarh	Khor		Khor Part, Ateli Nangal		2013	Indira Gandhi University, Meerpur	http://rohitashinstitutions.in	28.1378	76.24791	0	0
+uni	Sanskar Bharti Degree College For Women, Mahendergarh	private	Mahendragarh	Pali		Pali, Mahendragarh	1	2014	Indira Gandhi University, Meerpur	http://Sanskar-bharti.com	28.32167	76.1303	0	0
 uni	Savitri Devi Women Degree College, Kanina	private	Mahendragarh	Kanina		Ward 13, Kanina	1	2015	Indira Gandhi University, Meerpur	http://girlscollegekanina.com	28.32944	76.30611	2	0
 uni	Shri Ram Degree College Mahendergarh	private	Mahendragarh	Bass Kirarod		Bas Kirarod Umrabad, Narnaul		2014	Indira Gandhi University, Meerpur	http://srdcnnl.com	28.12139	76.08347	1	0
-uni	Shri. O.P. Memorial Degree College, Khudana, Mohindergarh	private	Mahendragarh	Khudana		Khudana, Mahendragarh		2017	Indira Gandhi University, Meerpur	http://www.opdegreecollege.com	28.40483	76.11765	1	0
-uni	Suraj Degree College, Mahendergarh	private	Mahendragarh	Bucholi		Bucholi, Mahendragarh		2013	Indira Gandhi University, Meerpur	http://surajeducation.com	28.27638	76.18972	1	0
+uni	Shri. O.P. Memorial Degree College, Khudana, Mohindergarh	private	Mahendragarh	Khudana		Khudana, Mahendragarh		2017	Indira Gandhi University, Meerpur	http://www.opdegreecollege.com	28.40685	76.11781	0	0
+uni	Suraj Degree College, Mahendergarh	private	Mahendragarh	Bucholi		Bucholi, Mahendragarh		2013	Indira Gandhi University, Meerpur	http://surajeducation.com	28.27344	76.18602	0	0
 uni	Yaduvanshi Degree College, Mahendargarh	private	Mahendragarh	Mahendragarh		Ward 5, Mahendragarh		2016	Indira Gandhi University, Meerpur	http://ydcmgh.yaduvanshigroup.edu.in	28.26935	76.15253	2	0
-uni	Yaduvanshi Degree College, Narnaul	private	Mahendragarh	Narnaul		Ward 8, Narnaul		2021	Indira Gandhi University, Meerpur		28.04444	76.10833	2	0
-uni	Government College for Women, Punhana	govt	Nuh	Punahana		Basdalla, Punahana	1	2015	Gurugram University, Gurugram	http://gcwpunhana.ac.in	27.8619	77.2055	1	0
-uni	Government College for Women, Salaheri	govt	Nuh	Salaheri		Salaheri, Nuh	1	2012	Gurugram University, Gurugram	http://gcwsalaheri.ac.in	28.1083	77.0344	1	0
+uni	Yaduvanshi Degree College, Narnaul	private	Mahendragarh	Narnaul		Ward 8, Narnaul		2021	Indira Gandhi University, Meerpur		28.0579	76.1347	0	0
+uni	Government College for Women, Punhana	govt	Nuh	Punahana		Basdalla, Punahana	1	2015	Gurugram University, Gurugram	http://gcwpunhana.ac.in	27.86563	77.24034	0	0
+uni	Government College for Women, Salaheri	govt	Nuh	Salaheri		Salaheri, Nuh	1	2012	Gurugram University, Gurugram	http://gcwsalaheri.ac.in	28.10733	77.02568	0	0
 uni	Government College, Bissar Akbarpur	govt	Nuh	Bissar Akbarpur		Bissar Akbarpur, Taoru		2019	Gurugram University, Gurugram	http://gcbissarakbarpur.ac.in	28.30345	76.94647	1	0
-uni	Government College, Firozepur Jhirka	govt	Nuh	Firozpur Jhirka		Ward 10, Ferozepur Jhirka		2020	Gurugram University, Gurugram	http://gcferozepurjhirka.ac.in	27.78853	76.94496	2	0
-uni	Government College, Nagina	govt	Nuh	Nagina				1980	Gurugram University, Gurugram	http://gcnagina.ac.in	27.91717	76.98207	1	0
-uni	Government College, Tauru	govt	Nuh	Taoru				1989	Gurugram University, Gurugram	http://hlggctauru.ac.in	28.2117	76.9507	1	0
-uni	Shri Shanti Sagar Jain Kanya Mahavidyalya	private	Nuh	Firozpur Jhirka		Ferozepur Jhirka	1	1996	Gurugram University, Gurugram	http://sssjkm.in	27.78853	76.94496	2	0
-uni	GGDSD College, Palwal	aided	Palwal	Palwal		Ward 18, Palwal		1955	Maharishi Dayanand University, Rohtak	http://ggdsdcollegepalwal.in	28.14469	77.32546	2	0
-uni	Government College for Girls, Badoli	govt	Palwal				1	2018	Maharishi Dayanand University, Rohtak	http://gcgbadoli.ac.in				0
-uni	Government College for Women, Manpur	govt	Palwal	Man Pur		Manpur, Hathin	1	2024		http://gcwmanpur.ac.in	27.98524	77.28177	1	0
-uni	Government College, Bhaindoli	govt	Palwal	Bhaindoli		Bhaindoli, Hassanpur		2020	Maharishi Dayanand University, Rohtak	http://gcbhaindoli.ac.in	27.948	77.47069	1	0
-uni	Government College, Hathin	govt	Palwal	Swamika		Swamika, Hathin		2017	Maharishi Dayanand University, Rohtak	http://gchathin.ac.in	28.05965	77.20055	1	0
-uni	Government College, Hodal	govt	Palwal	Hodal		Ward 1, Hodal		1980	Maharishi Dayanand University, Rohtak	http://gchodal.ac.in	27.89196	77.36744	2	0
-uni	Government College, Mandkola	govt	Palwal	Mandkol		Mandkola, Hathin	1	2018	Maharishi Dayanand University, Rohtak	http://gcgmandkola.ac.in	28.13578	77.18043	1	0
-uni	Government College, Palwal	govt	Palwal	Palwal		Ward 25, Palwal		2012	Maharishi Dayanand University, Rohtak	http://gcpalwal.ac.in	28.14469	77.32546	2	0
-uni	Lala C.B. Aggarwal Memorial College For Women, Hassanpur	private	Palwal	Hassanpur			1	2023	Maharishi Dayanand University, Rohtak		27.96782	77.49318	1	0
-uni	Maa Omwati Degree College, Hassanpur, Palwal	private	Palwal	Hassanpur				2007	Maharishi Dayanand University, Rohtak	http://maaomwati.com	27.96782	77.49318	1	0
-uni	Maharani Kishori Memorial (PG) Kanya Mahavidyalay Hodal	private	Palwal	Hodal		Ward 21, Hodal	1	1998	Maharishi Dayanand University, Rohtak	http://mkmgroupofcolleges.com	27.89196	77.36744	2	0
+uni	Government College, Firozepur Jhirka	govt	Nuh	Firozpur Jhirka		Ward 10, Ferozepur Jhirka		2020	Gurugram University, Gurugram	http://gcferozepurjhirka.ac.in	27.79411	76.9492	0	0
+uni	Government College, Nagina	govt	Nuh	Nagina				1980	Gurugram University, Gurugram	http://gcnagina.ac.in	27.9153	76.99705	0	0
+uni	Government College, Tauru	govt	Nuh	Taoru				1989	Gurugram University, Gurugram	http://hlggctauru.ac.in	28.1972	76.9446	0	0
+uni	Shri Shanti Sagar Jain Kanya Mahavidyalya	private	Nuh	Firozpur Jhirka		Ferozepur Jhirka	1	1996	Gurugram University, Gurugram	http://sssjkm.in	27.78302	76.9438	0	0
+uni	GGDSD College, Palwal	aided	Palwal	Palwal		Ward 18, Palwal		1955	Maharishi Dayanand University, Rohtak	http://ggdsdcollegepalwal.in	28.14911	77.33526	3	0
+uni	Government College for Girls, Badoli	govt	Palwal				1	2018	Maharishi Dayanand University, Rohtak	http://gcgbadoli.ac.in	28.07517	77.42638	0	0
+uni	Government College for Women, Manpur	govt	Palwal	Man Pur		Manpur, Hathin	1	2024		http://gcwmanpur.ac.in	27.98453	77.28233	0	0
+uni	Government College, Bhaindoli	govt	Palwal	Bhaindoli		Bhaindoli, Hassanpur		2020	Maharishi Dayanand University, Rohtak	http://gcbhaindoli.ac.in	27.94413	77.45404	0	0
+uni	Government College, Hathin	govt	Palwal	Swamika		Swamika, Hathin		2017	Maharishi Dayanand University, Rohtak	http://gchathin.ac.in	28.0508	77.2082	0	0
+uni	Government College, Hodal	govt	Palwal	Hodal		Ward 1, Hodal		1980	Maharishi Dayanand University, Rohtak	http://gchodal.ac.in	27.90278	77.36536	0	0
+uni	Government College, Mandkola	govt	Palwal	Mandkol		Mandkola, Hathin	1	2018	Maharishi Dayanand University, Rohtak	http://gcgmandkola.ac.in	28.13357	77.17585	0	0
+uni	Government College, Palwal	govt	Palwal	Palwal		Ward 25, Palwal		2012	Maharishi Dayanand University, Rohtak	http://gcpalwal.ac.in	28.13576	77.31535	0	0
+uni	Lala C.B. Aggarwal Memorial College For Women, Hassanpur	private	Palwal	Hassanpur			1	2023	Maharishi Dayanand University, Rohtak		27.97009	77.49741	0	0
+uni	Maa Omwati Degree College, Hassanpur, Palwal	private	Palwal	Hassanpur				2007	Maharishi Dayanand University, Rohtak	http://maaomwati.com	27.96026	77.48523	0	0
+uni	Maharani Kishori Memorial (PG) Kanya Mahavidyalay Hodal	private	Palwal	Hodal		Ward 21, Hodal	1	1998	Maharishi Dayanand University, Rohtak	http://mkmgroupofcolleges.com	27.8965	77.3726	0	0
 uni	NGF Degree College Palwal	private	Palwal	Aurangabad		Aurangabad, Hodal		2019	Maharishi Dayanand University, Rohtak	http://www.ngfcet.com	28.02554	77.33508	1	0
-uni	Saraswati Mahila Mahavidyalaya, Palwal	aided	Palwal	Palwal		Ward 25, Palwal	1	1988	Maharishi Dayanand University, Rohtak	http://smmpalwal.com	28.14469	77.32546	2	0
-uni	Government College for Women, Sector-14 Panchkula	govt	Panchkula	Panchkula		Ward 9, Panchkula	1	2007	Kurukshetra University, Kurukshetra	http://gcw14pkl.ac.in	30.69461	76.8504	2	0
+uni	Saraswati Mahila Mahavidyalaya, Palwal	aided	Palwal	Palwal		Ward 25, Palwal	1	1988	Maharishi Dayanand University, Rohtak	http://smmpalwal.com	28.14874	77.33203	0	0
+uni	Government College for Women, Sector-14 Panchkula	govt	Panchkula	Panchkula		Ward 9, Panchkula	1	2007	Kurukshetra University, Kurukshetra	http://gcw14pkl.ac.in	30.66925	76.8375	0	0
 uni	Government College, Barwala (Panchkula)	govt	Panchkula	Barwala				1993	Kurukshetra University, Kurukshetra	http://gcbpkl.ac.in	30.55733	76.93406	1	0
-uni	Government College, Kalka	govt	Panchkula	Kalka		Ward 8, Kalka		1970	Kurukshetra University, Kurukshetra	http://gckalka.edu.in	30.83479	76.93613	2	0
-uni	Government College, Morni	govt	Panchkula	Morni		Bhoj Dharti, Morni		2020	Kurukshetra University, Kurukshetra	http://gcmorni.edu.in	30.68623	77.08938	2	0
-uni	Government College, Raipur Rani	govt	Panchkula	Raipur Rani				2018	Kurukshetra University, Kurukshetra	http://rrgovtcollege.ac.in	30.58433	77.02301	1	0
-uni	Government College, Sector-1 Panchkula	govt	Panchkula	Panchkula		Ward 12, Panchkula		1983	Kurukshetra University, Kurukshetra	http://gcpanchkula.ac.in	30.69461	76.8504	2	0
+uni	Government College, Kalka	govt	Panchkula	Kalka		Ward 8, Kalka		1970	Kurukshetra University, Kurukshetra	http://gckalka.edu.in	30.8315	76.9311	0	0
+uni	Government College, Morni	govt	Panchkula	Morni		Bhoj Dharti, Morni		2020	Kurukshetra University, Kurukshetra	http://gcmorni.edu.in	30.68706	77.08161	0	0
+uni	Government College, Raipur Rani	govt	Panchkula	Raipur Rani				2018	Kurukshetra University, Kurukshetra	http://rrgovtcollege.ac.in	30.57747	77.03033	0	0
+uni	Government College, Sector-1 Panchkula	govt	Panchkula	Panchkula		Ward 12, Panchkula		1983	Kurukshetra University, Kurukshetra	http://gcpanchkula.ac.in	30.70009	76.8601	0	0
 uni	Shri Mata Mansa Devi Sanskrit GC Panchkula	govt	Panchkula	Panchkula		Ward 1, Panchkula		2020	Kurukshetra University, Kurukshetra	http://smmdgcsanskritpkl.ac.in	30.69461	76.8504	2	0
-uni	Swami Devi Dyal College Of Commerce And Science, Golpura, Panchkula	private	Panchkula	Golpura					Kurukshetra University, Kurukshetra		30.5063	76.9878	1	0
-uni	Arya Adarsh Girls College, Panipat	private	Panipat	Madlauda			1	2003	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://www.aryaadarsh.in	29.40293	76.80848	1	0
-uni	Arya P.G.College, Panipat	aided	Panipat	Panipat		Ward 20, Panipat		1954	Kurukshetra University, Kurukshetra	http://aryapgcollege.ac.in	29.38747	76.96825	2	0
-uni	Ch Devi Lal Memorial Girls College Sewah Panipat	private	Panipat	Sewah		Sewah, Panipat	1	2004	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://cdlmgirlspgcollege.co.in	29.336	76.9798	1	0
+uni	Swami Devi Dyal College Of Commerce And Science, Golpura, Panchkula	private	Panchkula	Golpura					Kurukshetra University, Kurukshetra		30.50841	76.99723	0	0
+uni	Arya Adarsh Girls College, Panipat	private	Panipat	Madlauda			1	2003	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://www.aryaadarsh.in	29.4134	76.7999	0	0
+uni	Arya P.G.College, Panipat	aided	Panipat	Panipat		Ward 20, Panipat		1954	Kurukshetra University, Kurukshetra	http://aryapgcollege.ac.in	29.39855	76.96769	0	0
+uni	Ch Devi Lal Memorial Girls College Sewah Panipat	private	Panipat	Sewah		Sewah, Panipat	1	2004	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://cdlmgirlspgcollege.co.in	29.34318	76.98143	0	0
 uni	Gandhi Adarsh College Samalkha, Panipat	aided	Panipat	Chulkana		Chulkana, Samalkha		1970	Kurukshetra University, Kurukshetra	http://gacsamalkha.com	29.2068	76.98649	1	0
 uni	Geeta Degree College, Shera, Panipat	private	Panipat	Shera		Sherah, Madlauda		2013	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gdcshera.com	29.43988	76.81807	1	0
 uni	Government College for Girls, Panipat	govt	Panipat	Panipat			1		Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat		29.38747	76.96825	2	0
-uni	Government College for Women, Dahar	govt	Panipat	Dahar			1		Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat		29.3265	76.93406	1	0
-uni	Government College for Women, Madlauda	govt	Panipat	Madlauda			1	2014	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcwmadlauda.ac.in	29.40293	76.80848	1	0
-uni	Government College, Behrampur (Bapauli)	govt	Panipat	Behrampur		Behrampur, Bapoli		2010	Kurukshetra University, Kurukshetra	http://gcbapauli.ac.in	29.35315	77.08004	1	0
-uni	Government College, Israna	govt	Panipat	Israna				1999	Kurukshetra University, Kurukshetra	http://gcisrana.ac.in	29.27246	76.8524	1	0
-uni	Government College, Panipat	govt	Panipat	Panipat		Ward 1, Panipat		2008	Kurukshetra University, Kurukshetra	http://dbggcpnp.ac.in	29.38747	76.96825	2	0
-uni	Guru Brahmanand Women College, Kurana, Panipat	private	Panipat	Kurana		Kurana, Israna	1	2014	Kurukshetra University, Kurukshetra	http://gbwcollegekurana.org	29.2765	76.72073	1	0
-uni	I.B. (PG) College Panipat	aided	Panipat	Panipat		Ward 8, Panipat		1967	Kurukshetra University, Kurukshetra	http://ibpgcollegepanipat.com	29.38747	76.96825	2	0
+uni	Government College for Women, Dahar	govt	Panipat	Dahar			1		Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat		29.32666	76.93413	0	0
+uni	Government College for Women, Madlauda	govt	Panipat	Madlauda			1	2014	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcwmadlauda.ac.in	29.40502	76.81656	0	0
+uni	Government College, Behrampur (Bapauli)	govt	Panipat	Behrampur		Behrampur, Bapoli		2010	Kurukshetra University, Kurukshetra	http://gcbapauli.ac.in	29.3477	77.0735	0	0
+uni	Government College, Israna	govt	Panipat	Israna				1999	Kurukshetra University, Kurukshetra	http://gcisrana.ac.in	29.27718	76.85193	0	0
+uni	Government College, Panipat	govt	Panipat	Panipat		Ward 1, Panipat		2008	Kurukshetra University, Kurukshetra	http://dbggcpnp.ac.in	29.4393	76.9771	0	0
+uni	Guru Brahmanand Women College, Kurana, Panipat	private	Panipat	Kurana		Kurana, Israna	1	2014	Kurukshetra University, Kurukshetra	http://gbwcollegekurana.org	29.28701	76.72549	0	0
+uni	I.B. (PG) College Panipat	aided	Panipat	Panipat		Ward 8, Panipat		1967	Kurukshetra University, Kurukshetra	http://ibpgcollegepanipat.com	29.41357	76.97484	0	0
 uni	PIET NCR College, Samalkha	private	Panipat	Patti Kalyana		Patti Kalyana, Samalkha		2020	Kurukshetra University, Kurukshetra	http://pietncrcollege.co.in	29.20686	77.02381	1	0
-uni	S.D. (PG) College Panipat	aided	Panipat	Panipat		Ward 9, Panipat		1969	Kurukshetra University, Kurukshetra	http://sdcollegepanipat.org	29.38747	76.96825	2	0
-uni	Vaish Girls College, Samalkha	aided	Panipat	Samalkha		Ward 1, Samalkha	1	1990	Kurukshetra University, Kurukshetra		29.23552	77.01273	2	0
-uni	Ahir College, Rewari	aided	Rewari	Rewari		Ward 23, Rewari		1945	Indira Gandhi University, Meerpur	http://ahircollege.ac.in	28.199	76.6183	2	0
-uni	DAV Girls College, Kosli	aided	Rewari	Kosli		Kosli, Nahar	1	1993	Indira Gandhi University, Meerpur	http://davgckosli.org.in	28.3982	76.4845	1	0
-uni	Government College for Girls, Rewari	govt	Rewari	Daliawas		Dhaliawas, Rewari	1	2008	Indira Gandhi University, Meerpur	http://gcwrewari.ac.in	28.17585	76.61858	1	0
-uni	Government College for Women, Bawal	govt	Rewari	Tihara		Tihara, Bawal	1	2018	Indira Gandhi University, Meerpur	http://gcgbawal.edu.in	28.04596	76.58003	1	0
-uni	Government College for Women, Gurawara	govt	Rewari	Guraora		Gurawara, Jatusana	1	2010	Indira Gandhi University, Meerpur	http://gcwgurawara.ac.in	28.3827	76.6429	1	0
-uni	Government College for Women, Pali	govt	Rewari	Pali		Pali, Khol At Rewari	1	2014	Indira Gandhi University, Meerpur	http://gcwpali.ac.in	28.16815	76.4569	1	0
-uni	Government College, Bawal	govt	Rewari	Bawal		Ward 13, Bawal		1980	Indira Gandhi University, Meerpur	http://gcbawal.ac.in	28.07087	76.57565	2	0
-uni	Government College, Jatusana	govt	Rewari	Jatusana				2018	Indira Gandhi University, Meerpur	http://gcjatusana.ac.in	28.33133	76.53693	1	0
-uni	Government College, Kanwali	govt	Rewari	Kanwali		Kanwali, Dahina		1976	Indira Gandhi University, Meerpur	http://www.gckanwali.ac.in	28.3085	76.40627	1	0
-uni	Government College, Kharkhara	govt	Rewari	Kharkhara		kharkhara, Dharuhera		2011	Indira Gandhi University, Meerpur	http://gckharkhara.ac.in	28.1963	76.767	1	0
-uni	Government College, Kosli	govt	Rewari	Kosli		Kosli, Nahar		2012	Indira Gandhi University, Meerpur	http://gckosli.ac.in	28.3982	76.4845	1	0
-uni	Government College, Nahar	govt	Rewari	Nahar				1970	Indira Gandhi University, Meerpur	http://gcnahar.ac.in	28.41047	76.39988	1	0
-uni	Government College, Rewari	govt	Rewari	Rewari		Ward 15, Rewari		2017	Indira Gandhi University, Meerpur	http://gcrewari.ac.in	28.199	76.6183	2	0
-uni	Kishan Lal Public College, Rewari	aided	Rewari	Rewari		Ward 6, Rewari		1964	Indira Gandhi University, Meerpur	http://www.klpcollege.ac.in	28.199	76.6183	2	0
-uni	Krishna Degree College, kosli	private	Rewari	Kosli					Indira Gandhi University, Meerpur		28.40407	76.47147	1	0
-uni	Mata Raj Kaur College, Rewari	private	Rewari			Gangoli, Rewari		2013	Indira Gandhi University, Meerpur	http://mrk.ac.in				0
-uni	RDS Public Girls College, Rewari	aided	Rewari	Rewari		Ward 6, Rewari	1	1988	Indira Gandhi University, Meerpur	http://www.rdspgcollege.ac.in	28.199	76.6183	2	0
+uni	S.D. (PG) College Panipat	aided	Panipat	Panipat		Ward 9, Panipat		1969	Kurukshetra University, Kurukshetra	http://sdcollegepanipat.org	29.3879	76.9706	0	0
+uni	Vaish Girls College, Samalkha	aided	Panipat	Samalkha		Ward 1, Samalkha	1	1990	Kurukshetra University, Kurukshetra		29.2444	77.0063	0	0
+uni	Ahir College, Rewari	aided	Rewari	Rewari		Ward 23, Rewari		1945	Indira Gandhi University, Meerpur	http://ahircollege.ac.in	28.19533	76.60712	0	0
+uni	DAV Girls College, Kosli	aided	Rewari	Kosli		Kosli, Nahar	1	1993	Indira Gandhi University, Meerpur	http://davgckosli.org.in	28.40099	76.47531	0	0
+uni	Government College for Girls, Rewari	govt	Rewari	Daliawas		Dhaliawas, Rewari	1	2008	Indira Gandhi University, Meerpur	http://gcwrewari.ac.in	28.17377	76.61379	0	0
+uni	Government College for Women, Bawal	govt	Rewari	Tihara		Tihara, Bawal	1	2018	Indira Gandhi University, Meerpur	http://gcgbawal.edu.in	28.07201	76.57839	0	0
+uni	Government College for Women, Gurawara	govt	Rewari	Guraora		Gurawara, Jatusana	1	2010	Indira Gandhi University, Meerpur	http://gcwgurawara.ac.in	28.36717	76.63303	0	0
+uni	Government College for Women, Pali	govt	Rewari	Pali		Pali, Khol At Rewari	1	2014	Indira Gandhi University, Meerpur	http://gcwpali.ac.in	28.16635	76.4583	0	0
+uni	Government College, Bawal	govt	Rewari	Bawal		Ward 13, Bawal		1980	Indira Gandhi University, Meerpur	http://gcbawal.ac.in	28.07125	76.56867	0	0
+uni	Government College, Jatusana	govt	Rewari	Jatusana				2018	Indira Gandhi University, Meerpur	http://gcjatusana.ac.in	28.3294	76.53105	0	0
+uni	Government College, Kanwali	govt	Rewari	Kanwali		Kanwali, Dahina		1976	Indira Gandhi University, Meerpur	http://www.gckanwali.ac.in	28.30823	76.40324	0	0
+uni	Government College, Kharkhara	govt	Rewari	Kharkhara		kharkhara, Dharuhera		2011	Indira Gandhi University, Meerpur	http://gckharkhara.ac.in	28.20112	76.76546	0	0
+uni	Government College, Kosli	govt	Rewari	Kosli		Kosli, Nahar		2012	Indira Gandhi University, Meerpur	http://gckosli.ac.in	28.40173	76.47968	0	0
+uni	Government College, Nahar	govt	Rewari	Nahar				1970	Indira Gandhi University, Meerpur	http://gcnahar.ac.in	28.41163	76.41272	0	0
+uni	Government College, Rewari	govt	Rewari	Rewari		Ward 15, Rewari		2017	Indira Gandhi University, Meerpur	http://gcrewari.ac.in	28.1938	76.6116	0	0
+uni	Kishan Lal Public College, Rewari	aided	Rewari	Rewari		Ward 6, Rewari		1964	Indira Gandhi University, Meerpur	http://www.klpcollege.ac.in	28.19754	76.63282	0	0
+uni	Krishna Degree College, kosli	private	Rewari	Kosli					Indira Gandhi University, Meerpur		28.4153	76.44782	0	0
+uni	Mata Raj Kaur College, Rewari	private	Rewari			Gangoli, Rewari		2013	Indira Gandhi University, Meerpur	http://mrk.ac.in	28.20103	76.55653	0	0
+uni	RDS Public Girls College, Rewari	aided	Rewari	Rewari		Ward 6, Rewari	1	1988	Indira Gandhi University, Meerpur	http://www.rdspgcollege.ac.in	28.1953	76.6313	0	0
 uni	Rao Ram Singh Degree College, Mukundpur Basai, Rewari	private	Rewari	Mukandpur Basai		Mukandpur Basai, Dharuhera		2018	Indira Gandhi University, Meerpur	http://rrsdc.in	28.1208	76.6983	1	0
 uni	Shaheed Capt. DK Khola College For Women, Rewari	private	Rewari	Zainabad		Zainabad, Dahina	1	2016	Indira Gandhi University, Meerpur	http://kholadegreecollege.com	28.28813	76.38231	1	0
-uni	Vivekanand Degree College, Dahina, Rewari	private	Rewari	Dahina				2012	Indira Gandhi University, Meerpur	http://vdcollegedahina.in	28.29684	76.38106	1	0
-uni	AI Jat H.M. College, Rohtak	aided	Rohtak	Rohtak		Ward 9, Rohtak		1944	Maharishi Dayanand University, Rohtak	http://jatcollegerohtak.ac.in	28.89447	76.58917	2	0
-uni	Gaur Brahman Degree College, Rohtak	aided	Rohtak	Rohtak		Ward 2, Rohtak		1970	Maharishi Dayanand University, Rohtak	http://gbdcrohtak.com	28.89447	76.58917	2	0
-uni	Government College for Women, Lakhan Majra	govt	Rohtak	Lakhan Majra			1	2008	Maharishi Dayanand University, Rohtak	http://gcwlakhanmajra.ac.in	29.04428	76.47762	1	0
-uni	Government College for Women, Rohtak	govt	Rohtak	Rohtak		Ward 13, Rohtak	1	1959	Maharishi Dayanand University, Rohtak	http://gpgcw.ac.in	28.89447	76.58917	2	0
-uni	Government College for Women, Sampla	govt	Rohtak	Sampla		Ward 99, Sampla	1	2000	Maharishi Dayanand University, Rohtak	http://scrgcwsampla.ac.in	28.77718	76.77165	2	0
-uni	Government College, Jassia	govt	Rohtak	Jassia		Jasia, Rohtak		2013	Maharishi Dayanand University, Rohtak	http://gcjassia.ac.in	29.01223	76.64423	1	0
-uni	Government College, Meham	govt	Rohtak	Maham				1982	Maharishi Dayanand University, Rohtak	http://gcmeham.ac.in	28.96912	76.29495	2	0
+uni	Vivekanand Degree College, Dahina, Rewari	private	Rewari	Dahina				2012	Indira Gandhi University, Meerpur	http://vdcollegedahina.in	28.30063	76.37751	0	0
+uni	AI Jat H.M. College, Rohtak	aided	Rohtak	Rohtak		Ward 9, Rohtak		1944	Maharishi Dayanand University, Rohtak	http://jatcollegerohtak.ac.in	28.8829	76.61804	0	0
+uni	Gaur Brahman Degree College, Rohtak	aided	Rohtak	Rohtak		Ward 2, Rohtak		1970	Maharishi Dayanand University, Rohtak	http://gbdcrohtak.com	28.8356	76.54401	0	0
+uni	Government College for Women, Lakhan Majra	govt	Rohtak	Lakhan Majra			1	2008	Maharishi Dayanand University, Rohtak	http://gcwlakhanmajra.ac.in	29.04749	76.48279	0	0
+uni	Government College for Women, Rohtak	govt	Rohtak	Rohtak		Ward 13, Rohtak	1	1959	Maharishi Dayanand University, Rohtak	http://gpgcw.ac.in	28.89921	76.59433	0	0
+uni	Government College for Women, Sampla	govt	Rohtak	Sampla		Ward 99, Sampla	1	2000	Maharishi Dayanand University, Rohtak	http://scrgcwsampla.ac.in	28.77718	76.75087	0	0
+uni	Government College, Jassia	govt	Rohtak	Jassia		Jasia, Rohtak		2013	Maharishi Dayanand University, Rohtak	http://gcjassia.ac.in	29.00077	76.64651	0	0
+uni	Government College, Meham	govt	Rohtak	Maham				1982	Maharishi Dayanand University, Rohtak	http://gcmeham.ac.in	28.96208	76.3035	0	0
 uni	Government College, Mokhra	govt	Rohtak	Mokhra Khas		Mokhra Khas, Maham		2014	Maharishi Dayanand University, Rohtak	http://smgcgmokhra.ac.in	28.89402	76.43029	1	0
-uni	Government College, Sampla	govt	Rohtak	Sampla		Ward 99, Sampla		2013	Maharishi Dayanand University, Rohtak	http://gcsampla.ac.in	28.77718	76.77165	2	0
-uni	Maharani Kishori Jat Kanya Mahavidyalaya, Rohtak	aided	Rohtak	Rohtak		Ward 8, Rohtak	1	1989	Maharishi Dayanand University, Rohtak	http://mkjkcollege.org	28.89447	76.58917	2	0
-uni	NRS GC Rohtak	govt	Rohtak	Rohtak		Ward 12, Rohtak		1927	Maharishi Dayanand University, Rohtak	http://nrsgcrohtak.ac.in	28.89447	76.58917	2	0
-uni	SJK College Kalanaur	aided	Rohtak	Jindran		Jindran, Kalanaur		1971	Maharishi Dayanand University, Rohtak	http://sjkckalanaur.com	28.8271	76.424	1	0
-uni	Saini (Co-Edu) College, Rohtak	private	Rohtak	Rohtak		Ward 7, Rohtak		2001	Maharishi Dayanand University, Rohtak	http://sainicollegerohtak.com	28.89447	76.58917	2	0
-uni	Sh. L.N Hindu College, Rohtak	aided	Rohtak	Rohtak		Ward 18, Rohtak		1971	Maharishi Dayanand University, Rohtak		28.89447	76.58917	2	0
-uni	Vaish College, Rohtak	aided	Rohtak	Rohtak		Ward 17, Rohtak		1946	Maharishi Dayanand University, Rohtak	http://vaishcollegerohtak.com	28.89447	76.58917	2	0
-uni	Vaish Mahila Mahavidyalya, Rohtak	aided	Rohtak	Rohtak		Ward 12, Rohtak	1	1992	Maharishi Dayanand University, Rohtak	http://vmmrohtak.org	28.89447	76.58917	2	0
+uni	Government College, Sampla	govt	Rohtak	Sampla		Ward 99, Sampla		2013	Maharishi Dayanand University, Rohtak	http://gcsampla.ac.in	28.7719	76.7551	0	0
+uni	Maharani Kishori Jat Kanya Mahavidyalaya, Rohtak	aided	Rohtak	Rohtak		Ward 8, Rohtak	1	1989	Maharishi Dayanand University, Rohtak	http://mkjkcollege.org	28.8872	76.61828	0	0
+uni	NRS GC Rohtak	govt	Rohtak	Rohtak		Ward 12, Rohtak		1927	Maharishi Dayanand University, Rohtak	http://nrsgcrohtak.ac.in	28.8855	76.6102	0	0
+uni	SJK College Kalanaur	aided	Rohtak	Jindran		Jindran, Kalanaur		1971	Maharishi Dayanand University, Rohtak	http://sjkckalanaur.com	28.83924	76.42323	0	0
+uni	Saini (Co-Edu) College, Rohtak	private	Rohtak	Rohtak		Ward 7, Rohtak		2001	Maharishi Dayanand University, Rohtak	http://sainicollegerohtak.com	28.90684	76.59226	0	0
+uni	Sh. L.N Hindu College, Rohtak	aided	Rohtak	Rohtak		Ward 18, Rohtak		1971	Maharishi Dayanand University, Rohtak		28.89552	76.60661	0	0
+uni	Vaish College, Rohtak	aided	Rohtak	Rohtak		Ward 17, Rohtak		1946	Maharishi Dayanand University, Rohtak	http://vaishcollegerohtak.com	28.88876	76.57861	0	0
+uni	Vaish Mahila Mahavidyalya, Rohtak	aided	Rohtak	Rohtak		Ward 12, Rohtak	1	1992	Maharishi Dayanand University, Rohtak	http://vmmrohtak.org	28.89091	76.57961	0	0
 uni	CMK National PG College, Sirsa	aided	Sirsa	Sirsa		Ward 29, Sirsa		1970	Chaudhary Devi Lal University, Sirsa	http://cmksirsa.com	29.53489	75.02898	2	0
-uni	CRDAV Girls College, Sirsa	private	Sirsa	Ellenabad			1	2015	Chaudhary Devi Lal University, Sirsa	http://degreecollege.crdaveducation.com	29.45282	74.66122	2	0
-uni	Ch. K.R. Memorial Degree College (For Girls), Jamal, Sirsa	private	Sirsa	Jamal		Jamal, Nathusari Chopta	1	2014	Chaudhary Devi Lal University, Sirsa	http://ckrmcollege.in	29.3286	74.98404	1	0
-uni	GNC Sirsa	govt	Sirsa	Sirsa		Ward 5, Sirsa		1957	Chaudhary Devi Lal University, Sirsa	http://gncsirsa.edu.in	29.53489	75.02898	2	0
-uni	Government College for Girls, Rania	govt	Sirsa	Rania			1	2018	Chaudhary Devi Lal University, Sirsa	http://gcgrania.ac.in	29.52454	74.83689	2	0
-uni	Government College for Women, Sirsa	govt	Sirsa	Sirsa		Ward 5, Sirsa	1	2015	Chaudhary Devi Lal University, Sirsa	http://gcwsirsa.ac.in	29.53489	75.02898	2	0
-uni	Government College, Dabwali	govt	Sirsa	Dabwali				2007	Chaudhary Devi Lal University, Sirsa	http://gcdabwali.ac.in	29.94906	74.73832	2	0
+uni	CRDAV Girls College, Sirsa	private	Sirsa	Ellenabad			1	2015	Chaudhary Devi Lal University, Sirsa	http://degreecollege.crdaveducation.com	29.45258	74.66214	0	0
+uni	Ch. K.R. Memorial Degree College (For Girls), Jamal, Sirsa	private	Sirsa	Jamal		Jamal, Nathusari Chopta	1	2014	Chaudhary Devi Lal University, Sirsa	http://ckrmcollege.in	29.3283	75.0167	0	0
+uni	GNC Sirsa	govt	Sirsa	Sirsa		Ward 5, Sirsa		1957	Chaudhary Devi Lal University, Sirsa	http://gncsirsa.edu.in	29.53515	75.04406	0	0
+uni	Government College for Girls, Rania	govt	Sirsa	Rania			1	2018	Chaudhary Devi Lal University, Sirsa	http://gcgrania.ac.in	29.49891	74.83895	0	0
+uni	Government College for Women, Sirsa	govt	Sirsa	Sirsa		Ward 5, Sirsa	1	2015	Chaudhary Devi Lal University, Sirsa	http://gcwsirsa.ac.in	29.53813	75.04494	0	0
+uni	Government College, Dabwali	govt	Sirsa	Dabwali				2007	Chaudhary Devi Lal University, Sirsa	http://gcdabwali.ac.in	29.9445	74.7411	0	0
 uni	Government College, Ding Mandi	govt	Sirsa	Ding		Ding, Nathusari Chopta		2020	Chaudhary Devi Lal University, Sirsa	http://gcdingmandi.ac.in	29.46203	75.26216	1	0
-uni	Government College, Goriwala	govt	Sirsa	Goriwala		Goria Wala, Dabwali		2020	Chaudhary Devi Lal University, Sirsa	http://gcgoriwala.edu.in	29.7865	74.7481	1	0
+uni	Government College, Goriwala	govt	Sirsa	Goriwala		Goria Wala, Dabwali		2020	Chaudhary Devi Lal University, Sirsa	http://gcgoriwala.edu.in	29.78089	74.75083	0	0
 uni	Government College, Kalanwali	govt	Sirsa	Kalanwali		Ward 1, Kalanwali		2018	Chaudhary Devi Lal University, Sirsa	http://gcgkalanwali.ac.in	29.83573	74.9717	2	0
-uni	Government College, Mithi Sureran Ellenabad	govt	Sirsa	Mithi Sureran		Mithi Surera, Ellenabad		2010	Chaudhary Devi Lal University, Sirsa	http://gcellenabad.ac.in	29.4189	74.7081	1	0
-uni	Jan Nayak Ch Devi Lal Memorial College, Sirsa	private	Sirsa	Khairpur		Kheirpur, Sirsa		2012	Chaudhary Devi Lal University, Sirsa	http://jcdmpg.edu.in	29.5344	75.0522	1	0
-uni	Janta Girls P.G. College, Ellanabad	private	Sirsa	Ellenabad			1	1998	Chaudhary Devi Lal University, Sirsa	http://www.jantagirlscollege.com	29.45282	74.66122	2	0
-uni	Maharana Partap College (for Women) Mandi Dabwali, Sirsa	aided	Sirsa	Mandi Dabwali		Ward 3, Mandi Dabwali	1	1968	Chaudhary Devi Lal University, Sirsa	http://mpcollegewomen.com	29.96633	74.70025	2	0
+uni	Government College, Mithi Sureran Ellenabad	govt	Sirsa	Mithi Sureran		Mithi Surera, Ellenabad		2010	Chaudhary Devi Lal University, Sirsa	http://gcellenabad.ac.in	29.4276	74.7127	0	0
+uni	Jan Nayak Ch Devi Lal Memorial College, Sirsa	private	Sirsa	Khairpur		Kheirpur, Sirsa		2012	Chaudhary Devi Lal University, Sirsa	http://jcdmpg.edu.in	29.55751	75.05363	0	0
+uni	Janta Girls P.G. College, Ellanabad	private	Sirsa	Ellenabad			1	1998	Chaudhary Devi Lal University, Sirsa	http://www.jantagirlscollege.com	29.45212	74.6624	0	0
+uni	Maharana Partap College (for Women) Mandi Dabwali, Sirsa	aided	Sirsa	Mandi Dabwali		Ward 3, Mandi Dabwali	1	1968	Chaudhary Devi Lal University, Sirsa	http://mpcollegewomen.com	29.96296	74.69495	0	0
 uni	Mata Harki Devi College For Women, Odhan (Sirsa)	private	Sirsa	Odhan			1	2004	Chaudhary Devi Lal University, Sirsa		29.76501	74.90065	1	0
-uni	SGHS College, Sri Jiwan Nagar, Sirsa	aided	Sirsa	Jiwan Nagar		Jiwan Nagar, Ellenabad		1983	Chaudhary Devi Lal University, Sirsa	http://sghsc.in	29.54639	74.7411	1	0
-uni	Shah Satnam Ji Girls' College, Sirsa	private	Sirsa	Sirsa		Shah Satnampura 86, Sirsa	1	1997	Chaudhary Devi Lal University, Sirsa	http://shahsatnamjigirlscollege.com	29.53489	75.02898	2	0
-uni	Shah Satnam Ji P.G. Boys' College, Sirsa	private	Sirsa	Sirsa		Ward 11, Sirsa		2000	Chaudhary Devi Lal University, Sirsa	http://ssjbc.in	29.53489	75.02898	2	0
-uni	C.c.a.s. Jain Girls College Ganaur	private	Sonipat	Ganaur		Baraut, Ganaur	1	2006	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://ccasjgc.com	29.1302	77.01832	2	0
-uni	CRA College, Sonipat	aided	Sonipat	Sonipat		Ward 16, Sonipat		1951	Maharishi Dayanand University, Rohtak	http://cracollegesonepat.org	28.99478	77.01937	2	0
-uni	Ch Dhajja Ram Janta Mahavidyalaya Butana Sonepat	private	Sonipat	Butana  Khetlan		Butana Khetlan, Mundlana		2008	Maharishi Dayanand University, Rohtak	http://jantacollege.co.in	29.1863	76.624	1	0
-uni	Darsh Model Degree College, Gohana	private	Sonipat	Kailana Taluka Mahmudpur		Kailana Taluka Mahmudpur, Gohana		2016	Maharishi Dayanand University, Rohtak	http://darshcollege.org	29.17511	76.79444	1	0
+uni	SGHS College, Sri Jiwan Nagar, Sirsa	aided	Sirsa	Jiwan Nagar		Jiwan Nagar, Ellenabad		1983	Chaudhary Devi Lal University, Sirsa	http://sghsc.in	29.54049	74.73269	0	0
+uni	Shah Satnam Ji Girls' College, Sirsa	private	Sirsa	Sirsa		Shah Satnampura 86, Sirsa	1	1997	Chaudhary Devi Lal University, Sirsa	http://shahsatnamjigirlscollege.com	29.52874	75.03448	0	0
+uni	Shah Satnam Ji P.G. Boys' College, Sirsa	private	Sirsa	Sirsa		Ward 11, Sirsa		2000	Chaudhary Devi Lal University, Sirsa	http://ssjbc.in	29.50197	75.04942	0	0
+uni	C.c.a.s. Jain Girls College Ganaur	private	Sonipat	Ganaur		Baraut, Ganaur	1	2006	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://ccasjgc.com	29.14525	77.04001	0	0
+uni	CRA College, Sonipat	aided	Sonipat	Sonipat		Ward 16, Sonipat		1951	Maharishi Dayanand University, Rohtak	http://cracollegesonepat.org	28.98651	77.00751	0	0
+uni	Ch Dhajja Ram Janta Mahavidyalaya Butana Sonepat	private	Sonipat	Butana  Khetlan		Butana Khetlan, Mundlana		2008	Maharishi Dayanand University, Rohtak	http://jantacollege.co.in	29.18779	76.58973	0	0
+uni	Darsh Model Degree College, Gohana	private	Sonipat	Kailana Taluka Mahmudpur		Kailana Taluka Mahmudpur, Gohana		2016	Maharishi Dayanand University, Rohtak	http://darshcollege.org	29.17063	76.76222	0	0
 uni	GVM Girls College, Sonipat	aided	Sonipat	Sonipat		Ward 5, Sonipat	1	1987	Maharishi Dayanand University, Rohtak	http://gvmgc.in	28.99478	77.01937	2	0
 uni	Government College for Girls, KharKhoda	govt	Sonipat	Kharkhauda			1	1993	Maharishi Dayanand University, Rohtak	http://spggc.ac.in	28.8787	76.91069	2	0
-uni	Government College for Girls, Mohana	govt	Sonipat	Mohana		Mohana, Sonipat	1	2019	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcgmohana.ac.in	29.03825	76.85995	1	0
+uni	Government College for Girls, Mohana	govt	Sonipat	Mohana		Mohana, Sonipat	1	2019	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcgmohana.ac.in	29.03998	76.84974	0	0
 uni	Government College for Women, Gohana	govt	Sonipat	Gohana		Ward 4, Gohana	1	1981	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcwgohana.ac.in	29.13777	76.70247	2	0
-uni	Government College for Women, Murthal	govt	Sonipat	Murthal		Morthal Khas, Murthal	1	2003	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://tdlgcwmurthal.ac.in	29.03457	77.08416	2	0
+uni	Government College for Women, Murthal	govt	Sonipat	Murthal		Morthal Khas, Murthal	1	2003	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://tdlgcwmurthal.ac.in	29.0378	77.0839	0	0
 uni	Government College for Women, Sonipat	govt	Sonipat	Sonipat		Ward 4, Sonipat	1	2018	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcwsonipat.ac.in	28.99478	77.01937	2	0
-uni	Government College, Baroda	govt	Sonipat	Barauda		Baroda Thuthan, Mundlana		2020	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat		29.1424	76.6152	1	0
-uni	Government College, Barota	govt	Sonipat	Barota		Barota, Gohana		2017	Maharishi Dayanand University, Rohtak	http://gcbarotasonipat.ac.in	29.1191	76.7385	1	0
-uni	Government College, Bhainswal Kalan	govt	Sonipat	Bhainswal Kalan		Bhainswal Kalan Bawala, Gohana		2020	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcbhainswalkalan.ac.in/	29.0338	76.793	1	0
+uni	Government College, Baroda	govt	Sonipat	Barauda		Baroda Thuthan, Mundlana		2020	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat		29.14052	76.60558	0	0
+uni	Government College, Barota	govt	Sonipat	Barota		Barota, Gohana		2017	Maharishi Dayanand University, Rohtak	http://gcbarotasonipat.ac.in	29.1251	76.7369	0	0
+uni	Government College, Bhainswal Kalan	govt	Sonipat	Bhainswal Kalan		Bhainswal Kalan Bawala, Gohana		2020	Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan, Sonepat	http://gcbhainswalkalan.ac.in/	29.03209	76.7805	0	0
 uni	Government College, Ganaur	govt	Sonipat	Ganaur				2023	Maharishi Dayanand University, Rohtak		29.1302	77.01832	2	0
 uni	Government College, Jakhauli	govt	Sonipat	Jakhauli		Jakhauli, Rai		2023	Maharishi Dayanand University, Rohtak		28.93339	77.15115	1	0
-uni	Government College, KharKhoda	govt	Sonipat	Pipli		Pipli, Kharkhoda		2013	Maharishi Dayanand University, Rohtak	http://sdsgckharkhoda.ac.in	28.86169	76.93356	1	0
+uni	Government College, KharKhoda	govt	Sonipat	Pipli		Pipli, Kharkhoda		2013	Maharishi Dayanand University, Rohtak	http://sdsgckharkhoda.ac.in	28.85476	76.9477	0	0
 uni	Guru Nanak Institute of Higher Education, Bighan (Sonipat)	private	Sonipat	Bhighan		Bhagan, Murthal		2018	Maharishi Dayanand University, Rohtak		29.0702	77.0533	1	0
-uni	Hindu College, Sonipat	aided	Sonipat	Sonipat		Ward 1, Sonipat		1956	Maharishi Dayanand University, Rohtak	http://hcsnp.edu.in	28.99478	77.01937	2	0
-uni	Hindu Girls College, Sonipat	aided	Sonipat	Sonipat		Ward 16, Sonipat	1	1982	Maharishi Dayanand University, Rohtak	http://hgcsonepat.com	28.99478	77.01937	2	0
-uni	South Point Degree College, Sonipat	private	Sonipat	Baghru		Bagru, Sonipat		2015	Maharishi Dayanand University, Rohtak	http://spdc.edu.in	28.99008	76.92397	1	0
-uni	Tika Ram Girls College, Sonipat	aided	Sonipat	Sonipat		Ward 17, Sonipat	1	1992	Maharishi Dayanand University, Rohtak	http://trgc.edu.in	28.99478	77.01937	2	0
-uni	DAV College For Girls, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 8, Yamunanagar	1	1958	Kurukshetra University, Kurukshetra	http://davyamunanagar.in	30.12796	77.28371	2	0
-uni	DAV College Sadhaura	aided	Yamunanagar	Sadhaura		Sadaura Nadipar, Sadaura		1968	Kurukshetra University, Kurukshetra	http://davcsadhaura.com	30.38495	77.22246	1	0
-uni	Government College, Aharwala, Bilaspur	govt	Yamunanagar	Bilaspur				2018	Kurukshetra University, Kurukshetra	http://gcab.ac.in	30.2998	77.30371	1	0
-uni	Government College, Chhachhrauli	govt	Yamunanagar	Chhachhrauli				2008	Kurukshetra University, Kurukshetra	http://gcchhachhrauli.ac.in	30.2432	77.3579	1	0
-uni	Government College, Pratap Nagar	govt	Yamunanagar	Khizrabad				2020	Kurukshetra University, Kurukshetra	http://gcpratapnagar.ac.in	30.29173	77.49488	1	0
-uni	Government College, Radaur	govt	Yamunanagar	Radauri		Radauri, Radaur		2018	Kurukshetra University, Kurukshetra	http://jpgcr.ac.in	30.04158	77.15335	1	0
-uni	Government College, Saraswati Nagar, Mustafabad	govt	Yamunanagar	Mustafabad				2019	Kurukshetra University, Kurukshetra	http://gcsaraswatinagar.ac.in	30.20215	77.14852	1	0
-uni	Gurjar Kanya Gurukul Mahavidyalaya, Yamunanagar	private	Yamunanagar	Deodhar			1	2015	Kurukshetra University, Kurukshetra	http://gkgmdevdhar.com	30.23339	77.46092	1	0
-uni	Guru Nanak Girl College, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 15, Yamunanagar	1	1973	Kurukshetra University, Kurukshetra	http://gngcollegeynr.com	30.12796	77.28371	2	0
-uni	Guru Nanak Khalsa College, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 9, Yamunanagar		1968	Kurukshetra University, Kurukshetra		30.12796	77.28371	2	0
+uni	Hindu College, Sonipat	aided	Sonipat	Sonipat		Ward 1, Sonipat		1956	Maharishi Dayanand University, Rohtak	http://hcsnp.edu.in	28.99247	77.01455	3	0
+uni	Hindu Girls College, Sonipat	aided	Sonipat	Sonipat		Ward 16, Sonipat	1	1982	Maharishi Dayanand University, Rohtak	http://hgcsonepat.com	28.9948	76.9948	0	0
+uni	South Point Degree College, Sonipat	private	Sonipat	Baghru		Bagru, Sonipat		2015	Maharishi Dayanand University, Rohtak	http://spdc.edu.in	29.01241	76.93742	0	0
+uni	Tika Ram Girls College, Sonipat	aided	Sonipat	Sonipat		Ward 17, Sonipat	1	1992	Maharishi Dayanand University, Rohtak	http://trgc.edu.in	28.98636	77.0096	0	0
+uni	DAV College For Girls, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 8, Yamunanagar	1	1958	Kurukshetra University, Kurukshetra	http://davyamunanagar.in	30.13387	77.29383	0	0
+uni	DAV College Sadhaura	aided	Yamunanagar	Sadhaura		Sadaura Nadipar, Sadaura		1968	Kurukshetra University, Kurukshetra	http://davcsadhaura.com	30.38721	77.20248	0	0
+uni	Government College, Aharwala, Bilaspur	govt	Yamunanagar	Bilaspur				2018	Kurukshetra University, Kurukshetra	http://gcab.ac.in	30.32895	77.32288	0	0
+uni	Government College, Chhachhrauli	govt	Yamunanagar	Chhachhrauli				2008	Kurukshetra University, Kurukshetra	http://gcchhachhrauli.ac.in	30.25301	77.3539	0	0
+uni	Government College, Pratap Nagar	govt	Yamunanagar	Khizrabad				2020	Kurukshetra University, Kurukshetra	http://gcpratapnagar.ac.in	30.29435	77.49672	0	0
+uni	Government College, Radaur	govt	Yamunanagar	Radauri		Radauri, Radaur		2018	Kurukshetra University, Kurukshetra	http://jpgcr.ac.in	30.0517	77.1379	0	0
+uni	Government College, Saraswati Nagar, Mustafabad	govt	Yamunanagar	Mustafabad				2019	Kurukshetra University, Kurukshetra	http://gcsaraswatinagar.ac.in	30.19966	77.14561	0	0
+uni	Gurjar Kanya Gurukul Mahavidyalaya, Yamunanagar	private	Yamunanagar	Deodhar			1	2015	Kurukshetra University, Kurukshetra	http://gkgmdevdhar.com	30.23174	77.46132	0	0
+uni	Guru Nanak Girl College, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 15, Yamunanagar	1	1973	Kurukshetra University, Kurukshetra	http://gngcollegeynr.com	30.13091	77.29196	0	0
+uni	Guru Nanak Khalsa College, YamunaNagar	aided	Yamunanagar	Yamuna Nagar		Ward 9, Yamunanagar		1968	Kurukshetra University, Kurukshetra		30.13133	77.29505	0	0
 uni	Hindu Girls College, Jagadhri	aided	Yamunanagar	Kathwala		Kathwala, Jagadhri	1	1962	Kurukshetra University, Kurukshetra	http://hgcjagadhri.com	30.20472	77.25677	1	0
 uni	Maharaja Agrasen Mahavidyalya, Jagadhri	aided	Yamunanagar	Yamuna Nagar		Ward 5, Yamunanagar		1971	Kurukshetra University, Kurukshetra	http://mac.ac.in	30.12796	77.28371	2	0
-uni	Mukand Lal National College, Radaur	aided	Yamunanagar	Radaur		Ward 10, Radaur		1971	Kurukshetra University, Kurukshetra	http://mlncradaur.org	30.02483	77.15402	2	0
-uni	Mukand Lal National College, Yamuna Nagar	aided	Yamunanagar	Yamuna Nagar		Ward 8, Yamunanagar		1955	Kurukshetra University, Kurukshetra	http://mlncollegeynr.ac.in	30.12796	77.28371	2	0
+uni	Mukand Lal National College, Radaur	aided	Yamunanagar	Radaur		Ward 10, Radaur		1971	Kurukshetra University, Kurukshetra	http://mlncradaur.org	30.0272	77.1493	0	0
+uni	Mukand Lal National College, Yamuna Nagar	aided	Yamunanagar	Yamuna Nagar		Ward 8, Yamunanagar		1955	Kurukshetra University, Kurukshetra	http://mlncollegeynr.ac.in	30.13365	77.28929	0	0
 uni	S.P.S. Janta College, Yamunanagar	private	Yamunanagar	Yamuna Nagar					Kurukshetra University, Kurukshetra		30.12796	77.28371	2	0
-edu	Sohan Lal DAV College of Education, Ambala	aided	Ambala	Ambala		Ward 25, Ambala City		1939	Kurukshetra University, Kurukshetra	http://sldaveducation.org	30.36099	76.79782	2	0
-edu	Government College of Education Bhiwani	govt	Bhiwani	Bhiwani					Ch. Bansi Lal University, Bhiwani		28.79304	76.13968	2	0
+edu	Sohan Lal DAV College of Education, Ambala	aided	Ambala	Ambala		Ward 25, Ambala City		1939	Kurukshetra University, Kurukshetra	http://sldaveducation.org	30.3822	76.77924	0	0
+edu	Government College of Education Bhiwani	govt	Bhiwani	Bhiwani					Ch. Bansi Lal University, Bhiwani		28.81463	76.12567	0	0
 edu	KM College of Education, Bhiwani	aided	Bhiwani	Bhiwani		Ward 29, Bhiwani		1955	Ch. Bansi Lal University, Bhiwani	http://kmcollegeofeducation.org/web/	28.79304	76.13968	2	0
 edu	Saraswati College of Education, Charkhi Dadri	aided	Charkhi Dadri	Charkhi Dadri		Dadri, Charkhi Dadri		1975	Ch. Bansi Lal University, Bhiwani	http://www.mlrsc.net	28.59166	76.27161	2	0
-edu	Rao Lal Singh College of Education, Gurugram	aided	Gurugram	Sidhrawali		Sidhrawali, Pataudi		1974	Gurugram University, Gurugram	http://rlscoe.ac.in	28.265	76.8346	1	0
-edu	Chhaju Ram College of Education, Hisar	aided	Hisar	Hisar-Ii		Hisar, Hisar Ii		1968	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://WWW.crcoehsr.ac.in	29.16072	75.72476	2	0
+edu	Rao Lal Singh College of Education, Gurugram	aided	Gurugram	Sidhrawali		Sidhrawali, Pataudi		1974	Gurugram University, Gurugram	http://rlscoe.ac.in	28.26867	76.82943	0	0
+edu	Chhaju Ram College of Education, Hisar	aided	Hisar	Hisar-Ii		Hisar, Hisar Ii		1968	Guru Jambheshwar University of Science and Technology (GJUST), Hisar, Haryana	http://WWW.crcoehsr.ac.in	29.13076	75.70395	0	0
 edu	Dr. Ganesh Dass DAV College of Education for Women	aided	Karnal	Karnal		Ward 13, Karnal	1	1968	Kurukshetra University, Kurukshetra	http://gddaveducationknl.org	29.69197	76.98448	2	0
-edu	Government College of Education, Narnaul	govt	Mahendragarh	Narnaul					Indira Gandhi University, Meerpur		28.04444	76.10833	2	0
+edu	Government College of Education, Narnaul	govt	Mahendragarh	Narnaul					Indira Gandhi University, Meerpur		28.04909	76.1215	0	0
 edu	Aggarwal College Of Education Hodal	aided	Palwal	Hodal					Maharishi Dayanand University, Rohtak		27.89196	77.36744	2	0
 edu	Rao Birender Singh College of Education, Rewari	aided	Rewari	Rampura		Rampura, Rewari		1953	Indira Gandhi University, Meerpur	http://rbseducation.org	28.18587	76.64575	1	0
-edu	Satish Public College of Education, Rewari	aided	Rewari	Rewari		Ward 13, Rewari		1969	Indira Gandhi University, Meerpur	http://spceducation.ac.in	28.199	76.6183	2	0
-edu	Chhotu Ram College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 12, Rohtak		1951	Maharishi Dayanand University, Rohtak	http://crcoertk.org	28.89447	76.58917	2	0
-edu	G.B College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 2, Rohtak		1974	Maharishi Dayanand University, Rohtak	http://gbcerohtak.ac.in	28.89447	76.58917	2	0
-edu	Vaish College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 18, Rohtak		1969	Maharishi Dayanand University, Rohtak		28.89447	76.58917	2	0
-edu	BSK College of Education (for Women), Mandi Dabwali	aided	Sirsa	Mandi Dabwali		Ward 12, Mandi Dabwali	1	1979	Chaudhary Devi Lal University, Sirsa	http://bskcollege.co.in	29.96633	74.70025	2	0
-edu	Hindu College of Education, Sonipat	aided	Sonipat	Sonipat		Ward 15, Sonipat		1968	Maharishi Dayanand University, Rohtak	http://hcoesonepat.orghcoe	28.99478	77.01937	2	0
-edu	Tika Ram College of Education, Sonipat	aided	Sonipat	Sonipat		Ward 17, Sonipat		1975	Maharishi Dayanand University, Rohtak	http://www.trcesonepat.org	28.99478	77.01937	2	0
+edu	Satish Public College of Education, Rewari	aided	Rewari	Rewari		Ward 13, Rewari		1969	Indira Gandhi University, Meerpur	http://spceducation.ac.in	28.19507	76.63007	0	0
+edu	Chhotu Ram College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 12, Rohtak		1951	Maharishi Dayanand University, Rohtak	http://crcoertk.org	28.88628	76.61663	0	0
+edu	G.B College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 2, Rohtak		1974	Maharishi Dayanand University, Rohtak	http://gbcerohtak.ac.in	28.89552	76.60661	0	0
+edu	Vaish College of Education, Rohtak	aided	Rohtak	Rohtak		Ward 18, Rohtak		1969	Maharishi Dayanand University, Rohtak		28.88874	76.57639	0	0
+edu	BSK College of Education (for Women), Mandi Dabwali	aided	Sirsa	Mandi Dabwali		Ward 12, Mandi Dabwali	1	1979	Chaudhary Devi Lal University, Sirsa	http://bskcollege.co.in	29.96343	74.70738	0	0
+edu	Hindu College of Education, Sonipat	aided	Sonipat	Sonipat		Ward 15, Sonipat		1968	Maharishi Dayanand University, Rohtak	http://hcoesonepat.orghcoe	28.99146	77.0141	0	0
+edu	Tika Ram College of Education, Sonipat	aided	Sonipat	Sonipat		Ward 17, Sonipat		1975	Maharishi Dayanand University, Rohtak	http://www.trcesonepat.org	28.98636	77.0096	0	0
 poly	Dev Polytechnic College	private	Ambala	Dheen	133202	Vill. & P.O-Dheen, Distt. Ambala		2008			30.24607	77.10245	1	1
-poly	Govt. Polytechnic, Ambala City	govt	Ambala	Ambala							30.36099	76.79782	2	1
-poly	Guru Nanak Institute of Technology	private	Ambala	Hema Majra	133203	Hema Majra, Village-Sohana, Ambala		2020			30.2631	77.00572	1	1
-poly	Hindustan Institute of Technology & Management	private	Ambala	Dheen	133202	NH-73, VPO- Dheen, Tehsil-Barara, Distt.- Ambala		2014			30.24607	77.10245	1	1
-poly	Kalpana Chawla Govt. Polytechnic for Women, Ambala City	govt	Ambala	Ambala			1				30.36099	76.79782	2	1
-poly	Lala Ami Chand College Of Pharmacy	private	Ambala	Ugala	133205	Shahabad, Barara, Ambala		2019			30.18725	76.97762	1	1
-poly	Shree Ram Mulkh College of Technical Education	private	Ambala	Khora Bhura	134203	Vill. Khora, Bhura, Teh. Naraingarh, Distt. Ambala		2007			30.5141	77.0817	1	1
+poly	Govt. Polytechnic, Ambala City	govt	Ambala	Ambala							30.37948	76.77815	0	1
+poly	Guru Nanak Institute of Technology	private	Ambala	Hema Majra	133203	Hema Majra, Village-Sohana, Ambala		2020			30.26737	77.02372	0	1
+poly	Hindustan Institute of Technology & Management	private	Ambala	Dheen	133202	NH-73, VPO- Dheen, Tehsil-Barara, Distt.- Ambala		2014			30.24431	77.10996	0	1
+poly	Kalpana Chawla Govt. Polytechnic for Women, Ambala City	govt	Ambala	Ambala			1				30.37439	76.78757	0	1
+poly	Lala Ami Chand College Of Pharmacy	private	Ambala	Ugala	133205	Shahabad, Barara, Ambala		2019			30.18008	76.9479	0	1
+poly	Shree Ram Mulkh College of Technical Education	private	Ambala	Khora Bhura	134203	Vill. Khora, Bhura, Teh. Naraingarh, Distt. Ambala		2007			30.54661	77.08113	0	1
 poly	Balaji College of Pharmacy	private	Bhiwani	Kusumbhi	127021	8KM Stone, Bhiwani-Loharu Road, KusumbhiMor, Devsar, Bhiwani					28.7273	76.0347	1	1
-poly	Ch. Bansi Lal Govt. Polytechnic, Bhiwani	govt	Bhiwani	Bhiwani							28.79304	76.13968	2	1
+poly	Ch. Bansi Lal Govt. Polytechnic, Bhiwani	govt	Bhiwani	Bhiwani							28.81681	76.13756	0	1
 poly	Green Valley College of Pharmacy	private	Bhiwani	Jamalpur		Hansi-Tosham Road, Jamalpur, Bhiwani					28.96255	75.95723	1	1
 poly	Keshav College of Pharmacy	private	Bhiwani	Jhumpa	127028	185, Jhumpa-Behal Road, Matani, Bhiwani					28.77272	75.52939	1	1
-poly	Krishna Vidyapeeth of Management & Technology	private	Bhiwani	Khera	127046	Village-Khera (Siwani), Bhiwani		2019			28.90277	75.65466	1	1
-poly	Rani Jhansi Laxmi Bai Govt. Polytechnic, Loharu, Bhiwani	govt	Bhiwani	Loharu							28.42948	75.80852	1	1
+poly	Krishna Vidyapeeth of Management & Technology	private	Bhiwani	Khera	127046	Village-Khera (Siwani), Bhiwani		2019			28.88308	75.64951	0	1
+poly	Rani Jhansi Laxmi Bai Govt. Polytechnic, Loharu, Bhiwani	govt	Bhiwani	Loharu							28.44187	75.80787	0	1
 poly	TCM College of Pharmacy	private	Bhiwani	Jamalpur	127035	Hansi Tosham Road, Jamalpur, Bhiwani					28.96255	75.95723	1	1
 poly	Vigya College Of Pharmacy	private	Bhiwani	Bhiwani	127201	Dhani, Akberpur Road, Chungi No. 7, Bhiwani		2019			28.79304	76.13968	2	1
 poly	Arya College of Pharmacy	private	Charkhi Dadri	Jhojhu Kalan	127310	101, Jhojhu Kalan, Charkhi Dadri					28.52172	76.15576	1	1
-poly	Govt. Polytechnic, Chappar, Charkhi Dadri	govt	Charkhi Dadri	Chhapar							28.6336	76.12767	1	1
-poly	Harnam Singh College of Pharmacy	private	Charkhi Dadri	Kheri Battar	127306	VPO.- Kheri Battar, Distt.- Charkhi Dadri		2019			28.58265	76.18184	1	1
-poly	Sarvodya College of Pharmacy	private	Charkhi Dadri	Imlota	127306	VPO-Imlota, Charki Dadri		2018			28.6214	76.45027	1	1
+poly	Govt. Polytechnic, Chappar, Charkhi Dadri	govt	Charkhi Dadri	Chhapar							28.62849	76.11524	0	1
+poly	Harnam Singh College of Pharmacy	private	Charkhi Dadri	Kheri Battar	127306	VPO.- Kheri Battar, Distt.- Charkhi Dadri		2019			28.58314	76.18159	3	1
+poly	Sarvodya College of Pharmacy	private	Charkhi Dadri	Imlota	127306	VPO-Imlota, Charki Dadri		2018			28.62702	76.43341	0	1
 poly	Anangpuria School of Pharmaceutical Sciences	private	Faridabad	Alampur		Vill. Alampur, Ballabgarh-Sohna Road, Faridabad		2004			28.3259	77.1974	1	1
-poly	Balaji College of Pharmacy	private	Faridabad	Ballabgarh	121004	Adarsh Nagar, Ballabgarh, Faridabad- (867, 314)		2021			28.3411	77.32324	2	1
-poly	CBS College of Pharmacy & Technology	private	Faridabad	Chandpur		Vill.-Chandpur, Distt.- Faridabad		2014			28.32673	77.46342	1	1
-poly	Dehat Vikas College of Pharmacy	private	Faridabad	Tigaon	121101	Tigaon, Faridabad		1992			28.35065	77.3933	1	1
-poly	Faridabad College of Engineering and Management	private	Faridabad	Ferozepur Kalan	121001	Village: Firojpur Kalan, Faridabad		2011			28.3098	77.2378	1	1
-poly	Govt. Polytechnic for Women, Faridabad	govt	Faridabad	Faridabad			1				28.41124	77.31316	2	1
+poly	Balaji College of Pharmacy	private	Faridabad	Ballabgarh	121004	Adarsh Nagar, Ballabgarh, Faridabad- (867, 314)		2021			28.32155	77.32388	0	1
+poly	CBS College of Pharmacy & Technology	private	Faridabad	Chandpur		Vill.-Chandpur, Distt.- Faridabad		2014			28.32415	77.4477	0	1
+poly	Dehat Vikas College of Pharmacy	private	Faridabad	Tigaon	121101	Tigaon, Faridabad		1992			28.3507	77.39889	0	1
+poly	Faridabad College of Engineering and Management	private	Faridabad	Ferozepur Kalan	121001	Village: Firojpur Kalan, Faridabad		2011			28.31805	77.22381	0	1
+poly	Govt. Polytechnic for Women, Faridabad	govt	Faridabad	Faridabad			1				28.36758	77.33475	0	1
 poly	Harsh Memorial College of Pharmacy	private	Faridabad	Jawan		Khewat No 730, Muktil No 106, VPO-Jawan, Sub Tehsil-Mohna, Faridabad					28.23153	77.39446	1	1
-poly	Modern International College of Pharmacy	private	Faridabad	Jasana	121002	Vill.- Jasana, District Faridabad		2016			28.40142	77.42012	1	1
-poly	Pt. L.R. College of Pharmacy	private	Faridabad	Kabulpur Banger	121004	Vill.-Kaboolpur Banger, Tehsil-Ballabgarh, Faridabad		2019			28.29167	77.23945	1	1
+poly	Modern International College of Pharmacy	private	Faridabad	Jasana	121002	Vill.- Jasana, District Faridabad		2016			28.39802	77.42892	0	1
+poly	Pt. L.R. College of Pharmacy	private	Faridabad	Kabulpur Banger	121004	Vill.-Kaboolpur Banger, Tehsil-Ballabgarh, Faridabad		2019			28.29494	77.24072	0	1
 poly	Pt. L.R. College of Technology (Technical Campus)	private	Faridabad	Ballabgarh	121001	Vill. Kabulpur Bangar, Sohna-SamayPur Road, BallabhGarh, Faridabad		2011			28.3411	77.32324	2	1
 poly	Pt. LR School of Pharmacy	private	Faridabad	Ballabgarh	121102	Kaboolpur, Banger, PO Fathepur, Ballabgarh, Faridabad					28.3411	77.32324	2	1
-poly	Rawal Institute of Engineering & Technology	private	Faridabad	Jakopur	121004	Sohna Road, Zakopur, Faridabad		2014			28.31338	77.20913	1	1
-poly	Saraswati Modern College of Pharmacy	private	Faridabad	Mohna	121004	Mohna, Ballabhgarh, Faridabad		2019			28.223	77.442	1	1
+poly	Rawal Institute of Engineering & Technology	private	Faridabad	Jakopur	121004	Sohna Road, Zakopur, Faridabad		2014			28.31637	77.2161	0	1
+poly	Saraswati Modern College of Pharmacy	private	Faridabad	Mohna	121004	Mohna, Ballabhgarh, Faridabad		2019			28.21391	77.44409	0	1
 poly	Sheela Devi Institute of Management and Technology (SDIMT)	private	Faridabad	Ballabgarh	121101	Ballabgarh-Tigaon-Manjhawali road, Faridabad		2014			28.3411	77.32324	2	1
 poly	Torch Bearers Institute of Pharmacy	private	Faridabad	Tigaon		Sector-107, Bhainsarawali, Tigaon, Faridabad					28.3516	77.3974	2	1
 poly	Apex Institute of Pharmacy	private	Fatehabad	Bidai Khera	125120	Village Bidhai Khera, PO Dangra, Tehsil Tohana, Fatehabad		2023			29.65569	75.89317	1	1
-poly	Government Polytechnic Jamalpur Shekhon, Block Tohana, Distt. Fatehabad	govt	Fatehabad	Jamalpur Shekhan							29.6977	75.8342	1	1
-poly	Govt. Polytechnic, Dhangar, Fatehabad	govt	Fatehabad	Dhangar							29.46443	75.51735	1	1
-poly	Tirupati College of Polytechnic and Pharmacy	private	Fatehabad	Ratia		Ratia, Distt. Fatehabad		2006			29.69029	75.57688	2	1
-poly	BM College of Pharmacy	private	Gurugram	Dooma		Hari Nagar (Dumha), Farukhnagar, Gurgaon		2019			28.46242	76.75292	1	1
-poly	BM Group of Institution	private	Gurugram	Dooma	122505	Vill. Hari Nagar (Dumha) Farukhnagar, Gurgaon		2011			28.46242	76.75292	1	1
+poly	Government Polytechnic Jamalpur Shekhon, Block Tohana, Distt. Fatehabad	govt	Fatehabad	Jamalpur Shekhan							29.70634	75.846	0	1
+poly	Govt. Polytechnic, Dhangar, Fatehabad	govt	Fatehabad	Dhangar							29.47507	75.50411	0	1
+poly	Tirupati College of Polytechnic and Pharmacy	private	Fatehabad	Ratia		Ratia, Distt. Fatehabad		2006			29.67613	75.54305	0	1
+poly	BM College of Pharmacy	private	Gurugram	Dooma		Hari Nagar (Dumha), Farukhnagar, Gurgaon		2019			28.45193	76.76872	0	1
+poly	BM Group of Institution	private	Gurugram	Dooma	122505	Vill. Hari Nagar (Dumha) Farukhnagar, Gurgaon		2011			28.45187	76.769	0	1
 poly	DPG College of Pharmacy	private	Gurugram	Gurugram	122004	Hero Honda Chowk, Marble Market, Sector -34, Gurugram		2023			28.4601	77.02635	2	1
-poly	DPG Polytechnic	private	Gurugram	Gurugram	122002	Sec.34, Near Hero Honda Chowk, Behind Marble Market, Gurgaon		2007			28.4601	77.02635	2	1
-poly	DVM College of Pharmacy	private	Gurugram	Sohna		Sohna, Gurgaon		2018			28.24737	77.06544	2	1
-poly	Deen Dayal Rustagi College of Pharmacy	private	Gurugram	Khandewla	122504	Vill.-Khadewla, Distt.- Gurgaon		2014			28.393	76.7702	1	1
-poly	Govt. Polytechnic, Manesar, Gurgaon	govt	Gurugram	Manesar							28.35311	76.94036	2	1
-poly	Gurugram Global College of Pharmacy	private	Gurugram	Khurampur		5 Km Mile Stone, Kheda Khurampur, Farrukhnagar, HailyMandi Road, Gurgaon		2017			28.4449	76.78717	1	1
-poly	Jhankar College of Pharmacy	private	Gurugram	Babra Bakipur	122502	Vill. BabraBakipur, PO Jamalpur, Distt. Gurgaon:		2016			28.3896	76.84749	1	1
-poly	Pataudi College of Pharmacy	private	Gurugram	Pataudi	122503	Opposite New Bus Stand, Pataudi, Gurgaon		2022			28.32547	76.77858	2	1
-poly	Pavitra Institute of Pharmacy	private	Gurugram	Bhondsi	122102	Damdama Road, Bhondsi, District Gurugram		2022			28.36057	77.06574	1	1
+poly	DPG Polytechnic	private	Gurugram	Gurugram	122002	Sec.34, Near Hero Honda Chowk, Behind Marble Market, Gurgaon		2007			28.42564	77.02046	0	1
+poly	DVM College of Pharmacy	private	Gurugram	Sohna		Sohna, Gurgaon		2018			28.26088	77.10012	0	1
+poly	Deen Dayal Rustagi College of Pharmacy	private	Gurugram	Khandewla	122504	Vill.-Khadewla, Distt.- Gurgaon		2014			28.37341	76.76481	0	1
+poly	Govt. Polytechnic, Manesar, Gurgaon	govt	Gurugram	Manesar							28.33535	76.9286	0	1
+poly	Gurugram Global College of Pharmacy	private	Gurugram	Khurampur		5 Km Mile Stone, Kheda Khurampur, Farrukhnagar, HailyMandi Road, Gurgaon		2017			28.44471	76.77514	0	1
+poly	Jhankar College of Pharmacy	private	Gurugram	Babra Bakipur	122502	Vill. BabraBakipur, PO Jamalpur, Distt. Gurgaon:		2016			28.39183	76.86257	0	1
+poly	Pataudi College of Pharmacy	private	Gurugram	Pataudi	122503	Opposite New Bus Stand, Pataudi, Gurgaon		2022			28.33246	76.77308	0	1
+poly	Pavitra Institute of Pharmacy	private	Gurugram	Bhondsi	122102	Damdama Road, Bhondsi, District Gurugram		2022			28.34557	77.0823	0	1
 poly	Raghunath College of Pharmacy	private	Gurugram	Patli	122506	255, Patli, Gurugram					28.41313	76.85957	1	1
 poly	Rao Jagan Singh Memorial College of Pharmacy	private	Gurugram	Baspadamka	122503	285/307 488/515, VPO-Baspadamka, Tehsil-Pataudi, Gurugram					28.2931	76.8005	1	1
-poly	Rao Mohar Singh College of Pharmacy	private	Gurugram	Jatauli	123504	Jatauli, HailyMandi, Gurgaon		2018			28.35193	76.7521	1	1
-poly	Rao Neki Ram Memorial College of Pharmacy	private	Gurugram	Turkapur	122503	Vill.- Turkapur, P.O.- Baspodamka, Tehsil- Pataudi, Distt.- Gurgaon		2014			28.28686	76.80295	1	1
+poly	Rao Mohar Singh College of Pharmacy	private	Gurugram	Jatauli	123504	Jatauli, HailyMandi, Gurgaon		2018			28.36444	76.74598	0	1
+poly	Rao Neki Ram Memorial College of Pharmacy	private	Gurugram	Turkapur	122503	Vill.- Turkapur, P.O.- Baspodamka, Tehsil- Pataudi, Distt.- Gurgaon		2014			28.32560	76.77860	0	1
 poly	Royal College of Pharmacy	private	Gurugram	Wazirpur	122505	Village Wazirpur, District Gurugram					28.42323	76.9114	1	1
-poly	SD College of Pharmacy	private	Gurugram	Janaula		Vill.- Janaula, Gurgaon -Patudi Road, Farukhnagar, Gurgaon		2016			28.33917	76.80277	1	1
+poly	SD College of Pharmacy	private	Gurugram	Janaula		Vill.- Janaula, Gurgaon -Patudi Road, Farukhnagar, Gurgaon		2016			28.34784	76.79828	0	1
 poly	St. Andrews College of Pharmacy	private	Gurugram	Khurampur	122506	Khurrampur, Hally Mandi Road, Gurugram		2023			28.4449	76.78717	1	1
 poly	Tagore College of Pharmacy	private	Gurugram	Jamalpur		Jamalpur Panchgaon Road, Jamalpur, Gurugram		2023			28.37153	76.83441	1	1
-poly	Tagore Institute of Research & Technology	private	Gurugram	Jamalpur	122503	Jamalpur, Gurgaon		2007			28.37153	76.83441	1	1
-poly	Teerthanker K.R.D College	private	Gurugram	Jatauli	122503	Village-Jatauli, Haily Mandi, Pataudi, Gurugram		2022			28.35193	76.7521	1	1
+poly	Tagore Institute of Research & Technology	private	Gurugram	Jamalpur	122503	Jamalpur, Gurgaon		2007			28.3674	76.84966	0	1
+poly	Teerthanker K.R.D College	private	Gurugram	Jatauli	122503	Village-Jatauli, Haily Mandi, Pataudi, Gurugram		2022			28.36562	76.7495	0	1
 poly	US College of Pharmacy	private	Gurugram	Jataula	122503	Jataula, Gurugram					28.38301	76.79887	1	1
-poly	World College of Technology & Management	private	Gurugram	Farrukhnagar		Farukh Nagar (Kherakhurrampur) Gurgaon		2013			28.44745	76.82391	1	1
+poly	World College of Technology & Management	private	Gurugram	Farrukhnagar		Farukh Nagar (Kherakhurrampur) Gurgaon		2013			28.44420	76.77160	0	1
 poly	World Institute of Technology	private	Gurugram	Sohna		8KM Milestone, Sohna-Palwal Road, Gurgaon		2012			28.24737	77.06544	2	1
-poly	Govt. Polytechnic, Hisar	govt	Hisar	Hisar							29.15394	75.72294	2	1
-poly	Govt. Polytechnic, Mandi, Adampur, Hisar	govt	Hisar	Adampur							29.28026	75.46818	2	1
+poly	Govt. Polytechnic, Hisar	govt	Hisar	Hisar							29.17418	75.74204	0	1
+poly	Govt. Polytechnic, Mandi, Adampur, Hisar	govt	Hisar	Adampur							29.27415	75.46453	0	1
 poly	Green Valley College of Pharmacy	private	Hisar	Petwar	125033	Hansi Petwar Road, Petwar, Hisar					29.1728	76.1601	1	1
 poly	Khushi College of Pharmacy	private	Hisar	Kagsar	125038	Kagsar, Narnaund, Hisar					29.2317	76.2197	1	1
 poly	Lal Bahadur Shastri Khasra College of Pharmacy	private	Hisar	Bherian	125007	114 Bherian, 16 KM Stone Rajgarh Road, Post - Muklan, Hisar					29.04718	75.63047	1	1
-poly	Manav Institute of Pharmacy	private	Hisar	Jewra		Vill. Jevra Distt. Hisar		2020			29.31942	75.81762	1	1
-poly	Om Institute of Polytechnic V.P.O. Juglan	private	Hisar	Juglan	125001	12KM Stone, Chandigarh Road, Hisar, Haryana		2011			29.2651	75.7675	1	1
-poly	SD Shanti Niketan Institute of Engineering & Technology	private	Hisar	Ladwa	125001	Tosham Road, Ladwa, Hisar		2006			29.07127	75.79744	1	1
+poly	Manav Institute of Pharmacy	private	Hisar	Jewra		Vill. Jevra Distt. Hisar		2020			29.32151	75.81089	0	1
+poly	Om Institute of Polytechnic V.P.O. Juglan	private	Hisar	Juglan	125001	12KM Stone, Chandigarh Road, Hisar, Haryana		2011			29.24516	75.78213	0	1
+poly	SD Shanti Niketan Institute of Engineering & Technology	private	Hisar	Ladwa	125001	Tosham Road, Ladwa, Hisar		2006			29.06078	75.76863	0	1
 poly	BCM College of Pharmacy	private	Jhajjar	Raiya		Sulodha Road, Raiya, Jhajjar					28.55815	76.61588	1	1
-poly	BDM College of Pharmacy	private	Jhajjar	Chuchakwas		Chhuchhakwas, Jhajjar		2019			28.60184	76.51202	1	1
+poly	BDM College of Pharmacy	private	Jhajjar	Chuchakwas		Chhuchhakwas, Jhajjar		2019			28.60327	76.53525	0	1
 poly	Baba Saheb Ambedkar Polytechnic	private	Jhajjar	Majra	124103	MP Majra Beri, Jhajjar		2007			28.66811	76.45496	1	1
-poly	Cambridge College of Pharmacy	private	Jhajjar	Birar	124146	VPO-Birar, Jhajjar		2017			28.49183	76.47342	1	1
+poly	Cambridge College of Pharmacy	private	Jhajjar	Birar	124146	VPO-Birar, Jhajjar		2017			28.49383	76.47226	0	1
 poly	DS Arya College of Pharmacy	private	Jhajjar	Bahadurgarh	124507	528, Patel Nagar, Near Omaxe City, Bahadurgarh, Jhajjar					28.69287	76.93555	2	1
-poly	Delhi Global Institute of Technology	private	Jhajjar	Barhana	124107	VPO-Barhana, Tehsil Beri, Jhajjar		2014			28.75727	76.67418	1	1
-poly	Govt. Polytechnic, Jhajjar	govt	Jhajjar	Jhajjar							28.6063	76.6565	2	1
+poly	Delhi Global Institute of Technology	private	Jhajjar	Barhana	124107	VPO-Barhana, Tehsil Beri, Jhajjar		2014			28.7553	76.68925	0	1
+poly	Govt. Polytechnic, Jhajjar	govt	Jhajjar	Jhajjar							28.61279	76.69221	0	1
 poly	Lawrence College of Pharmacy	private	Jhajjar	Jhajjar	124103	Near New Bus Stand, Jhajjar					28.6063	76.6565	2	1
-poly	Mata Sahib Kaur College of Pharmacy	private	Jhajjar	Achhej	124106	VPO-Achhej, Tehsil-Beri, Jhajjar		2017			28.6213	76.4983	1	1
+poly	Mata Sahib Kaur College of Pharmacy	private	Jhajjar	Achhej	124106	VPO-Achhej, Tehsil-Beri, Jhajjar		2017			28.62212	76.49857	3	1
 poly	Ramchander Memorial College of Pharmacy	private	Jhajjar	Achhej	124106	VPO-Achhej, Jhajjar					28.6213	76.4983	1	1
-poly	Sat Kabir College of Pharmacy	private	Jhajjar	Ladrawan	124507	Ladrawan, Bahadurgarh, Jhajjar		2020			28.78428	76.93522	1	1
-poly	Savitri Devi Memorial College of Pharmacy	private	Jhajjar	Chuchakwas		VPO-Chhuchhakwas, Jhajjar		2022			28.60184	76.51202	1	1
-poly	Shri Sanatan Dharam Institute of Pharmacy & Medical Technology	private	Jhajjar	Jhajjar	124103			2002			28.6063	76.6565	2	1
-poly	World College of Pharmaceutical Sciences	private	Jhajjar	Girawar	124103	Girawar, Jhajjar		2020			28.65425	76.68793	1	1
-poly	Dev Polytechnic College	private	Jind	Khatkar	126115	Village Khatkar, Uchana, Jind		2010			29.41069	76.25444	1	1
-poly	Jind Polytechnic College	private	Jind	Jind	126102	Near HUDA Sector-9, Jind		2007			29.31577	76.31502	2	1
-poly	PDM Institute of Engineering & Technology	private	Jind	Karsindhu	126112	Karsindhu Tehsil-Safidon, Jind		2005			29.40013	76.72576	1	1
-poly	Rajiv Gandhi Govt. Polytechnic, Narwana, Jind	govt	Jind	Narwana							29.59903	76.11927	2	1
-poly	Yashvir Memorial Technical Institute	private	Jind	Bhambhewa	126113	Bhambhewa, Jind		2003			29.23458	76.54397	1	1
-poly	Dr. Bhim Rao Ambedkar Institute of Technology	private	Kaithal	Fatehpur	136027	Village Fatehpur, Distt. Kaithal		2008			29.77637	76.56907	1	1
-poly	Govt. Polytechnic, Shergarh, Kaithal	govt	Kaithal	Shergarh							29.77943	76.41928	1	1
-poly	Guru Gobind Singh Govt. Polytechnic, Cheeka, Kaithal	govt	Kaithal	Chika							30.04891	76.343	2	1
-poly	RKSD College of Pharmacy	private	Kaithal	Kaithal	136027	Ambala Road, Kaithal		2006			29.80153	76.39959	2	1
+poly	Sat Kabir College of Pharmacy	private	Jhajjar	Ladrawan	124507	Ladrawan, Bahadurgarh, Jhajjar		2020			28.79689	76.93716	0	1
+poly	Savitri Devi Memorial College of Pharmacy	private	Jhajjar	Chuchakwas		VPO-Chhuchhakwas, Jhajjar		2022			28.60231	76.52662	0	1
+poly	Shri Sanatan Dharam Institute of Pharmacy & Medical Technology	private	Jhajjar	Jhajjar	124103			2002			28.60465	76.66359	0	1
+poly	World College of Pharmaceutical Sciences	private	Jhajjar	Girawar	124103	Girawar, Jhajjar		2020			28.66171	76.68444	0	1
+poly	Dev Polytechnic College	private	Jind	Khatkar	126115	Village Khatkar, Uchana, Jind		2010			29.41313	76.25272	0	1
+poly	Jind Polytechnic College	private	Jind	Jind	126102	Near HUDA Sector-9, Jind		2007			29.32832	76.35756	0	1
+poly	PDM Institute of Engineering & Technology	private	Jind	Karsindhu	126112	Karsindhu Tehsil-Safidon, Jind		2005			29.40043	76.71769	0	1
+poly	Rajiv Gandhi Govt. Polytechnic, Narwana, Jind	govt	Jind	Narwana							29.60672	76.12935	0	1
+poly	Yashvir Memorial Technical Institute	private	Jind	Bhambhewa	126113	Bhambhewa, Jind		2003			29.23289	76.54093	0	1
+poly	Dr. Bhim Rao Ambedkar Institute of Technology	private	Kaithal	Fatehpur	136027	Village Fatehpur, Distt. Kaithal		2008			29.77017	76.57444	0	1
+poly	Govt. Polytechnic, Shergarh, Kaithal	govt	Kaithal	Shergarh							29.77954	76.42001	0	1
+poly	Guru Gobind Singh Govt. Polytechnic, Cheeka, Kaithal	govt	Kaithal	Chika							30.02281	76.33758	0	1
+poly	RKSD College of Pharmacy	private	Kaithal	Kaithal	136027	Ambala Road, Kaithal		2006			29.80947	76.40583	0	1
 poly	Risal Singh Memorial College of Pharmacy	private	Kaithal	Kaithal	136117	Word No. 1, Railway Road, Kaithal					29.80153	76.39959	2	1
-poly	Savitri Devi Memorial College of Pharmacy	private	Kaithal	Rajound	136044	Pundri Road, Rajound, District -Kaithal		2021			29.57972	76.49333	1	1
+poly	Savitri Devi Memorial College of Pharmacy	private	Kaithal	Rajound	136044	Pundri Road, Rajound, District -Kaithal		2021			29.59026	76.49188	0	1
 poly	Yuvraj College of Pharmacy	private	Kaithal	Batta	136117	Batta, Kaithal-Hisar Road, Kaithal					29.70997	76.32566	1	1
-poly	Gandhi College of Pharmacy	private	Karnal	Karnal	132001	G.T. Road, Bye Pass, Karnal		1984			29.69197	76.98448	2	1
-poly	Guru Brahma Nand Ji Govt. Polytechnic, Nilokheri, Karnal	govt	Karnal	Nilokheri							29.83713	76.92913	1	1
+poly	Gandhi College of Pharmacy	private	Karnal	Karnal	132001	G.T. Road, Bye Pass, Karnal		1984			29.70355	77.00556	0	1
+poly	Guru Brahma Nand Ji Govt. Polytechnic, Nilokheri, Karnal	govt	Karnal	Nilokheri							29.8392	76.9336	0	1
 poly	Guru Har Krishan College of Pharmacy	private	Karnal	Indri	132041	Village-Raitkhana, Indri, Karnal					29.87904	77.05833	1	1
-poly	R.P Educational Trust Group of Institutions	private	Karnal	Bastara	132001	GT Road, Bastara, Karnal		2014			29.57064	76.98838	1	1
+poly	R.P Educational Trust Group of Institutions	private	Karnal	Bastara	132001	GT Road, Bastara, Karnal		2014			29.57196	76.98485	0	1
 poly	R.P. Institute of Pharmacy	private	Karnal	Bastara	132001	GT, Bastara, Karnal		2014			29.57064	76.98838	1	1
-poly	Shri Ram College of Pharmacy	private	Karnal	Ramba		Indri Road, Ramba, Karnal		2020			29.7926	76.99634	1	1
-poly	Vinayak College of Polytechnic	private	Karnal	Kachhwa	132001	Vill. Kachwa, Karnal		2010			29.72679	76.8914	1	1
+poly	Shri Ram College of Pharmacy	private	Karnal	Ramba		Indri Road, Ramba, Karnal		2020			29.78641	76.99837	0	1
+poly	Vinayak College of Polytechnic	private	Karnal	Kachhwa	132001	Vill. Kachwa, Karnal		2010			29.73596	76.89425	0	1
 poly	Ashtvinayak College of Pharmacy	private	Kurukshetra	Kharkali		Kharkali, PO-Bakali, Ladwa, Kurukshetra					30.04725	77.09375	1	1
 poly	Bharat Institute of Pharmacy Degree Course	private	Kurukshetra	Rurki	136156	Village Rurki, PO Pehladpur, Kurukshetra		2004			30.03487	77.00327	1	1
 poly	Dr. BR Ambedkar Institute of Pharmacy	private	Kurukshetra	Mathana	136131	Village Mathana, Kadami Road, Kurukshetra					29.98208	76.95032	1	1
-poly	Govt. Polytechnic, Umri, District Kurukshetra	govt	Kurukshetra	Umri							29.94733	76.90585	1	1
+poly	Govt. Polytechnic, Umri, District Kurukshetra	govt	Kurukshetra	Umri							29.93981	76.89615	0	1
 poly	Gyan Ganga College of Pharmacy	private	Kurukshetra	Salpani Khurd	136135	Salpani Khurd, Near Heenga Kheri, PO Sudhpur, Jhansa Road, Kurukshetra					30.07233	76.77938	1	1
-poly	Gyan Ganga Polytechnic	private	Kurukshetra	Salpani Khurd	136130	Salpani Khurd, Near Heenga Kheri, Kurukshetra		2008			30.07233	76.77938	1	1
+poly	Gyan Ganga Polytechnic	private	Kurukshetra	Salpani Khurd	136130	Salpani Khurd, Near Heenga Kheri, Kurukshetra		2008			30.0712	76.78343	0	1
 poly	Polytechnic Education & Training Institute	private	Kurukshetra	Thanesar	136119	Kaithal Road, Kurukshetra		2008			29.97323	76.83214	2	1
 poly	Raja Devi Goyal Multipurpose College	private	Kurukshetra	Asmanpur	136128	Village Asmanpur, Pehowa, Kurukshetra					29.97569	76.59542	1	1
 poly	SKS College of Pharmacy	private	Kurukshetra	Kirmach	136118	Kirmach, Kurukshetra		2023			29.90165	76.78901	1	1
-poly	Seth Haribaksh Lohia Jai Ram Mahila Polytechnic	private	Kurukshetra	Lohar Majra	136118	Lohar Majra, P.O. Kamoda, Kurukshetra	1	2005			29.95357	76.72799	1	1
-poly	Shri Krishan Polytechnic	private	Kurukshetra	Thanesar	136118	Rattan Dera Road, Kurukshetra		2005			29.97323	76.83214	2	1
+poly	Seth Haribaksh Lohia Jai Ram Mahila Polytechnic	private	Kurukshetra	Lohar Majra	136118	Lohar Majra, P.O. Kamoda, Kurukshetra	1	2005			29.95461	76.73594	0	1
+poly	Shri Krishan Polytechnic	private	Kurukshetra	Thanesar	136118	Rattan Dera Road, Kurukshetra		2005			29.98913	76.85749	3	1
 poly	Smt. Indira Devi Multipurpose College	private	Kurukshetra	Chammu Kalan	136129	Village Chammukalan, Tehsil-Ismailabad, Kurukshetra					30.16212	76.68375	1	1
-poly	United Institute of Pharmacy	private	Kurukshetra	Rurki		Roorki, PO-Pehladpur, Kurukshetra		2018			30.03487	77.00327	1	1
-poly	AIT Kanina Gahara Road	private	Mahendragarh	Kanina		Kanina, Mahendergarh		2019			28.32944	76.30611	1	1
-poly	Akash Institute of Technology	private	Mahendragarh	Kanina	123027	V.P.O. Kanina, Distt. Mohindergarh		2011			28.32944	76.30611	1	1
-poly	BKN Govt. Polytechnic, Narnaul, Mahendergarh	govt	Mahendragarh	Narnaul							28.04444	76.10833	2	1
+poly	United Institute of Pharmacy	private	Kurukshetra	Rurki		Roorki, PO-Pehladpur, Kurukshetra		2018			30.03956	77.0147	0	1
+poly	AIT Kanina Gahara Road	private	Mahendragarh	Kanina		Kanina, Mahendergarh		2019			28.33751	76.30145	0	1
+poly	Akash Institute of Technology	private	Mahendragarh	Kanina	123027	V.P.O. Kanina, Distt. Mohindergarh		2011			28.33733	76.30129	0	1
+poly	BKN Govt. Polytechnic, Narnaul, Mahendergarh	govt	Mahendragarh	Narnaul							28.03416	76.09854	0	1
 poly	Gaurav College of Pharmacy	private	Mahendragarh	Ajam Nagar	123001	Azam Nagar, Post Dharsoon, Narnaul, Mahendergarh					28.10823	76.11244	1	1
 poly	LN Institute of Technology	private	Mahendragarh		123024	Village Madhogarh, Mahendergarh		2024						1
 poly	Maharana Pratap Institute of Technology & Management	private	Mahendragarh	Dhanondah	123027	Dhanonda, Mohindergarh		2010			28.35538	76.25811	1	1
@@ -564,118 +567,118 @@ poly	Rao Net Ram College of Pharmacy	private	Mahendragarh	Salimpur	123021	Salimp
 poly	Rao Pahlad Singh Group of Institutions	private	Mahendragarh	Balana	123029	Balana, Mohindergarh		2014			28.27501	76.11111	1	1
 poly	SIET Pharmacy & Research Institute	private	Mahendragarh	Narnaul		Narnaul, Mahendergarh					28.04444	76.10833	2	1
 poly	Sanskriti Institute of Education & Technology	private	Mahendragarh	Amarpura		VPO-Amarpur, Jorasim, Tehsil-Narnaul, Mahendergarh		2018			27.8405	76.1458	1	1
-poly	Govt. Polytechnic, Indri, Nuh, Mewat	govt	Nuh	Indri							28.18505	77.10022	1	1
-poly	Govt. Polytechnic, Malab, Nuh, Mewat	govt	Nuh	Malab							28.03641	77.01459	1	1
+poly	Govt. Polytechnic, Indri, Nuh, Mewat	govt	Nuh	Indri							28.19377	77.11944	0	1
+poly	Govt. Polytechnic, Malab, Nuh, Mewat	govt	Nuh	Malab							28.05613	77.00939	0	1
 poly	Modish Institute of Pharmacy	private	Nuh	Punahana	122508	Village Gheera, Hodal-Punhana Road, Mewat		2023			27.8619	77.2055	1	1
-poly	Modish Institute of Polytechnic	private	Nuh	Punahana	122508	Village Gheera, Tehsil Punhana, Mewat		2010			27.8619	77.2055	1	1
-poly	RAS College of Pharmacy	private	Nuh	Taoru		Gogjaka, Tauru, Mewat		2018			28.2117	76.9507	1	1
-poly	Rao Adal Singh College of Pharmacy	private	Nuh	Taoru	122105	Vill.-Khatiwas, Tauru, Mewat		2016			28.2117	76.9507	1	1
-poly	S.D. Mewat Institute of Engineering & Technology	private	Nuh	Rawli	122101	Rawli, Firozpur Jhirka, Mewat		2011			27.7063	76.9316	1	1
+poly	Modish Institute of Polytechnic	private	Nuh	Punahana	122508	Village Gheera, Tehsil Punhana, Mewat		2010			27.86538	77.2335	0	1
+poly	RAS College of Pharmacy	private	Nuh	Taoru		Gogjaka, Tauru, Mewat		2018			28.22176	76.9688	0	1
+poly	Rao Adal Singh College of Pharmacy	private	Nuh	Taoru	122105	Vill.-Khatiwas, Tauru, Mewat		2016			28.22151	76.9686	0	1
+poly	S.D. Mewat Institute of Engineering & Technology	private	Nuh	Rawli	122101	Rawli, Firozpur Jhirka, Mewat		2011			27.71387	76.92671	0	1
 poly	SVM College of Pharmacy	private	Nuh	Nasirbas		Nasir Bass, Ferozepur Jhirka, Nuh, Mewat					27.84277	76.9592	1	1
-poly	Advanced Institute of Pharmacy	private	Palwal	Aurangabad	121105	NH-2, Aurangabad, Palwal		2018			28.02554	77.33508	1	1
+poly	Advanced Institute of Pharmacy	private	Palwal	Aurangabad	121105	NH-2, Aurangabad, Palwal		2018			28.04471	77.34019	0	1
 poly	Aerp Institute of Pharmacy	private	Palwal	Sondh	121106	Hodal, Village-Sondh, Palwal		2023			27.9172	77.3259	1	1
 poly	Aerp Institute of Technology & Management	private	Palwal	Sondh	121106	Vill. Sondh, Hodal, Palwal		2011			27.9172	77.3259	1	1
-poly	BR College of Pharmacy	private	Palwal			Bagpur, P.O. Mohan, Palwal		2014						1
-poly	GVN Polytechnic College	private	Palwal	Deeghot	121105	Deeghot, Palwal		2012			28.03288	77.37921	1	1
-poly	Govt. Polytechnic, Mandkola, Palwal	govt	Palwal	Mandkol							28.13578	77.18043	1	1
-poly	Govt. Polytechnic, Uttawar, Palwal	govt	Palwal	Uttawar							27.97985	77.19409	1	1
-poly	Jevan Jyoti Pharmacy and Medical Science	private	Palwal	Chhaju Nagar		Vill. Chhajju Nagar, Palwal		2019			28.10906	77.37028	1	1
+poly	BR College of Pharmacy	private	Palwal			Bagpur, P.O. Mohan, Palwal		2014			28.21301	77.48507	0	1
+poly	GVN Polytechnic College	private	Palwal	Deeghot	121105	Deeghot, Palwal		2012			28.04444	77.37431	0	1
+poly	Govt. Polytechnic, Mandkola, Palwal	govt	Palwal	Mandkol							28.1453	77.19232	0	1
+poly	Govt. Polytechnic, Uttawar, Palwal	govt	Palwal	Uttawar							27.99113	77.18257	0	1
+poly	Jevan Jyoti Pharmacy and Medical Science	private	Palwal	Chhaju Nagar		Vill. Chhajju Nagar, Palwal		2019			28.10841	77.37084	0	1
 poly	L.R. Institute of Tech. & Mgt	private	Palwal	Deeghot	121102	Vill. Deeghot, Palwal					28.03288	77.37921	1	1
-poly	LR College of Pharmacy	private	Palwal	Hathin	121103	Hathin, Palwal		2020			28.04296	77.23642	1	1
-poly	MKM College of Polytechnic for Girls	private	Palwal	Hodal	121106	Near Bus Stand Hodal, Palwal	1	2011			27.89196	77.36744	2	1
+poly	LR College of Pharmacy	private	Palwal	Hathin	121103	Hathin, Palwal		2020			28.05316	77.23259	0	1
+poly	MKM College of Polytechnic for Girls	private	Palwal	Hodal	121106	Near Bus Stand Hodal, Palwal	1	2011			27.90034	77.36489	0	1
 poly	Maa Omwati Institute of Pharmacy	private	Palwal	Hassanpur	121107	Village Hassanpur, Palwal					27.96782	77.49318	1	1
-poly	Mahender Singh College of Pharmacy	private	Palwal	Deeghot		Deeghot, Palwal		2019			28.03288	77.37921	1	1
-poly	Rattan Institute of Technology & Management	private	Palwal	Palwal	121105	79 KM Stone, NH-2, Saveli, Palwal					28.14469	77.32546	2	1
-poly	Satya College of Engineering & Tech	private	Palwal	Mitrol	121105	Vill. Mitrol, Hodal, Palwal		2013			28.027	77.3349	1	1
-poly	Sehrawat College of Pharmacy	private	Palwal	Hathin	121103	VPO Hathin, Palwal		2016			28.04296	77.23642	1	1
-poly	Shri Ram College of Engineering & Management	private	Palwal	Palwal		70KM Stone, NH-2, Palwal		2012			28.14469	77.32546	2	1
-poly	Government Polytechnic, Sector-26, Panchkula	govt	Panchkula	Panchkula							30.69461	76.8504	2	1
-poly	Govt. Polytechnic, Morni, Panchkula	govt	Panchkula	Morni							30.68623	77.08938	1	1
-poly	Govt. Polytechnic, Nanakpur, Panchkula	govt	Panchkula	Nanakpur							30.87843	76.85318	1	1
-poly	Lala Birkha Ram College of Pharmacy	private	Panchkula	Golpura	134118	Vill-Golpura, Tehsil-Barwala, Panchkula		2015			30.5063	76.9878	1	1
+poly	Mahender Singh College of Pharmacy	private	Palwal	Deeghot		Deeghot, Palwal		2019			28.03686	77.37518	0	1
+poly	Rattan Institute of Technology & Management	private	Palwal	Palwal	121105	79 KM Stone, NH-2, Saveli, Palwal					27.97490	77.31740	0	1
+poly	Satya College of Engineering & Tech	private	Palwal	Mitrol	121105	Vill. Mitrol, Hodal, Palwal		2013			28.02833	77.34418	0	1
+poly	Sehrawat College of Pharmacy	private	Palwal	Hathin	121103	VPO Hathin, Palwal		2016			28.05354	77.23323	0	1
+poly	Shri Ram College of Engineering & Management	private	Palwal	Palwal		70KM Stone, NH-2, Palwal		2012			28.04400	77.34110	0	1
+poly	Government Polytechnic, Sector-26, Panchkula	govt	Panchkula	Panchkula							30.65855	76.88189	0	1
+poly	Govt. Polytechnic, Morni, Panchkula	govt	Panchkula	Morni							30.69636	77.07812	0	1
+poly	Govt. Polytechnic, Nanakpur, Panchkula	govt	Panchkula	Nanakpur							30.88325	76.85078	0	1
+poly	Lala Birkha Ram College of Pharmacy	private	Panchkula	Golpura	134118	Vill-Golpura, Tehsil-Barwala, Panchkula		2015			30.50673	76.99056	0	1
 poly	Mahagyani Rishi Ashravarka Kendra Govt. Polytechnic, Sector-26, Panchkula	govt	Panchkula	Panchkula							30.69461	76.8504	2	1
 poly	Shree Ram College of Pharmacy	private	Panchkula	Barwala	134118	NH-73, Mouli, Barwala, Panchkula		2016			30.55733	76.93406	1	1
 poly	Shree Ram Institute of Technical Education	private	Panchkula	Barwala	134118	NH-73, Mouli, Barwala, Panchkula		2007			30.55733	76.93406	1	1
 poly	Swami Devi Dyal College of Technical Education	private	Panchkula	Golpura	134118	Vill-Golpura, Barwala, Panchkula		2007			30.5063	76.9878	1	1
-poly	Swami Devi Dyal Institute of Pharmacy	private	Panchkula	Golpura	134118	Vill-Golpura, Barwala, Panchkula		2004			30.5063	76.9878	1	1
-poly	MD College of Polytechnic	private	Panipat	Chhajpur	132104	Chajjpur, Sonali Road, Panipat		2010			29.3774	77.0537	1	1
-poly	Maharishi Kashyap Govt. Polytechnic, Jattal, Panipat	govt	Panipat	Jattal							29.37198	76.91448	1	1
+poly	Swami Devi Dyal Institute of Pharmacy	private	Panchkula	Golpura	134118	Vill-Golpura, Barwala, Panchkula		2004			30.50801	76.99739	0	1
+poly	MD College of Polytechnic	private	Panipat	Chhajpur	132104	Chajjpur, Sonali Road, Panipat		2010			29.37487	77.04628	0	1
+poly	Maharishi Kashyap Govt. Polytechnic, Jattal, Panipat	govt	Panipat	Jattal							29.38216	76.91226	0	1
 poly	NC College of Pharmacy	private	Panipat	Israna	132103	Israna, Panipat					29.27246	76.8524	1	1
-poly	Panipat Institute of Engineering & Technology	private	Panipat	Patti Kalyana	132102	Pattikalyana, Samalkha, Panipat		2012			29.20686	77.02381	1	1
+poly	Panipat Institute of Engineering & Technology	private	Panipat	Patti Kalyana	132102	Pattikalyana, Samalkha, Panipat		2012			29.2111	77.017	0	1
 poly	RS Memorial College of Pharmacy	private	Panipat	Israna		Buana Lakhu, Israna, Panipat		2019			29.27246	76.8524	1	1
-poly	SD Institute of Pharmacy	private	Panipat	Faridpur	132103	Faridpur, Near Toll Plaza, Panipat					29.43413	76.95379	1	1
+poly	SD Institute of Pharmacy	private	Panipat	Faridpur	132103	Faridpur, Near Toll Plaza, Panipat					29.43717	76.96239	3	1
 poly	Samalkha Group of Institution	private	Panipat	Hathwala	132115	Hathwala, Samalkha, Panipat		2014			29.22673	77.11649	1	1
 poly	Aravali College of Pharmacy	private	Rewari	Gokalgarh	123401	Gokalgarh, Rewari		2020			28.22638	76.61269	1	1
 poly	BMP College of Pharmacy	private	Rewari	Parkhotampur	123401	Parkhotampur, PO-Jatusana, Rewari					28.32781	76.51257	1	1
-poly	DK Pharma College	private	Rewari	Nimoth	123411	Dhani Thetharbad, Nimoth, Rewari		2019			28.2658	76.36515	1	1
-poly	Govt. Polytechnic, Dhamlawas, Distt. Rewari	govt	Rewari	Dhamlawas							28.18647	76.53353	1	1
-poly	Govt. Polytechnic, Lisana, Rewari	govt	Rewari	Lisana							28.2429	76.6085	1	1
+poly	DK Pharma College	private	Rewari	Nimoth	123411	Dhani Thetharbad, Nimoth, Rewari		2019			28.27822	76.37638	0	1
+poly	Govt. Polytechnic, Dhamlawas, Distt. Rewari	govt	Rewari	Dhamlawas							28.18881	76.52177	0	1
+poly	Govt. Polytechnic, Lisana, Rewari	govt	Rewari	Lisana							28.24528	76.60824	0	1
 poly	Ideal College of Pharmacy	private	Rewari	Shyam Nagar		VPO-Shyam Nagar, Rewari		2023			28.37428	76.44823	1	1
 poly	Krishna College of Pharmacy	private	Rewari	Jhal	123302	Juddi Road, Jhal, Rewari		2023			28.40627	76.43634	1	1
-poly	Krishna Polytechnic College	private	Rewari	Kosli	123302	Jhal, Kosli, Rewari		2010			28.3982	76.4845	1	1
+poly	Krishna Polytechnic College	private	Rewari	Kosli	123302	Jhal, Kosli, Rewari		2010			28.39699	76.48507	3	1
 poly	RBS College of Pharmacy	private	Rewari	Berli Kalan	123401	Berli Kalan, Rewari		2023			28.30497	76.5026	1	1
-poly	Rao Khem Chand Pharmacy College	private	Rewari	Bohatwas Ahir	123101	Bohatwas Ahir, Rewari		2019			28.21576	76.52425	1	1
-poly	Rao Roop Chand Memorial College of Pharmacy	private	Rewari	Palhawas		Palhawas, Rewari		2022			28.34513	76.6233	1	1
-poly	Sarv Hind College of Pharmacy	private	Rewari	Guraora		Rattanthal Road, Gurwara, Rewari		2020			28.3827	76.6429	1	1
-poly	Shaheed Captain D.K. Khola Technical Campus	private	Rewari	Zainabad	123411	Zainabad, Rewari		2012			28.28813	76.38231	1	1
-poly	Somany College of Pharmacy	private	Rewari	Rewari	123401	NH-8, Rewari		2018			28.199	76.6183	2	1
+poly	Rao Khem Chand Pharmacy College	private	Rewari	Bohatwas Ahir	123101	Bohatwas Ahir, Rewari		2019			28.2157	76.51292	0	1
+poly	Rao Roop Chand Memorial College of Pharmacy	private	Rewari	Palhawas		Palhawas, Rewari		2022			28.35187	76.63302	0	1
+poly	Sarv Hind College of Pharmacy	private	Rewari	Guraora		Rattanthal Road, Gurwara, Rewari		2020			28.39065	76.62485	0	1
+poly	Shaheed Captain D.K. Khola Technical Campus	private	Rewari	Zainabad	123411	Zainabad, Rewari		2012			28.27955	76.3759	0	1
+poly	Somany College of Pharmacy	private	Rewari	Rewari	123401	NH-8, Rewari		2018			28.15824	76.62929	0	1
 poly	BKN College of Pharmacy	private	Rohtak	Kharkhara	124112	VPO Kharkara Rural, Rohtak					28.93503	76.36454	1	1
 poly	Ch. Matu Ram Arya Govt. Polytechnic Education Society, Sanghi, Distt. Rohtak	govt	Rohtak	Sanghi							29.02827	76.61307	1	1
-poly	Chhotu Ram Polytechnic	aided	Rohtak	Rohtak	124001			1956			28.89447	76.58917	2	1
+poly	Chhotu Ram Polytechnic	aided	Rohtak	Rohtak	124001			1956			28.88654	76.61671	0	1
 poly	DeenBandhu Sir Chhotu Ram Govt. Polytechnic, Sampla, District Rohtak	govt	Rohtak	Sampla							28.77718	76.77165	2	1
 poly	Deshraj College of Pharmacy	private	Rohtak	Sisar Khas	124112	SisarKhas, Meham, Rohtak		2019			28.91955	76.2608	1	1
-poly	Govt. Polytechnic, Meham, District Rohtak	govt	Rohtak	Meham							28.96411	76.29516	1	1
+poly	Govt. Polytechnic, Meham, District Rohtak	govt	Rohtak	Meham							28.96804	76.3044	0	1
 poly	Haryana College of Pharmacy	private	Rohtak	Humayunpur		Humayunpur, Rohtak					28.89775	76.81736	1	1
-poly	JR Kissan College of Pharmacy and Health Science	private	Rohtak	Rohtak	124001	Jind Bye Pass Chowk, Rohtak		2016			28.89447	76.58917	2	1
-poly	Nihal Singh College of Pharmacy	private	Rohtak	Meham		VPO- Sisar, Meham, Rohtak		2018			28.96411	76.29516	1	1
-poly	RK College of Pharmacy	private	Rohtak	Humayunpur		Humayunpur, Rohtak		2018			28.89775	76.81736	1	1
-poly	Sat Priya College of Pharmacy	private	Rohtak	Rohtak	124001	0.5 Milestone, Jindh Road, Jindh Bypass, Rohtak, Haryana		2021			28.89447	76.58917	2	1
-poly	Vaish Institute of Pharmaceutical Education & Research	private	Rohtak	Rohtak		Vaish Education Society, Behind Railway Station, Rohtak		2019			28.89447	76.58917	2	1
-poly	Vaish Technical Institute	aided	Rohtak	Rohtak	124001	Near Railway Station, Distt.-Rohtak		1957			28.89447	76.58917	2	1
+poly	JR Kissan College of Pharmacy and Health Science	private	Rohtak	Rohtak	124001	Jind Bye Pass Chowk, Rohtak		2016			28.90409	76.57558	0	1
+poly	Nihal Singh College of Pharmacy	private	Rohtak	Meham		VPO- Sisar, Meham, Rohtak		2018			28.94705	76.32581	0	1
+poly	RK College of Pharmacy	private	Rohtak	Humayunpur		Humayunpur, Rohtak		2018			28.89778	76.82679	3	1
+poly	Sat Priya College of Pharmacy	private	Rohtak	Rohtak	124001	0.5 Milestone, Jindh Road, Jindh Bypass, Rohtak, Haryana		2021			28.92112	76.55954	0	1
+poly	Vaish Institute of Pharmaceutical Education & Research	private	Rohtak	Rohtak		Vaish Education Society, Behind Railway Station, Rohtak		2019			28.88405	76.57661	0	1
+poly	Vaish Technical Institute	aided	Rohtak	Rohtak	124001	Near Railway Station, Distt.-Rohtak		1957			28.88978	76.57505	0	1
 poly	BD College of Pharmacy	private	Sirsa	Khairekan	125077	01, Saharni Road, Dabwali Road, Khairekan, Sirsa					29.59639	75.01444	1	1
-poly	Ch. Devi Lal Govt. Polytechnic, Nathu Sari Chopta, Sirsa	govt	Sirsa	Nathusari Chopta							29.37247	75.12609	1	1
-poly	Govt. Polytechnic for Women, Sirsa	govt	Sirsa	Sirsa			1				29.53489	75.02898	2	1
-poly	Govt. Polytechnic, Sirsa	govt	Sirsa	Sirsa							29.53489	75.02898	2	1
-poly	Jan Nayak Ch. Devi Lal Memorial College of Pharmacy	private	Sirsa	Sirsa	125055	Post Box No. 81, Barnala Road Sirsa		2018			29.53489	75.02898	2	1
-poly	Lord Shiva College of Pharmacy	private	Sirsa	Sirsa	125055	Near Civil Hospital, Sirsa		1983			29.53489	75.02898	2	1
-poly	Maa Saraswati College of Pharmacy	private	Sirsa	Bhavdeen	125055	VPO Bhawdin, Sirsa		2019			29.54126	75.22017	1	1
+poly	Ch. Devi Lal Govt. Polytechnic, Nathu Sari Chopta, Sirsa	govt	Sirsa	Nathusari Chopta							29.38515	75.12406	0	1
+poly	Govt. Polytechnic for Women, Sirsa	govt	Sirsa	Sirsa			1				29.53587	75.01016	0	1
+poly	Govt. Polytechnic, Sirsa	govt	Sirsa	Sirsa							29.53512	75.01465	0	1
+poly	Jan Nayak Ch. Devi Lal Memorial College of Pharmacy	private	Sirsa	Sirsa	125055	Post Box No. 81, Barnala Road Sirsa		2018			29.55776	75.06441	0	1
+poly	Lord Shiva College of Pharmacy	private	Sirsa	Sirsa	125055	Near Civil Hospital, Sirsa		1983			29.54338	75.01408	0	1
+poly	Maa Saraswati College of Pharmacy	private	Sirsa	Bhavdeen	125055	VPO Bhawdin, Sirsa		2019			29.54314	75.22742	0	1
 poly	Aryawart College of Pharmacy	private	Sonipat	Khanda	131402	562, Sehri Road, Khanda, Sonipat					28.91964	76.89657	1	1
 poly	BPS Mahila Polytechnic (Vishwavidyalaya)	aided	Sonipat	Khanpur Kalan	131305	Khanpur Kalan, Distt.-Sonepat- Under ambit of Higher Education, Haryana	1	1984			29.1577	76.79075	1	1
-poly	Bhagwan Mahaveer Institute of Medical Science	private	Sonipat	Jagdishpur		Jagdispur, Sonepat		2018			28.93624	77.04804	1	1
-poly	Bhagwan Mahaveer Institute of Polytechnic	private	Sonipat	Jagdishpur	131030	Vill. Jagdishpur, Near Railway Crossing Sonepat		2008			28.93624	77.04804	1	1
+poly	Bhagwan Mahaveer Institute of Medical Science	private	Sonipat	Jagdishpur		Jagdispur, Sonepat		2018			28.92193	77.05362	0	1
+poly	Bhagwan Mahaveer Institute of Polytechnic	private	Sonipat	Jagdishpur	131030	Vill. Jagdishpur, Near Railway Crossing Sonepat		2008			28.92134	77.05232	0	1
 poly	Bharat Institute of Pharmacy	private	Sonipat	Sonipat	131025	Sonepat-Gohana State Highway, Near Mohana Police Station, Sonepat		2017			28.99478	77.01937	2	1
-poly	DBM College of Pharmacy	private	Sonipat	Madina		Madina, Gohana, Sonepat		2019			29.09442	76.63325	1	1
-poly	Delhi Institute of Technology & Management	private	Sonipat	Barawat	131101	NH-1, Vill.-Baraut, Gannaur, Distt.- Sonipat		2014			29.1497	77.0418	1	1
-poly	Govt. Polytechnic, Sonipat	govt	Sonipat	Sonipat							28.99478	77.01937	2	1
-poly	Hindu College of Engineering	private	Sonipat	Sonipat	131001	Industrial Area, Sonepat		1994			28.99478	77.01937	2	1
-poly	Hindu College of Pharmacy	private	Sonipat	Sonipat	131001	Gohana Road, Near Panchayat Bhawan, Sonepat		1978			28.99478	77.01937	2	1
-poly	Iitm College of Pharmacy	private	Sonipat	Murthal		64KM Stone, GT Karnal Road, Murthal Sonipat		2019			29.03457	77.08416	1	1
-poly	International Institute of Technology & Management	private	Sonipat	Murthal		49KM stone NH1, Murthal Distt.- Sonepat		2012			29.03457	77.08416	1	1
-poly	JKP Polytechnic	private	Sonipat	Ratangarh	131001	Rattangarh, Distt. Sonepat		2008			29.02129	76.91812	1	1
-poly	Janta College of Pharmacy Butana	private	Sonipat	Butana	131302			1977			29.189	76.6256	1	1
+poly	DBM College of Pharmacy	private	Sonipat	Madina		Madina, Gohana, Sonepat		2019			29.11114	76.63331	0	1
+poly	Delhi Institute of Technology & Management	private	Sonipat	Barawat	131101	NH-1, Vill.-Baraut, Gannaur, Distt.- Sonipat		2014			29.15275	77.0413	0	1
+poly	Govt. Polytechnic, Sonipat	govt	Sonipat	Sonipat							28.97486	77.03183	0	1
+poly	Hindu College of Engineering	private	Sonipat	Sonipat	131001	Industrial Area, Sonepat		1994			28.98123	77.01792	0	1
+poly	Hindu College of Pharmacy	private	Sonipat	Sonipat	131001	Gohana Road, Near Panchayat Bhawan, Sonepat		1978			29.00451	77.02554	0	1
+poly	Iitm College of Pharmacy	private	Sonipat	Murthal		64KM Stone, GT Karnal Road, Murthal Sonipat		2019			29.03011	77.07308	0	1
+poly	International Institute of Technology & Management	private	Sonipat	Murthal		49KM stone NH1, Murthal Distt.- Sonepat		2012			29.03001	77.07294	0	1
+poly	JKP Polytechnic	private	Sonipat	Ratangarh	131001	Rattangarh, Distt. Sonepat		2008			29.02218	76.91968	0	1
+poly	Janta College of Pharmacy Butana	private	Sonipat	Butana	131302			1977			29.18846	76.59074	0	1
 poly	Mange Ram College of Pharmacy	private	Sonipat	Nangal Khurd	131027	NangalKhurd, GT Road, Near Murthal Chowk, Sonepat					29.01607	77.07883	1	1
-poly	Mukhi Polytechnic	private	Sonipat	Gohana	131301	Gohana, Ward No. 12, Vishnu Nagar, Sonepat		2007			29.13777	76.70247	2	1
+poly	Mukhi Polytechnic	private	Sonipat	Gohana	131301	Gohana, Ward No. 12, Vishnu Nagar, Sonepat		2007			29.13102	76.70826	0	1
 poly	NS College of Pharmacy	private	Sonipat	Sonipat		Lehrana, Sonipat					28.99478	77.01937	2	1
-poly	PM College of Pharmacy	private	Sonipat	Sonipat	131001	Kami Road (Delhi-NCR), Sonepat, Haryana		2016			28.99478	77.01937	2	1
-poly	Puran Murti Campus	private	Sonipat	Kami	131001	Kami, Sonepat		2008			29.05157	77.01761	1	1
-poly	Puran Murti College of Pharmacy	private	Sonipat	Sonipat		Kami Road, Sonepat		2019			28.99478	77.01937	2	1
+poly	PM College of Pharmacy	private	Sonipat	Sonipat	131001	Kami Road (Delhi-NCR), Sonepat, Haryana		2016			29.0508	77.01187	0	1
+poly	Puran Murti Campus	private	Sonipat	Kami	131001	Kami, Sonepat		2008			29.05114	76.99872	0	1
+poly	Puran Murti College of Pharmacy	private	Sonipat	Sonipat		Kami Road, Sonepat		2019			29.05168	77.01232	0	1
 poly	Samta College of Pharmacy	private	Sonipat	Barawat	131101	Chirasmi Road, Village Baraut, Tehsil Gannaur, Sonepat					29.1497	77.0418	1	1
 poly	Sarita Jain College of Pharmacy	private	Sonipat	Panchi Jatan	131101	63, Mahra Road, Vill-Panchi Jattan, Sonepat					29.08796	76.97401	1	1
 poly	South Point College of Pharmacy	private	Sonipat	Baghru	131021	Baghru, Ratangarh, Gohana Road, Sonepat		2015			28.99008	76.92397	1	1
-poly	South Point School Of Polytechnic	private	Sonipat	Sonipat	131001	Sector-20, Purkhas Road, Near Sugar Mill, Distt.- Sonepat		2012			28.99478	77.01937	2	1
+poly	South Point School Of Polytechnic	private	Sonipat	Sonipat	131001	Sector-20, Purkhas Road, Near Sugar Mill, Distt.- Sonepat		2012			29.01315	77.01349	0	1
 poly	Sunrise College of Pharmacy	private	Sonipat	Nangal Kalan		Nangal Kalan, Sonipat		2023			28.90261	77.13138	1	1
 poly	Ch. Ranbir Singh Govt. Polytechnic, Hathnikund, Yamunanagar	govt	Yamunanagar	Hathnikund							30.3125	77.5836	1	1
-poly	Ganpati Institute of Pharmacy	private	Yamunanagar	Chhachhrauli	135102	Bilaspur, Chhachhrauli Road, Jagadhri, YamunaNagar		2019			30.2432	77.3579	1	1
-poly	Ganpati Polytechnic for Engineering	private	Yamunanagar	Bilaspur	135102	Bilaspur, Jagadhri, Distt. Y.Nagar		2007			30.2998	77.30371	1	1
-poly	Global Research Institute of Management & Technology	private	Yamunanagar	Nachraun		Nachraun, Radaur, Jagadhari, Yamunagar		2014			30.01485	77.18381	1	1
-poly	Global Research Institute of Pharmacy	private	Yamunanagar	Radaur	135133	Nachraon, Radaur, YamunaNagar		2018			30.02483	77.15402	1	1
+poly	Ganpati Institute of Pharmacy	private	Yamunanagar	Chhachhrauli	135102	Bilaspur, Chhachhrauli Road, Jagadhri, YamunaNagar		2019			30.30010	77.30150	0	1
+poly	Ganpati Polytechnic for Engineering	private	Yamunanagar	Bilaspur	135102	Bilaspur, Jagadhri, Distt. Y.Nagar		2007			30.29748	77.30957	0	1
+poly	Global Research Institute of Management & Technology	private	Yamunanagar	Nachraun		Nachraun, Radaur, Jagadhari, Yamunagar		2014			30.01567	77.17253	0	1
+poly	Global Research Institute of Pharmacy	private	Yamunanagar	Radaur	135133	Nachraon, Radaur, YamunaNagar		2018			30.01564	77.17253	0	1
 poly	Government Polytechnic, Rajpur Block Sadhaura, Yamunanagar	govt	Yamunanagar	Sadhaura							30.38495	77.22246	1	1
-poly	Guru Gobind Singh College of Pharmacy	private	Yamunanagar	Yamuna Nagar	135001	Near Guru Nanak Khalsa College, Yamuna Nagar		2019			30.12796	77.28371	2	1
+poly	Guru Gobind Singh College of Pharmacy	private	Yamunanagar	Yamuna Nagar	135001	Near Guru Nanak Khalsa College, Yamuna Nagar		2019			30.1248	77.29496	0	1
 poly	Jai Geetanjali College of Pharmacy	private	Yamunanagar	Sadhaura	133204	Rajpur, Sadhaura, YamunaNagar					30.38495	77.22246	1	1
 poly	NCP College of Polytechnic	private	Yamunanagar	Yamuna Nagar	135003	Ambala Road, Jagadhari, Yamunanagar		2008			30.12796	77.28371	2	1
 poly	Sanjeevni College of Pharmaceutical Sciences	private	Yamunanagar	Kalawar		VPO-Kalawar, Chapper, Yamunanagar					30.27164	77.16857	1	1
-poly	Seth Jai Parkash Polytechnic	aided	Yamunanagar	Damla	135001	VPO- Damla, Distt.-Yamunanagar		1980			30.08776	77.21393	1	1
-poly	Yamuna Polytechnic for Engineering	private	Yamunanagar	Gadhola	133103	Village Gadholi, P.O. Gadhola, Tehsil Jagadhri, Distt. Yamuna Nagar		2008			30.21552	77.19195	1	1
+poly	Seth Jai Parkash Polytechnic	aided	Yamunanagar	Damla	135001	VPO- Damla, Distt.-Yamunanagar		1980			30.08723	77.21427	0	1
+poly	Yamuna Polytechnic for Engineering	private	Yamunanagar	Gadhola	133103	Village Gadholi, P.O. Gadhola, Tehsil Jagadhri, Distt. Yamuna Nagar		2008			30.20856	77.18094	0	1
 iti	Army Private ITI	private	Ambala	Ambala Cantt.		Allenby Lines, Ambala Cantt					30.33492	76.8733	1	2
 iti	Govt. ITI for Women, Ambala City	govt	Ambala	Ambala			1				30.36099	76.79782	2	2
 iti	Govt. ITI for Women, Naraingarh	govt	Ambala	Naraingarh			1				30.47798	77.12804	2	2
@@ -702,7 +705,7 @@ iti	Dwarka Private ITI	private	Bhiwani			Bhiwani, Vill. Dwarka, P. O. Dandma				
 iti	Govt. ITI for Women, Bhiwani	govt	Bhiwani	Bhiwani			1				28.79304	76.13968	2	2
 iti	Govt. ITI for Women, Tosham	govt	Bhiwani	Tosham			1				28.86999	75.9101	1	2
 iti	Govt. ITI, Behal	govt	Bhiwani	Behal							28.63014	75.61754	1	2
-iti	Govt. ITI, Bhiwani	govt	Bhiwani	Bhiwani							28.79304	76.13968	2	2
+iti	Govt. ITI, Bhiwani	govt	Bhiwani	Bhiwani							28.81113	76.12893	3	2
 iti	Govt. ITI, Devrala	govt	Bhiwani	Devrala							28.68454	75.80585	1	2
 iti	Govt. ITI, Jamal Pur	govt	Bhiwani	Jamalpur							28.96255	75.95723	1	2
 iti	Govt. ITI, Khera (Siwani)	govt	Bhiwani	Khera							28.90277	75.65466	1	2
@@ -733,7 +736,7 @@ iti	Swastik Private ITI	private	Bhiwani	Tosham		Tosham Distt. Bhiwani					28.869
 iti	Govt. ITI for Women, Charkhi Dadri	govt	Charkhi Dadri	Charkhi Dadri			1				28.62148	76.21825	1	2
 iti	Govt. ITI, Kadma	govt	Charkhi Dadri	Kadma							28.45329	76.02745	1	2
 iti	Govt. ITI, Kalali-Balali	govt	Charkhi Dadri	Kalali							28.5215	76.18102	1	2
-iti	Govt. ITI, Rawaldhi	govt	Charkhi Dadri	Rawaldhi							28.61842	76.28187	1	2
+iti	Govt. ITI, Rawaldhi	govt	Charkhi Dadri	Rawaldhi							28.61979	76.28323	3	2
 iti	Govt. ITI, Santor	govt	Charkhi Dadri	Santor							28.60355	76.41183	1	2
 iti	Ravi Private ITI	private	Charkhi Dadri	Atela Kalan		Atelakalan, H.N. 68, DC Colony, Bhiwani					28.59371	76.10383	1	2
 iti	Ruhiance Private ITI	private	Charkhi Dadri	Badhra		VPO Bhadhra, Distt. Bhiwani					28.5086	75.9366	1	2
@@ -744,7 +747,7 @@ iti	Udan Private ITI	private	Charkhi Dadri	Sanwar		Khasra No. 220/8, Near Vir Ab
 iti	ATM Global Business College Private ITI	private	Faridabad	Faridabad		20/1, Sharsha Suri Marg, Sector 37, Faridabad					28.41124	77.31316	2	2
 iti	Govt. ITI for Women, Faridabad	govt	Faridabad	Faridabad			1				28.41124	77.31316	2	2
 iti	Govt. ITI for Women, Uncha Gaon	govt	Faridabad	Unchagaon			1				28.32518	77.32248	1	2
-iti	Govt. ITI, Faridabad	govt	Faridabad	Faridabad							28.41124	77.31316	2	2
+iti	Govt. ITI, Faridabad	govt	Faridabad	Faridabad							28.40741	77.30483	3	2
 iti	Govt. ITI, Fatehpur Billoch	govt	Faridabad	Fatehpur Billoch							28.25933	77.36952	1	2
 iti	Govt. ITI, Mohna	govt	Faridabad	Mohna							28.223	77.442	1	2
 iti	Govt. ITI, Pali at Faridabad	govt	Faridabad	Faridabad							28.41124	77.31316	2	2
@@ -767,23 +770,23 @@ iti	Govt. ITI, Bhirdana	govt	Fatehabad	Bhirdana							29.54678	75.54979	1	2
 iti	Govt. ITI, Bhoria Khera	govt	Fatehabad	Bhodia Khera							29.4927	75.4231	1	2
 iti	Govt. ITI, Jakhal at Talwara	govt	Fatehabad	Jakhal							29.79865	75.82499	1	2
 iti	Govt. ITI, Tohana	govt	Fatehabad	Tohana							29.71332	75.90441	2	2
-iti	Gyan Sarovar Private ITI	private	Fatehabad	Nadhori		Near Power Station, Nadhori, Distt. Fatehabd					29.5684	75.6557	1	2
+iti	Gyan Sarovar Private ITI	private	Fatehabad	Nadhori		Near Power Station, Nadhori, Distt. Fatehabd					29.58119	75.64686	3	2
 iti	MBM Private ITI	private	Fatehabad	Bhattu Kalan		VPO Bhattu Kalan, Fatehabad					29.38505	75.3403	1	2
 iti	MUH Jain Private ITI	private	Fatehabad	Chander Kalan		Vill Chander Kalan, Teh. Tohana, Distt. Fatehabad					29.6503	75.8179	1	2
-iti	Nikhil Private ITI	private	Fatehabad	Tohana		Jamalpur Road, Near Railway Fatak, Tohana, Distt. Fatehabad					29.71332	75.90441	2	2
+iti	Nikhil Private ITI	private	Fatehabad	Tohana		Jamalpur Road, Near Railway Fatak, Tohana, Distt. Fatehabad					29.71633	75.90556	3	2
 iti	Ratia Private ITI	private	Fatehabad	Ratia		Tohana road, Distt. Fatehabad					29.69029	75.57688	2	2
 iti	Sanwariya New Private ITI	private	Fatehabad	Kirdhan		VPO Kirdhan, Fatehabad					29.40354	75.3962	1	2
 iti	Shankri Devi Memorial Private ITI	private	Fatehabad	Dariyapur		VPO Dariyapur Teh. & Distt. Fatehabad					29.52472	75.3515	1	2
-iti	Shri Raj Singh Memorial Private ITI	private	Fatehabad	Dehman		VPO Dehman Teh.Bhuna, Fatehabad					29.45742	75.72708	1	2
+iti	Shri Raj Singh Memorial Private ITI	private	Fatehabad	Dehman		VPO Dehman Teh.Bhuna, Fatehabad					29.45672	75.73073	3	2
 iti	Swami Vivekanand Private ITI	private	Fatehabad	Fatehabad		Bhattu Road, Near Singla Hospital, Distt. Fatehabad					29.51525	75.45554	2	2
 iti	BMP College of Fire and safety Private ITI	private	Gurugram	Gurugram		Gurgaon Patudi Road, Gurgaon					28.4601	77.02635	2	2
 iti	Babu jag Jeewan Ram Private ITI	private	Gurugram	Pataudi		Pataudi, Nazam Wali Kothi, Haily Mandi Road					28.32547	76.77858	2	2
-iti	Govt. ITI for Women, Gurgaon	govt	Gurugram	Gurugram			1				28.4601	77.02635	2	2
+iti	Govt. ITI for Women, Gurgaon	govt	Gurugram	Gurugram			1				28.46873	77.04630	3	2
 iti	Govt. ITI, Gurgaon	govt	Gurugram	Gurugram							28.4601	77.02635	2	2
 iti	Govt. ITI, Mojabad	govt	Gurugram	Maujabad							28.3011	76.6913	1	2
 iti	Govt. ITI, Sohna	govt	Gurugram	Sohna							28.24737	77.06544	2	2
 iti	Japan-India Institute for Manufacturing Uncha Majra at Govt. ITI Uncha Majra Building	govt	Gurugram	Uncha Majra							28.31222	76.80656	1	2
-iti	Sanska Fire and Safety Private ITI	private	Gurugram	Sidhrawali		Behind Speedomax Company, VPO Sidhrawali, Distt. Gurugram					28.265	76.8346	1	2
+iti	Sanska Fire and Safety Private ITI	private	Gurugram	Sidhrawali		Behind Speedomax Company, VPO Sidhrawali, Distt. Gurugram					28.29640	76.84784	3	2
 iti	Aakash Private ITI	private	Hisar	Agroha		Agroha- Adampur Road, VPO Kalirawan Distt. Hisar					29.33119	75.62712	1	2
 iti	Balajl Private ITI	private	Hisar	Sultanpur		Hisar, VPO Sultanpur Teh. Hansi Distt. Hisar					29.03174	75.87205	1	2
 iti	CPS Private ITI	private	Hisar	Prabhuwala		VPO Prabhuwala, Litani Mod, Hisar –Chandigarh Road, Distt. Hisar					29.48979	75.90734	1	2
@@ -794,7 +797,7 @@ iti	Govt. ITI for Women, Hansi	govt	Hisar	Hansi			1				29.10239	75.96253	2	2
 iti	Govt. ITI for Women, Hisar	govt	Hisar	Hisar			1				29.15394	75.72294	2	2
 iti	Govt. ITI, Adampur	govt	Hisar	Adampur							29.28026	75.46818	2	2
 iti	Govt. ITI, Balsmand	govt	Hisar	Balsamand							29.0754	75.4933	1	2
-iti	Govt. ITI, Barwala	govt	Hisar	Barwala							29.36747	75.90809	2	2
+iti	Govt. ITI, Barwala	govt	Hisar	Barwala							29.35778	75.90881	3	2
 iti	Govt. ITI, Bhaklana	govt	Hisar	Bhaklana							29.15003	76.23586	1	2
 iti	Govt. ITI, Hansi	govt	Hisar	Hansi							29.10239	75.96253	2	2
 iti	Govt. ITI, Hisar	govt	Hisar	Hisar							29.15394	75.72294	2	2
@@ -820,7 +823,7 @@ iti	Saraswati Private ITI	private	Hisar	Hisar		Palika Vihar Kamri Road Hisar				
 iti	Saraswati Private ITI	private	Hisar	Narnaund		Budana Road VPO, Narnaund District Hisar					29.2218	76.13906	1	2
 iti	Shree Bala Ji Private ITI	private	Hisar	Balsamand		Hissar VPO Balasamand Tehsil and Dist. Hisar					29.0754	75.4933	1	2
 iti	Shri Krishna Private ITI	private	Hisar	Thurana		Thurana Hissar Village and Po Thurana, Tehsil Hansi Dist. Hisar					29.1465	76.1203	1	2
-iti	Shri Ram Private ITI	private	Hisar	Hansi		Main Barwala Road, Near petrol Pump, Hansi					29.10239	75.96253	2	2
+iti	Shri Ram Private ITI	private	Hisar	Hansi		Main Barwala Road, Near petrol Pump, Hansi					29.12605	75.95197	3	2
 iti	Shri Ram Private ITI	private	Hisar	Fransi		Fransi Tehsil and Distt. Hisar					29.3032	75.6005	1	2
 iti	Shri Vishavkrama Private ITI	private	Hisar	Niana		VPO Niyana, Distt. Hisar					29.1654	75.8483	1	2
 iti	Sumit Dhariwal Memorial Private ITI	private	Hisar	Chaudhriwas		BH-65 Kms, Stone near Panchmukhi Mandir, Vill. Chaudhriwas					29.01042	75.60272	1	2
@@ -848,7 +851,7 @@ iti	Arya Private ITI	private	Jind	Uchana Khurd		Uchana Khurd, Tehsil Narwana, Di
 iti	Bhai Surender Kumar Memorial Private ITI	private	Jind	Jind		Vikash Nagar Bhiwani Road By pass, distt. Jind					29.31577	76.31502	2	2
 iti	C.R. Kisan Private ITI	private	Jind	Jind							29.31577	76.31502	2	2
 iti	C.R. Private ITI	private	Jind	Gatauli		Gatauli, Teh. Julana, Jind					29.1851	76.3765	1	2
-iti	G.P. New Private ITI	private	Jind	Narwana		Tohana Road, Narwana Distt. Jind					29.59903	76.11927	2	2
+iti	G.P. New Private ITI	private	Jind	Narwana		Tohana Road, Narwana Distt. Jind					29.60115	76.11723	3	2
 iti	Gian Sagar Private ITI	private	Jind	Mohal Khera		VPO Mohal Khera, Narwana Jind					29.62448	76.13639	1	2
 iti	Govt. ITI Safidon at Khera Khemawati	govt	Jind	Khera Khemawati							29.42409	76.65953	1	2
 iti	Govt. ITI for Women, Dumarkhan	govt	Jind	Dumarkha			1				29.5591	76.1536	1	2
@@ -862,12 +865,12 @@ iti	Mayank Private ITI	private	Jind	Radhana		Gohana Road, Radhana, Jind					29.2
 iti	Narwana Private ITI	private	Jind	Narwana		Hamirgarh Road, Distt. -Jind					29.59903	76.11927	2	2
 iti	Nath Ji Private ITI	private	Jind	Uchana Mandi		Jind Village Palwan, Uchana Mandi Distt. Jind					29.47306	76.18819	1	2
 iti	OM Private ITI	private	Jind	Khera Khemawati		VPO- Khera Khemawati (Safidan), Jind					29.42409	76.65953	1	2
-iti	Pahal Private ITI	private	Jind	Jalal Pur Khurd		Village- Jalalpur Khurd, handi Road, Distt-Jind					29.32806	76.29306	1	2
+iti	Pahal Private ITI	private	Jind	Jalal Pur Khurd		Village- Jalalpur Khurd, handi Road, Distt-Jind					29.31246	76.29448	3	2
 iti	Sainik Pariwar Bhawan Private ITI	private	Jind	Jind							29.31577	76.31502	2	2
 iti	Sh. Bala Ji Private ITI	private	Jind	Ratta Khera		Jind Hatt Road Near Ratta Khera Mod Safiddon Disstt. Jind					29.38655	76.63681	1	2
 iti	Shree Shyam Ji Private ITI	private	Jind	Shadipur		VPO Shadipur, Julana, Jind					29.1282	76.4057	1	2
 iti	Sunshine Private ITI	private	Jind	Bara Uchana		Jind, Patiala Road Uchana Dist. Jind					29.46747	76.17798	1	2
-iti	Takshila Private ITI	private	Jind	Julana		near G.G.S.S. School, Julana, Distt. Jind					29.12349	76.40007	1	2
+iti	Takshila Private ITI	private	Jind	Julana		near G.G.S.S. School, Julana, Distt. Jind					29.12095	76.39812	3	2
 iti	Aadarsh Private ITI	private	Kaithal	Budha Khera		VPO Budha Khera, Distt. Kaithal					29.82917	76.26033	1	2
 iti	BPR Private ITI	private	Kaithal	Padla		Padla, Kaithal					29.8016	76.29153	1	2
 iti	Dhand Private ITI	private	Kaithal	Dhand		Near H.P Gian Singh Filling Station, Kaithal Road, Dhand Distt. Kaithal					29.87923	76.62028	1	2
@@ -888,7 +891,7 @@ iti	Rama Private ITI	private	Kaithal	Diwal		Vill. Kutubpur, PO Diwal, Distt. Kai
 iti	Shri Ram Private ITI	private	Kaithal	Rajound		VPO Rajound, Pundri Road, Rajound, Distt. Kaithal					29.57972	76.49333	1	2
 iti	Yuvraj Private ITI	private	Kaithal	Batta		VPO Batta, Kaithal					29.70997	76.32566	1	2
 iti	BBN Private ITI	private	Karnal	Karnal		Chirav Mor, Karnal (Pt. Gopi Ram Public					29.69197	76.98448	2	2
-iti	Babu Mool Chand Jain Govt. ITI Karnal	govt	Karnal	Karnal							29.69197	76.98448	2	2
+iti	Babu Mool Chand Jain Govt. ITI Karnal	govt	Karnal	Karnal							29.68744	76.98102	3	2
 iti	Bharat Private ITI	private	Karnal	Seedhpur		Vill. Seedpur, Tehsil Nilokheri, Karnal					29.84373	76.89647	1	2
 iti	Ch. Rishal Singh Private ITI	private	Karnal	Bhadson		V& P.O. Bhadson, Teh. Indri, Distt. Karnal					29.9163	76.9631	1	2
 iti	Golden Valley Private ITI	private	Karnal	Gheer		Village Gheer, Karnal					29.78163	77.10793	1	2
@@ -920,7 +923,7 @@ iti	Govt. ITI, Pehowa	govt	Kurukshetra	Pehowa							29.97897	76.58249	2	2
 iti	Govt. ITI, Shahbad	govt	Kurukshetra	Shahabad							30.16776	76.87046	2	2
 iti	Gyan Ganga Private ITI	private	Kurukshetra	Salpani Khurd		Salpani Khurd, Near Village Heenga Kheri, Jhansa Road, Kurukshetra					30.07233	76.77938	1	2
 iti	Haryana State Private ITI	private	Kurukshetra	Ismailabad		34 Km Milestone Ismailabad, Kurukshetra					30.11659	76.66804	1	2
-iti	KD Saraswati Private ITI	private	Kurukshetra	Ismailabad		Ismailabad, KKR					30.11659	76.66804	1	2
+iti	KD Saraswati Private ITI	private	Kurukshetra	Ismailabad		Ismailabad, KKR					30.12081	76.67052	3	2
 iti	KRN Private ITI	private	Kurukshetra	Khairi		Village Khairi, P.O. Bodla, Distt. Kurukshetra					30.01294	76.96449	1	2
 iti	Kite Private ITI	private	Kurukshetra	Ghararsi		Village Ghararsi Dhand Road, KKR					29.9063	76.7006	1	2
 iti	Maharishi Markandeshwar Private ITI	private	Kurukshetra	Kharindwa		Kharindwa, Shahabad, KKR					30.11354	76.93649	1	2
@@ -945,7 +948,7 @@ iti	Govt. ITI, Narnaul	govt	Mahendragarh	Narnaul							28.04444	76.10833	2	2
 iti	Govt. ITI, Sehabajpur	govt	Mahendragarh	Shahbajpur							27.8764	76.0842	1	2
 iti	Govt. ITI, Sujapur	govt	Mahendragarh	Sujapur							28.13056	76.31306	1	2
 iti	Lord Shri Krishana Private ITI	private	Mahendragarh	Bhungarka		Bhungarka, Narnaul, M/garh					27.9363	76.1514	1	2
-iti	M.D.S. Private ITI	private	Mahendragarh	Jatwas		Narnaul- Mahendergarh Road, Jatwas Turning, Vill. Jatwas Teh. & Distt. Mahendergarh					28.24083	76.14001	1	2
+iti	M.D.S. Private ITI	private	Mahendragarh	Jatwas		Narnaul- Mahendergarh Road, Jatwas Turning, Vill. Jatwas Teh. & Distt. Mahendergarh					28.24277	76.14446	3	2
 iti	Nav Gyan Mandi Mahendergarh VPO Mandi, Tehsil Narnnal, Dist. Mahendergarh	private	Mahendragarh	Mandi							28.0444	76.1172	1	2
 iti	New Pragati Private ITI	private	Mahendragarh	Akoda		Vill. Adalpur, P.O. Akoda					28.40833	76.13888	1	2
 iti	Rao Jairam Private ITI	private	Mahendragarh	Beri		VPO Beri, Distt. M. Garh					28.23583	76.15972	1	2
@@ -975,8 +978,8 @@ iti	Shri Krishna Private ITI	private	Palwal	Gharrot		Village Gharrot, Tehsil Hat
 iti	Vardhanman Private ITI	private	Palwal	Fazalpur		Fazaipur, Palwal, Near Sriram Vatika Alwar Road Fazaipur					28.1635	77.3494	1	2
 iti	G&G Private ITI	private	Panchkula	Raipur Rani		Main Bazar, Raipur Rani Distt. Panchkula					30.58433	77.02301	1	2
 iti	Govt. ITI for Women, Kalka at Bitna	govt	Panchkula	Kalka			1				30.83479	76.93613	1	2
-iti	Govt. ITI, Kalka at Bitna	govt	Panchkula	Kalka							30.83479	76.93613	1	2
-iti	Govt. ITI, Panchkula	govt	Panchkula	Panchkula							30.69461	76.8504	2	2
+iti	Govt. ITI, Kalka at Bitna	govt	Panchkula	Kalka							30.81439	76.93073	3	2
+iti	Govt. ITI, Panchkula	govt	Panchkula	Panchkula							30.67966	76.84679	3	2
 iti	Govt. ITI, Raipur Rani	govt	Panchkula	Raipur Rani							30.58433	77.02301	1	2
 iti	Kautaliya Private ITI	private	Panchkula	Raipur Rani		Near Tirlokpur Chowk, Raipurrani, Distt. Panchkula					30.58433	77.02301	1	2
 iti	Madni Private ITI	private	Panchkula	Rehna		Rehna, P.O. Garhi Kota, Tehsil Raipur Rani					30.50491	77.06993	1	2
@@ -993,7 +996,7 @@ iti	Govt. ITI, Naultha	govt	Panipat	Naultha							29.30619	76.8988	1	2
 iti	Govt. ITI, Panipat	govt	Panipat	Panipat							29.38747	76.96825	2	2
 iti	Govt. ITI, Pathari	govt	Panipat	Pathri							29.2981	76.6595	1	2
 iti	MD Private ITI	private	Panipat	Bapauli		Panipat, Vill.- Chhajpur Sanoli Road, Bapaouli					29.3375	77.08517	1	2
-iti	S.D.M Private ITI	private	Panipat	Shera		Vill. Shera, The Madlauda Distt.- Panipat					29.43988	76.81807	1	2
+iti	S.D.M Private ITI	private	Panipat	Shera		Vill. Shera, The Madlauda Distt.- Panipat					29.45335	76.79929	3	2
 iti	Shambhu Private ITI	private	Panipat	Raja Kheri		Mohali road, Rajakheri, Distt. Panipat					29.39463	76.98784	1	2
 iti	BMP Private ITI	private	Rewari	Jatusana		Berli Road, Jatusana, Rewari					28.33133	76.53693	1	2
 iti	Baba Mukteshwarpuri Private ITI	private	Rewari	Kosli		V. & P.O Kanarwas, Teh. Kosli Distt. Rewari					28.3982	76.4845	1	2
@@ -1004,7 +1007,7 @@ iti	Govt. ITI, Berli Kalan	govt	Rewari	Berli Kalan							28.30497	76.5026	1	2
 iti	Govt. ITI, Kharkhra	govt	Rewari	Kharkhara							28.1963	76.767	1	2
 iti	Govt. ITI, Kosli	govt	Rewari	Kosli							28.3982	76.4845	1	2
 iti	Govt. ITI, Kund Manethi	govt	Rewari	Manethi							28.1554	76.40192	1	2
-iti	Govt. ITI, Rewari	govt	Rewari	Rewari							28.199	76.6183	2	2
+iti	Govt. ITI, Rewari	govt	Rewari	Rewari							28.19732	76.61613	3	2
 iti	Govt. ITI, Tankri	govt	Rewari	Tankri							28.08337	76.49462	1	2
 iti	Haryana Fire & Safety College Private ITI	private	Rewari	Musepur		Rewari Vill. Berli Kala Post Office Musepur, Dist. Rewari Haryana					28.303	76.51273	1	2
 iti	Jinda Ram Memorial Private ITI	private	Rewari	Rewari		Jhajjar road, Distt. Rewari					28.199	76.6183	2	2
@@ -1030,8 +1033,8 @@ iti	Govt. ITI, Kansala	govt	Rohtak	Kansala							28.89265	76.77822	1	2
 iti	Govt. ITI, Kiloi	govt	Rohtak	Kiloi							28.9478	76.7149	1	2
 iti	Govt. ITI, Madina	govt	Rohtak	Madina							28.9421	76.4365	1	2
 iti	Govt. ITI, Makrauli Kalan	govt	Rohtak	Makrauli Kalan							28.94978	76.64437	1	2
-iti	Govt. ITI, Meham	govt	Rohtak	Meham							28.96411	76.29516	1	2
-iti	Govt. ITI, Rohtak	govt	Rohtak	Rohtak							28.89447	76.58917	2	2
+iti	Govt. ITI, Meham	govt	Rohtak	Meham							28.96412	76.29997	3	2
+iti	Govt. ITI, Rohtak	govt	Rohtak	Rohtak							28.88076	76.58040	3	2
 iti	R.K. Private ITI	private	Rohtak	Humayunpur		21KM Stone Sonepat road, Humayunpur, Distt. Rohtak					28.89775	76.81736	1	2
 iti	Radha Swami Private ITI	private	Rohtak	Chamaria		VPO Chawaria, District Rohtak					28.9622	76.601	1	2
 iti	Sainik Pariwar Bhawan Private ITI	private	Rohtak	Rohtak							28.89447	76.58917	2	2
@@ -1042,7 +1045,7 @@ iti	Ambition Private ITI	private	Sirsa	Moriwala		VPO Moriwala Hisar road Sirsa		
 iti	D.R. Memorial Private ITI	private	Sirsa	Khairekan		Vill. Kherkhan, Near National					29.5964	75.0144	1	2
 iti	D.S. Memorial Private ITI	private	Sirsa	Panniwala Mota		Village Paniwala Mota, Teh. & Distt. Sirsa					29.70363	74.9106	1	2
 iti	Daksh Private ITI	private	Sirsa	Chak Faridpur		Vill.Chak Faridpur, Tehsil Dabwali, Sirsa					29.69265	74.72945	1	2
-iti	G.K Private ITI	private	Sirsa	Sirsa		Near Railway Station &, Near Jai Bharat High School, Sirsa					29.53489	75.02898	2	2
+iti	G.K Private ITI	private	Sirsa	Sirsa		Near Railway Station &, Near Jai Bharat High School, Sirsa					29.53940	75.03104	3	2
 iti	Govt. ITI for Women, Sirsa	govt	Sirsa	Sirsa			1				29.53489	75.02898	2	2
 iti	Govt. ITI, Alika	govt	Sirsa	Alika							29.92977	74.72334	1	2
 iti	Govt. ITI, Chautala	govt	Sirsa	Chautala							29.7818	74.51896	1	2
@@ -1057,11 +1060,11 @@ iti	SBS Private ITI	private	Sirsa	Kalanwali		Odhan Road, Kalanwali, Distt. Sirsa
 iti	Shri Vishavkarama Private ITI	private	Sirsa	Ellenabad		Talwara Road Allenabad, Distt. Sirsa					29.45282	74.66122	2	2
 iti	BBN Private ITI	private	Sonipat	Ganaur	131101	Garhi Kesri Mor, Railway Road, Ganaur, Dist Sonepat					29.1302	77.01832	2	2
 iti	Baba Shiva Private ITI	private	Sonipat	Gudha		VPO Gudha, P.O. Gohana, Sonepat					29.12398	76.68489	1	2
-iti	Govt. ITI for Women, Sonipat	govt	Sonipat	Sonipat			1				28.99478	77.01937	2	2
+iti	Govt. ITI for Women, Sonipat	govt	Sonipat	Sonipat			1				28.97489	77.02874	3	2
 iti	Govt. ITI, Butana	govt	Sonipat	Butana							29.189	76.6256	1	2
 iti	Govt. ITI, Farmana	govt	Sonipat	Farmana							28.98243	76.8139	1	2
 iti	Govt. ITI, Gannaur	govt	Sonipat	Ganaur							29.1302	77.01832	2	2
-iti	Govt. ITI, Gohana	govt	Sonipat	Gohana							29.13777	76.70247	2	2
+iti	Govt. ITI, Gohana	govt	Sonipat	Gohana							29.12896	76.70364	3	2
 iti	Govt. ITI, Juaan	govt	Sonipat	Juan							29.06579	76.90123	1	2
 iti	Govt. ITI, Kathura	govt	Sonipat	Kathura							29.08306	76.58343	1	2
 iti	Govt. ITI, Kharkhoda	govt	Sonipat	Kharkhauda							28.8787	76.91069	2	2
@@ -1085,7 +1088,7 @@ iti	Kalsia Private ITI	private	Yamunanagar	Chhachhrauli		Near Anaj Mandi, Dadupu
 iti	Kasturba Private ITI	private	Yamunanagar	Radaur		Radaur, Yamuna Nagar					30.02483	77.15402	1	2
 iti	Maharana Pratap Private ITI	private	Yamunanagar	Ghespur		Vill. Ghespur, P.O.Radaur (Y.Nagar)					30.00616	77.13487	1	2
 iti	Mahatma Gandhi Private ITI	private	Yamunanagar	Bhambholi		Village Bhambholi, Yamuna Nagar					30.1933	77.2147	1	2
-iti	Mass Infotech Private ITI	private	Yamunanagar	Yamuna Nagar		Vishnu Nagar, Workshop Road, Jagadhari Workshop, Yamuna Nagar					30.12796	77.28371	2	2
+iti	Mass Infotech Private ITI	private	Yamunanagar	Yamuna Nagar		Vishnu Nagar, Workshop Road, Jagadhari Workshop, Yamuna Nagar					30.14190	77.25474	3	2
 iti	Pandit Ram Dayal Private ITI	private	Yamunanagar	Harnaul	135001	VPO Harnaul Tehsil Jagadhari, Dist. Yamuna Nagar					30.13147	77.20631	1	2
 iti	Sainik Pariwar Bhawan Private ITI	private	Yamunanagar	Chhachhrauli		Chhachhrauli, Distt.Yamuna Nagar					30.2432	77.3579	1	2
 iti	Sant Balwant Singh ITC	private	Yamunanagar	Kapal Mochan		Vill Kapal Mochan, Distt. Yamunanagar					30.3252	77.3175	1	2

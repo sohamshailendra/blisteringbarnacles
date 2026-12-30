@@ -77,6 +77,10 @@ from the GeoNames list in `scripts/places-haryana.tsv`, CC BY 4.0), else its sch
 The public copy also carries the 29 government schools of `scripts/schools-extra.tsv`, which the UDISE file lacks. They come from the
 department's August 2018 lists, have no UDISE code (so School Corner cannot look them up) and stand at their village. The importer
 leaves one out once a newer UDISE file has a school of the same name in that district; delete the line if the name differs.
+`scripts/gis-schools.tsv` holds locations from the Haryana GIS portal (gis.haryana.gov.in, read 30 December 2026) for schools that had only
+an approximate one, and government schools the other two lists lack. The import applies it; `node scripts/import.js gis` applies it without a CSV.
+`scripts/map-schools.tsv` does the same with OpenStreetMap and Overture Maps locations; its header gives the rules, licences and measured accuracy.
+College campuses from the same portal are in `scripts/institutes.tsv` (approx 0); run `npm run seed` after editing that file.
 "Schools near me" and "Colleges near me" need HTTPS, because browsers give a location only to secure pages.
 
 `server/data/scholarships.json` and `links.json` may hold flat rows that replace the bundled lists

@@ -1,0 +1,137 @@
+# School locations from open maps, for schools the lists could place only at their village or area. Read 30 December 2026; matched by name near that place.
+# Sources: OpenStreetMap (© OpenStreetMap contributors, ODbL) and Overture Maps places, release 2026-12-16.0 (Meta and Microsoft data CDLA Permissive 2.0, Foursquare Apache 2.0).
+# approx 0: OpenStreetMap has it, or two sources agree within 500 m (a map listing and the government point that the importer had doubted, or two map listings).
+#           On schools with a known point such pairs were about 100 m off (median).
+# approx 3: one listing only. On known schools: half within 0.5 km, 90% within 2.5 km (the village middle: 0.95 and 2.7 km). The page says "about".
+# Google Maps is not a source: its terms do not allow storing its locations.
+# key (UDISE code, or district/name for a school of schools-extra.tsv), lat, lon, approx, name on the map, source
+06020202906	30.41669	76.78175	0	Springfield Public School	OpenStreetMap
+06020205595	30.40255	76.84213	3	Angels' Sr.Sec. Public School, Ambala	Overture
+06020502003	30.49807	77.20521	3	St. Francis Academy	Overture
+06220103703	28.62032	76.05693	3	A.R.E.D. Sr. Sec. School	Overture
+06190102008	28.35055	77.44318	3	St. Luke Convent School Ballabgarh	Overture
+06190107604	28.27291	77.28917	3	Rattan Institute of Management & Technology	Overture
+06190107607	28.27052	77.29979	3	B. S. Memorial Senior Secondary School	Overture
+06190108508	28.22690	77.44273	3	GGHS Mohna	Overture
+06190111255	28.32800	77.31734	3	Janta Modern High School, Subhash Colony	Overture
+06191603203	28.38047	77.38291	3	NS Vidya Mandir Faridpur	Overture
+06191604314	28.39142	77.34884	0	DPS Greater Faridabad	Overture
+06191609007	28.42849	77.32631	3	Anmol Vidya Mandir school	Overture
+06191612440	28.36313	77.28291	3	Kurukshetra Senior Secondary School	Overture
+06100202403	29.57080	75.65227	3	Government Senior Secondary School Nadhori	Overture
+06100404905	29.73502	75.52083	0	Green valley convent school Nangal Dhani	Overture
+06100406438	29.73184	75.64272	0	Jiwan jyoti public School Mehmara	Overture
+06180400117	28.37633	76.83112	0	Lord Krishna International School	Overture
+06180400124	28.43579	76.84707	3	Jawahar Navodaya Vidyalaya Gurugram	Overture
+06180100109	28.50186	77.06230	0	Rotary Public School	OpenStreetMap
+06180100614	28.45277	77.00478	3	Euro International School	Overture
+06180101504	28.47313	77.04549	0	Our Lady of Fatima Convent Secondary School	Overture
+06180101806	28.47317	77.09787	0	Summer Fields School	OpenStreetMap
+06180101807	28.44185	76.93669	0	Basant Valley Public School	Overture
+06180101908	28.47272	77.08136	0	Ascent Public School	Overture
+06180101920	28.46978	77.02490	0	Santoshi High School	Overture
+06180101926	28.40965	77.08769	0	Heritage Xperiential Learning School	OpenStreetMap
+06180101929	28.41505	76.98626	0	Rishi public school	Overture
+06180101931	28.36096	76.96676	0	Jai Bharti Public School	Overture
+06180103603	28.48533	77.06977	0	Government Senior Secondary school, Sarhaul	Overture
+06180104510	28.45401	77.06422	3	Shikshantar School	Overture
+06180105819	28.46008	77.06608	0	K.R. Mangalam World School	OpenStreetMap
+06180106802	28.43615	77.03581	3	Government Senior Secondary School Islampur Gurugram	Overture
+06180107306	28.46572	77.02750	3	Vedic Kanya High School Gurugram	Overture
+06180107344	28.44870	77.08452	0	Shalom Hills International School	OpenStreetMap
+06180111207	28.41048	76.92331	3	Pranavananda International School	Overture
+06180112702	28.44764	76.93517	0	Vivekanand Public School	Overture
+06184100153	28.47695	76.96405	3	Imperial Heritage School	Overture
+06184100318	28.45499	76.99847	3	Alpine Convent School	Overture
+06180202910	28.33197	76.78326	3	U. S. SR. Sec. School	Overture
+06180202914	28.33229	76.77306	3	Pathfinder Global School	Overture
+06180203604	28.29595	76.84009	3	Shri Ram Sr. Sec. School	Overture
+06180206908	28.32250	76.78743	0	Hare Krishna World School	Overture
+06180208307	28.24809	76.81410	0	Raman Munjal Vidya Mandir	OpenStreetMap
+06180302802	28.31104	77.01220	0	Pathways World School	OpenStreetMap
+06180304221	28.26076	77.09913	0	DVM Public School	Overture
+06180304234	28.26894	77.06899	0	GD Goenka Signature School	OpenStreetMap
+06180304238	28.26702	77.06503	3	GD Goenka World School	Overture
+06120405808	29.02373	75.89999	3	Sainik High School Umra	Overture
+06120611933	29.10040	75.75275	0	Holy Angel School Hisar	Overture
+06120701608	29.14918	75.50061	3	Kanya Gurukul Dobhi Hisar Haryana	Overture
+06120704106	29.04764	75.53386	0	CRM School Sarsana	Overture
+06120705108	29.17397	75.71889	3	Maharaja Aggarsain Public Senior Secondary School	Overture
+06120902011	29.50870	75.88058	3	RDM Saraswati Public School Uklana Mandi	Overture
+06120902025	29.50884	75.88052	3	Golden Public School, Uklana Mandi	Overture
+06150200505	28.52074	76.85777	3	Mata Saraswati public school Badsa	Overture
+06150201209	28.70116	76.71685	3	Gramin sr. sec. school, Chhara	Overture
+06150501003	28.73085	76.47545	3	GGHS Chimni	Overture
+06150502203	28.75054	76.61304	3	Nav Jyoti Sr. Sec. School Lakria, Jhajjar	Overture
+06150103103	28.62697	76.60380	3	Government Girls Senior Secondary School Khatiwas	Overture
+06150106503	28.61461	76.54326	3	Shree Sai Public School, Tamaspura, Jhajjar	Overture
+06090401604	29.29918	76.53055	3	GSSS Gangoli	Overture
+06050105004	30.00636	76.35055	3	Shanti Niketan Public Peedal	Overture
+06050200302	29.79310	76.39803	0	GSSS GEONG Kaithal	Overture
+06050201214	29.81276	76.39776	0	Guru Teg Bahadur Khalsa School	OpenStreetMap
+06050201226	29.72616	76.39753	0	Bal Vikas Global School Kaithal	Overture
+06060605103	29.59885	76.74101	3	British Public School - Sheikhupura	Overture
+06060100810	29.50090	77.04620	3	Victor International School	Overture
+06060102622	29.60536	76.98515	0	Mount Litera Zee School - Karnal, Haryana	Microsoft
+06060501511	29.87141	77.07083	3	Gyan Bharti Senior Secondary School	Overture
+06060503902	29.88107	77.05408	0	Shaheed Udham Singh School	Overture
+06060507803	29.87119	77.18139	0	Guru Nanak Dev High School Nabiabad	Overture
+06060408602	29.79423	77.07464	0	Bharat Public Sr. Sec. School	Overture
+06060414754	29.69038	76.99023	0	Guru Nanak Girls Senior Secondary School	Overture
+06040602206	30.11720	76.66610	3	GSSS Thaska Miranji	Overture
+06040306403	29.97671	76.85423	3	Minerva High School	Overture
+06040308407	29.96986	76.82468	0	Jai Bharti Vidya Mandir	Overture
+06040312802	29.88896	76.83225	3	Government High School Tigri Khalsa	Overture
+06160100803	28.10390	76.25110	3	Ganpati Shiksha Niketan Bhori	Overture
+06200100118	27.86852	77.20537	3	Utopian Sr.Sec.School Punhana	Overture
+06211700904	27.88235	77.38828	3	Brij Raj Senior Secondary School Bhulwana	Overture
+06211002703	28.12076	77.43968	0	Government Senior Secondary School Chandhat	Overture
+06211010305	28.13989	77.33047	3	The New Age School Ronija Palwal	Overture
+06010103904	30.71955	76.85182	0	Valley Public School	Overture
+06070600309	29.38607	77.10796	0	Amar jyoti Sr. Sec. School	Overture
+06070103904	29.51602	76.91406	0	Delhi Public School Panipat Refinery	Overture
+06070106815	29.37653	76.93635	3	R. S. Memorial Public School	Overture
+06070106831	29.39494	76.99247	0	Swastik Bal Vikas Senior Secondary School	Overture
+06170100302	28.18860	76.61623	0	Hindu Senior Secondary School	OpenStreetMap
+06170106502	28.01908	76.56026	0	Government Senior Secondary School Nangal Teju	Overture
+06170205403	28.35679	76.62173	0	Government Senior Secondary School Palhawas	Overture
+06170303503	28.15748	76.41164	3	New Era Sr Sec School, Kund	Overture
+06170403202	28.36932	76.42919	3	GSSS Lula Ahir	Overture
+06170502203	28.20763	76.59575	3	RBL High School	Overture
+06170505907	28.20417	76.70027	3	Delhi Public School	Overture
+06170506702	28.13038	76.60093	0	Government Senior Secondary School Karnawas	Overture
+06170510602	28.19477	76.71401	3	Suraj Senior Secondary School Rasgan	Overture
+06170512105	28.18907	76.61492	0	Shishu Shala School	Overture
+06170512108	28.20192	76.62063	0	Saini Senior Secondary School	Overture
+06140300604	28.98921	76.25225	3	Ch. Neki Ram Public School	Overture
+06140401001	28.89700	76.65179	3	Government High School Bohar	Overture
+06140402607	28.79748	76.60538	3	The Aaryan Global School	Overture
+06140402910	28.99502	76.56597	3	Jawahar Navodaya Vidyalaya	Overture
+06140405984	28.88486	76.58484	0	Vishwakarma Sr. Sec School	OpenStreetMap
+06140406016	28.89810	76.57267	3	Jain Public School, Rohtak	Overture
+06140406111	28.89815	76.60856	3	Sunshine Academy Rohtak	Overture
+06110100908	29.65003	75.06193	3	Holy Star Senior Secondary School,Bupp	Overture
+06110404603	29.41978	75.07011	3	GSSS Randhawa	Overture
+06110607001	29.52889	74.83627	3	DN Senior Public School	Overture
+06110704905	29.49367	75.04310	3	Geeta Sen.Sec.School	Overture
+06110705282	29.50937	75.03786	3	Shah Satnam Ji Boys School, Sirsa	Overture
+06110707404	29.53360	75.05184	0	RK Senior Secondary School	Overture
+06080303904	29.16732	76.97134	3	Jai Bharat Public School	Overture
+06080501329	29.14076	76.69401	3	Arya Sr. Sec. School	Overture
+06080501341	29.14732	76.71680	3	Holy Family Convent School Gohana	Overture
+06080502214	29.11602	76.83971	0	Shahid Bhagat Singh Senior Secondary School	Overture
+06080503504	29.09161	76.73919	3	Mann International School	Overture
+06080107338	28.97746	77.03106	0	Doon Senior Secondary School	Overture
+06080107339	28.97083	77.02909	0	Holy Child Senior Secondary School Sonepat	Overture
+06080107373	28.97057	77.02715	3	Ramjas School	Overture
+06080107374	28.98029	77.03291	0	Saraswati Vidya Mandir Senior Secondary School	Overture
+06080107384	29.00701	76.99348	3	Indian Modern Senior Secondary School	Overture
+06080107391	28.99462	77.02122	3	Little angel public school	Overture
+06080108107	28.97099	77.03033	0	St Judes Academy	Overture
+06080108110	28.98892	77.02898	0	Satyam Modern Public School	Overture
+06080108132	28.97742	77.02367	3	Springbird School	Overture
+06030401901	30.26571	77.49603	0	Govt.high School Bhud Kalan	Overture
+06030306401	30.14401	77.28622	3	GHS Gobindpuri, Yamunanagar	Overture
+06030206605	30.02666	77.15052	3	Doon Public School Bubka	Overture
+06030207014	30.03026	77.14632	0	Dav Senior Secondary Public School Radaur	Overture
+06030600312	30.38702	77.21718	0	Saraswati High School	Overture
